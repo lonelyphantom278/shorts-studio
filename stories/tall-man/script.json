@@ -1,0 +1,91 @@
+{
+ "title": "In this town... the Tall Man walks in the fog",
+ "mood": "horror",
+ "ambient": "amb_night",
+ "glitch": [
+  "hook",
+  "shadow",
+  "mistake"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "In this town... when the fog rolls in, the Tall Man walks the streets."
+  },
+  {
+   "shot": "rule",
+   "text": "Everybody knows the rule."
+  },
+  {
+   "shot": "knock_rule",
+   "text": "If he knocks on your door... you don't open it."
+  },
+  {
+   "shot": "stopped",
+   "text": "Last night, the fog came. And he stopped at my house."
+  },
+  {
+   "shot": "knocks",
+   "text": "Knock. Knock. Knock."
+  },
+  {
+   "shot": "moms_voice",
+   "parts": [
+    {
+     "v": "n",
+     "t": "Then I heard my mom's voice outside."
+    },
+    {
+     "v": "f",
+     "t": "Milo, honey, it's me. Let me in."
+    }
+   ]
+  },
+  {
+   "shot": "behind",
+   "text": "But my mom was standing right behind me."
+  },
+  {
+   "shot": "whisper",
+   "parts": [
+    {
+     "v": "n",
+     "t": "She grabbed my shoulder and whispered:"
+    },
+    {
+     "v": "fw",
+     "t": "Don't. Open. It."
+    }
+   ]
+  },
+  {
+   "shot": "voice_out",
+   "parts": [
+    {
+     "v": "n",
+     "t": "Then the voice outside said:"
+    },
+    {
+     "v": "f",
+     "t": "Milo... the thing behind you, is not your mom."
+    }
+   ]
+  },
+  {
+   "shot": "look_wall",
+   "text": "I looked at the wall."
+  },
+  {
+   "shot": "shadow",
+   "text": "Her shadow was ten feet tall."
+  },
+  {
+   "shot": "open_door",
+   "text": "So I opened the door."
+  },
+  {
+   "shot": "mistake",
+   "text": "Big mistake. Because in this town..."
+  }
+ ]
+}

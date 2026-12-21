@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Render a story from stories/<slug>/ into videos/<slug>.mp4.
+
+  python3 tools/render_story.py <slug>                 # full video (voice, captions, music)
+  python3 tools/render_story.py <slug> --stills        # 3 stills per shot -> work/<slug>/stills_sheet.jpg (check before rendering!)
+  python3 tools/render_story.py <slug> --stills hook,mistake   # only some shots
+
+stories/<slug>/script.json:
+  {"title": "...", "mood": "horror|mystery|happy", "ambient": "amb_night", "glitch": ["shot", ...],
+   "lines": [ {"shot": "hook", "text": "In this town..."},
+              {"shot": "moms_voice", "parts": [{"v": "n", "t": "Then I heard mom outside."}, {"v": "f", "t": "Milo, let me in."}]} ]}
+  voices: n = narrator (young energetic male), f = woman, fw = woman whispering, m = man, k = kid/girl
+"""
+import asyncio, base64, json, os, subprocess, sys, threading, http.server, socketserver, functools
+import numpy as np, cv2, soundfile as sf
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W, H, FPS, SR = 720, 1280, 30, 24000
+VOICES = {'n': ('am_puck', 1.15), 'f': ('af_heart', 1.08), 'fw': ('af_heart', 0.98), 'm': ('am_michael', 1.0), 'k': ('af_sky', 1.1)}
+CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
+PORT = int(os.environ.get('PORT', '8765'))
+
+# ---------------- server ----------------
+def serve():
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    h = functools.partial(Q, directory=ROOT)
+    socketserver.TCPServer.allow_reuse_address = True
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', PORT), h)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+async def open_page(p, slug):
+    b = await p.chromium.launch(executable_path=CHROME, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    pg = await b.new_page(viewport={'width': W, 'height': H})
+    msgs = []; pg.on('console', lambda m: msgs.append(m.text)); pg.on('pageerror', lambda e: msgs.append('ERR ' + str(e)))
+    await pg.goto(f'http://127.0.0.1:{PORT}/engine/index.html?story={slug}')
+    for _ in range(900):
+        if await pg.evaluate('!!window.ready'): break
+        await asyncio.sleep(0.1)
+    else:
+        print('\n'.join(msgs[-15:])); raise SystemExit('page never became ready')
+    errs = [m for m in msgs if m.startswith('ERR')]
+    if errs: print('\n'.join(errs))
+    return b, pg, msgs
+
+async def grab(pg, name, t, D):
+    url = await pg.evaluate(f'draw({json.dumps(name)},{t},{D})')
+    return cv2.imdecode(np.frombuffer(base64.b64decode(url.split(',')[1]), np.uint8), cv2.IMREAD_COLOR)
+
+# ---------------- look ----------------
+FONT = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Montserrat-900.ttf'), 70)
+_cap = {}
+def cap_img(text, color):
+    key = (text, color)
+    if key not in _cap:
+        im = Image.new('RGBA', (W, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        words = text.split(); lines = []; cur = ''
+        for w_ in words:
+            t2 = (cur + ' ' + w_).strip()
+            if d.textlength(t2, font=FONT) > W - 90 and cur: lines.append(cur); cur = w_
+            else: cur = t2
+        lines.append(cur); y = 130 - len(lines) * 42
+        for ln in lines:
+            tw = d.textlength(ln, font=FONT); d.text(((W - tw) / 2, y), ln, font=FONT, fill=color + (255,), stroke_width=9, stroke_fill=(0, 0, 0, 255)); y += 84
+        _cap[key] = im
+    return _cap[key]
+
+def caption(frame, text, age, color=(255, 255, 255)):
+    im = cap_img(text, color); sc = 1.0 + 0.2 * max(0, 1 - age / 0.1)
+    if sc != 1.0: im = im.resize((int(W * sc), int(260 * sc)), Image.BILINEAR)
+    ov = np.array(im); h, w = ov.shape[:2]; x0 = (W - w) // 2; y0 = int(H * 0.60) - (h - 260) // 2
+    xs, xe = max(0, x0), min(W, x0 + w); ov = ov[:, xs - x0: xs - x0 + (xe - xs)]
+    a = ov[..., 3:4].astype(np.float32) / 255; reg = frame[y0:y0 + h, xs:xe].astype(np.float32)
+    frame[y0:y0 + h, xs:xe] = (reg * (1 - a) + ov[..., :3][..., ::-1].astype(np.float32) * a).astype(np.uint8)
+    return frame
+
+def grade(f):
+    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV); hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=1.12)
+    return cv2.convertScaleAbs(cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR), alpha=1.04, beta=-3)
+
+rng = np.random.default_rng(7)
+def glitch(f):
+    b, g, r = cv2.split(f); k = int(rng.integers(6, 18)); f = cv2.merge([np.roll(b, -k, 1), g, np.roll(r, k, 1)])
+    for _ in range(int(rng.integers(2, 5))):
+        y = int(rng.integers(0, H - 40)); hh = int(rng.integers(8, 40)); f[y:y + hh] = np.roll(f[y:y + hh], int(rng.integers(-60, 60)), axis=1)
+    return f
+
+def chunks(text, dur, t0=0.0):
+    words = text.replace('...', '…').split(); out = []; cur = []
+    for w_ in words:
+        cur.append(w_)
+        if len(cur) >= 2 or w_[-1] in '.,!?…"': out.append(' '.join(cur)); cur = []
+    if cur: out.append(' '.join(cur))
+    tot = sum(len(c) + 4 for c in out) or 1; t = t0; res = []
+    for c in out:
+        d = dur * (len(c) + 4) / tot; res.append((t, t + d, c.replace('…', '...').replace('"', '').upper())); t += d
+    return res
+
+# ---------------- audio ----------------
+_k = None
+def tts(text, v):
+    global _k
+    if _k is None:
+        from kokoro_onnx import Kokoro
+        _k = Kokoro(os.path.join(ROOT, 'tools/models/kokoro.onnx'), os.path.join(ROOT, 'tools/models/voices.bin'))
+    voice, speed = VOICES[v]
+    a, sr = _k.create(text, voice=voice, speed=speed, lang='en-us'); assert sr == SR
+    a = a.astype(np.float32)
+    if v == 'fw': a = np.convolve(a, np.ones(3) / 3, 'same') * 0.6   # softer, darker whisper-ish
+    # trim silence
+    nz = np.where(np.abs(a) > 0.01)[0]
+    return a[max(0, nz[0] - 200): nz[-1] + 1200] if len(nz) else a
+
+def build_voice(lines, workdir):
+    """returns list of (audio, [(t0,t1,caption,color)...]) per line"""
+    out = []
+    for i, L in enumerate(lines):
+        parts = L.get('parts') or [{'v': L.get('v', 'n'), 't': L['text']}]
+        segs, caps, t = [], [], 0.0
+        for j, p in enumerate(parts):
+            a = tts(p['t'], p['v'])
+            if j: segs.append(np.zeros(int(0.06 * SR), np.float32)); t += 0.06
+            d = len(a) / SR; col = (255, 255, 255) if p['v'] == 'n' else (255, 220, 70)
+            caps += [(a0, a1, c, col) for a0, a1, c in chunks(p['t'], d, t)]
+            segs.append(a); t += d
+        a = np.concatenate(segs); sf.write(os.path.join(workdir, f'line{i:02d}.wav'), a, SR)
+        out.append((a, caps))
+    return out
+
+# ---------------- render ----------------
+async def render(slug, stills=None):
+    sdir = os.path.join(ROOT, 'stories', slug); cfg = json.load(open(os.path.join(sdir, 'script.json')))
+    lines = cfg['lines']; work = os.path.join(ROOT, 'work', slug); os.makedirs(work, exist_ok=True)
+    srv = serve()
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b, pg, _ = await open_page(p, slug)
+        known = await pg.evaluate('window.SHOTS')
+        missing = [L['shot'] for L in lines if L['shot'] not in known]
+        if missing: raise SystemExit(f'shots missing in shots.js: {missing}')
+        if stills is not None:
+            names = stills or [L['shot'] for L in lines]
+            tiles = []
+            for n in names:
+                for k in (0.15, 0.5, 0.9):
+                    f = await grab(pg, n, k * 3.0, 3.0)
+                    cv2.putText(f, f'{n} {k:.2f}', (12, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 255, 255), 3)
+                    tiles.append(cv2.resize(f, (180, 320)))
+            cols = 9; rows = (len(tiles) + cols - 1) // cols
+            sheet = np.full((rows * 324, cols * 184, 3), 255, np.uint8)
+            for i, tl in enumerate(tiles): sheet[(i // cols) * 324:(i // cols) * 324 + 320, (i % cols) * 184:(i % cols) * 184 + 180] = tl
+            out = os.path.join(work, 'stills_sheet.jpg'); cv2.imwrite(out, sheet); print('stills ->', out)
+            await b.close(); srv.shutdown(); return
+        voice = build_voice(lines, work)
+        tmpv = os.path.join(work, 'video.mp4')
+        ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', tmpv], stdin=subprocess.PIPE)
+        audio = []; gl = set(cfg.get('glitch', []))
+        for li, (L, (a, caps)) in enumerate(zip(lines, voice)):
+            lead = 0.0 if li == 0 else 0.04; tail = 0.1 if li < len(lines) - 1 else 0.4
+            D = lead + len(a) / SR + tail; N = int(round(D * FPS)); D = N / FPS
+            seg = np.zeros(int(round(D * SR)), np.float32); st = int(lead * SR); seg[st:st + len(a)] = a[:len(seg) - st]; audio.append(seg)
+            for i in range(N):
+                t = i / FPS; f = grade(await grab(pg, L['shot'], t, D))
+                if L['shot'] in gl and rng.random() < 0.07: f = glitch(f)
+                ct = t - lead
+                for a0, a1, c, col in caps:
+                    if a0 <= ct < a1 + (0.2 if (a0, a1, c, col) == caps[-1] else 0): f = caption(f, c, ct - a0, col); break
+                ff.stdin.write(f.tobytes())
+            print(f'{li:2d} {L["shot"]:<14} {D:5.2f}s', flush=True)
+        await b.close()
+    srv.shutdown(); ff.stdin.close(); ff.wait()
+    vo = np.concatenate(audio); sf.write(os.path.join(work, 'voice.wav'), vo, SR); dur = len(vo) / SR
+    music = os.path.join(work, 'music.wav')
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools/music.py'), cfg.get('mood', 'horror'), f'{dur:.3f}', music, str(abs(hash(slug)) % 1000)], check=True)
+    amb = os.path.join(ROOT, 'assets/sfx', cfg.get('ambient', 'amb_night') + '.wav')
+    os.makedirs(os.path.join(ROOT, 'videos'), exist_ok=True); out = os.path.join(ROOT, 'videos', f'{slug}.mp4')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmpv, '-i', os.path.join(work, 'voice.wav'), '-i', music, '-stream_loop', '-1', '-i', amb,
+        '-filter_complex', f'[1:a]aresample=48000,volume=1.6,asplit=2[v1][v2];[2:a]aresample=48000,volume=0.55[m];[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[md];'
+        f'[3:a]aresample=48000,atrim=0:{dur},asetpts=PTS-STARTPTS,volume=0.25[amb];[md][v2][amb]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]',
+        '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', f'{dur}', '-movflags', '+faststart', out], check=True)
+    print('done ->', out, f'{dur:.1f}s')
+
+if __name__ == '__main__':
+    slug = sys.argv[1]
+    st = None
+    if '--stills' in sys.argv:
+        i = sys.argv.index('--stills'); st = sys.argv[i + 1].split(',') if len(sys.argv) > i + 1 else []
+    asyncio.run(render(slug, st))

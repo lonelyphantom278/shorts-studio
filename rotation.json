@@ -1,0 +1,5 @@
+[
+ {"date": "2026-12-15", "slug": "stillwater", "opening": "In this town", "main": "mia", "setting": "lake town", "time": "day/sunset/night", "threat": "reflections replacing people", "ending": "creepy twist", "mood": "mystery"},
+ {"date": "2026-12-16", "slug": "ice-cream-truck", "opening": "In this town", "main": "milo", "setting": "street/bedroom", "time": "night", "threat": "midnight ice cream truck", "ending": "narrator was taken", "mood": "horror"},
+ {"date": "2026-12-16", "slug": "tall-man", "opening": "In this town", "main": "milo", "setting": "foggy street/hallway", "time": "night", "threat": "tall man in fog + fake mom", "ending": "loop", "mood": "horror"}
+]

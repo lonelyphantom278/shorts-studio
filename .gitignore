@@ -3,3 +3,5 @@
 *.bin
 __pycache__/
 work/
+node_modules
+tools/models
