@@ -1,0 +1,22 @@
+{
+ "title": "In this world... the sun is a giant eye",
+ "mood": "mystery",
+ "ambient": "amb_sea",
+ "glitch": ["mom_voice"],
+ "lines": [
+  {"shot": "hook", "text": "In this world... the sun is a giant eye."},
+  {"shot": "rule", "text": "And if it sees you, you disappear."},
+  {"shot": "umbrellas", "text": "So everybody hides under an umbrella. Every single day."},
+  {"shot": "wind", "text": "But today, the wind ripped mine away."},
+  {"shot": "seen", "text": "And the eye looked right at me."},
+  {"shot": "wait", "text": "I waited to disappear. But nothing happened."},
+  {"shot": "stare", "text": "Because it wasn't staring at me."},
+  {"shot": "under", "text": "It was staring at the thing that crawled out of my umbrella."},
+  {"shot": "everyone", "text": "There was one inside every umbrella."},
+  {"shot": "beam", "text": "The eye wasn't hunting us. It was hunting them."},
+  {"shot": "mom_drop", "text": "I yelled, mom, drop it!"},
+  {"shot": "mom_voice", "parts": [{"v": "n", "t": "But the thing above her answered:"}, {"v": "fw", "t": "Come back in the shade, Remy."}]},
+  {"shot": "closing", "text": "And then, the eye got sleepy."},
+  {"shot": "last", "text": "Please, don't let it close. Because in this world..."}
+ ]
+}
