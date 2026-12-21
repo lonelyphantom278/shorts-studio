@@ -1,0 +1,5 @@
+*.wav
+*.onnx
+*.bin
+__pycache__/
+work/
