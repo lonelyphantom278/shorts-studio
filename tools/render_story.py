@@ -157,7 +157,7 @@ async def render(slug, stills=None):
         tmpv = os.path.join(work, 'video.mp4')
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', tmpv], stdin=subprocess.PIPE)
-        audio = []; gl = set(cfg.get('glitch', []))
+        audio = []; gl = set(cfg.get('glitch', [])); timeline = []; t_acc = 0.0
         for li, (L, (a, caps)) in enumerate(zip(lines, voice)):
             lead = 0.0 if li == 0 else 0.04; tail = 0.1 if li < len(lines) - 1 else 0.4
             D = lead + len(a) / SR + tail; N = int(round(D * FPS)); D = N / FPS
@@ -169,9 +169,12 @@ async def render(slug, stills=None):
                 for a0, a1, c, col in caps:
                     if a0 <= ct < a1 + (0.2 if (a0, a1, c, col) == caps[-1] else 0): f = caption(f, c, ct - a0, col); break
                 ff.stdin.write(f.tobytes())
+            timeline.append({'shot': L['shot'], 'start': round(t_acc, 2), 'end': round(t_acc + D, 2),
+                             'text': L.get('text') or ' '.join(p['t'] for p in L['parts'])}); t_acc += D
             print(f'{li:2d} {L["shot"]:<14} {D:5.2f}s', flush=True)
         await b.close()
     srv.shutdown(); ff.stdin.close(); ff.wait()
+    json.dump(timeline, open(os.path.join(sdir, 'timeline.json'), 'w'), indent=1)   # which line plays when (used by the retention review)
     vo = np.concatenate(audio); sf.write(os.path.join(work, 'voice.wav'), vo, SR); dur = len(vo) / SR
     music = os.path.join(work, 'music.wav')
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools/music.py'), cfg.get('mood', 'horror'), f'{dur:.3f}', music, str(abs(hash(slug)) % 1000)], check=True)

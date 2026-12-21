@@ -21,6 +21,17 @@ A scheduled run (or Çınar in chat) asks for "a new Short". Follow this file ex
   detail in shots.js `setup()`: long limbs, claws, hunched pose, many sharp teeth (ConeGeometry rows), glowing eyes,
   emissive bits that bloom. Never reuse the previous video's monster.
 
+## Lessons from analytics (READ BEFORE WRITING A NEW SHORT — these override taste)
+
+The daily retention review (`analytics/README.md`) appends findings here. Every new Short must respect every lesson below;
+if a lesson conflicts with an older rule above, the lesson wins. Do not delete lessons; mark one `(retired: reason)` if data later disproves it.
+
+<!-- lessons:start -->
+- (2026-12-21, from Çınar's earlier analytics) 40% swiped in the first second when the video opened on an establishing shot → frame 0 shows the threat itself.
+- (2026-12-21, from Çınar's earlier analytics) 67 s video kept only 33 s average → stay 25–40 s.
+- (2026-12-21, from Çınar's earlier analytics) black box with two eyes as monster: 25% stayed → detailed, well-built monsters only.
+<!-- lessons:end -->
+
 ## Variety (avoid "mass-produced" look)
 
 Read `rotation.json` first. Every new Short must differ from the last two in: main character, setting,
@@ -34,7 +45,7 @@ mkdir stories/<slug>                                  # slug: lowercase-with-das
 # write stories/<slug>/script.json and stories/<slug>/shots.js (see stories/tall-man for a full example)
 python3 tools/render_story.py <slug> --stills         # ALWAYS check work/<slug>/stills_sheet.jpg with Read
 # fix every bad shot: camera inside a wall/house, character out of frame, black/blown-out frame, wrong facing
-python3 tools/render_story.py <slug>                  # -> videos/<slug>.mp4 (~10 s of render per 1 s of video)
+python3 tools/render_story.py <slug>                  # -> videos/<slug>.mp4 + stories/<slug>/timeline.json (~10 s of render per 1 s of video)
 ```
 
 Then look at 4–6 stills of the final video (`ffmpeg -ss T -i videos/<slug>.mp4 -frames:v 1 x.png`) before publishing.
