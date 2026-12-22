@@ -1,0 +1,20 @@
+{
+ "title": "In this town... the clock tower rings every time someone lies",
+ "mood": "horror",
+ "ambient": "amb_town",
+ "glitch": ["twist"],
+ "lines": [
+  {"shot": "hook", "text": "In this town... the clock tower rings every time someone lies."},
+  {"shot": "rule", "text": "Three rings, and the Keeper climbs down to get you."},
+  {"shot": "nobody", "text": "So nobody here lies. Ever."},
+  {"shot": "candy", "parts": [{"v": "n", "t": "This morning, my sister yelled:"}, {"v": "k", "t": "Who ate my candy?"}]},
+  {"shot": "ring1", "text": "I said, not me. And the bell rang."},
+  {"shot": "mom", "text": "Then mom asked if I did my homework. I said yes."},
+  {"shot": "ring2", "text": "Two rings. The whole town stared at me."},
+  {"shot": "down", "text": "And the Keeper climbed down."},
+  {"shot": "face", "parts": [{"v": "n", "t": "It put its face right next to mine and said:"}, {"v": "m", "t": "Relax. I'm not here for you."}]},
+  {"shot": "ring3", "text": "Then the bell rang a third time."},
+  {"shot": "twist", "text": "The Keeper lied. On purpose."},
+  {"shot": "last", "text": "Now I live up in the tower. Waiting for your lie. Because in this town..."}
+ ]
+}
