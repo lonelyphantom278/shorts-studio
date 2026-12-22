@@ -1,0 +1,20 @@
+{
+ "title": "In this town... at exactly noon, everybody freezes",
+ "mood": "horror",
+ "ambient": "amb_noon",
+ "glitch": ["twist"],
+ "lines": [
+  {"shot": "hook", "text": "In this town... at exactly noon, everybody freezes."},
+  {"shot": "rule", "text": "Because the Noon Thing grabs anyone who moves."},
+  {"shot": "statues", "text": "The pizza guy. The jump rope girl. Even the birds."},
+  {"shot": "mom", "parts": [{"v": "n", "t": "My mom always says:"}, {"v": "f", "t": "Kai, don't move. Not even a finger."}]},
+  {"shot": "blackout", "text": "But every day at noon, I black out. And wake up a minute later."},
+  {"shot": "phone", "text": "So today, I hid my phone in the bushes and pressed record."},
+  {"shot": "watch", "text": "Noon. Everyone froze. Me too."},
+  {"shot": "twitch", "text": "Then the me in the video started twitching."},
+  {"shot": "grow", "text": "My arms got longer. My mouth split open."},
+  {"shot": "porch", "text": "And my mom wasn't hiding from the Noon Thing."},
+  {"shot": "twist", "text": "She was hiding from me."},
+  {"shot": "last", "text": "It's 11:59 right now. Because in this town..."}
+ ]
+}
