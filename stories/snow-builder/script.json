@@ -1,0 +1,75 @@
+{
+ "title": "In this world... every snowman wakes up at sunset",
+ "mood": "horror",
+ "ambient": "amb_snow",
+ "glitch": [
+  "twist"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "In this world... every snowman wakes up at sunset."
+  },
+  {
+   "shot": "rule",
+   "text": "And it obeys whoever finishes it. Forever."
+  },
+  {
+   "shot": "cute",
+   "text": "Most kids build cute little helpers."
+  },
+  {
+   "shot": "mine",
+   "text": "I built mine huge. Icicle teeth. Long claws."
+  },
+  {
+   "shot": "head",
+   "text": "But I couldn't reach the top. So my sister put the head on."
+  },
+  {
+   "shot": "proud",
+   "text": "The scariest snowman in the whole town."
+  },
+  {
+   "shot": "sunset",
+   "text": "At sunset, its eyes lit up."
+  },
+  {
+   "shot": "order",
+   "text": "I yelled: sit! It didn't sit."
+  },
+  {
+   "shot": "closer",
+   "text": "I yelled: stop! It just leaned closer."
+  },
+  {
+   "shot": "turn",
+   "text": "It slowly turned to my sister."
+  },
+  {
+   "shot": "smile",
+   "parts": [
+    {
+     "v": "n",
+     "t": "And she smiled:"
+    },
+    {
+     "v": "k",
+     "t": "Get him."
+    }
+   ]
+  },
+  {
+   "shot": "twist",
+   "text": "I built it. But she finished it."
+  },
+  {
+   "shot": "chase",
+   "text": "It's been chasing me for three winters."
+  },
+  {
+   "shot": "last",
+   "text": "Now I run every sunset. Because in this world..."
+  }
+ ]
+}
