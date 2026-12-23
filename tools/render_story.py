@@ -17,7 +17,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS, SR = 720, 1280, 30, 24000
-VOICES = {'n': ('am_puck', 1.15), 'f': ('af_heart', 1.08), 'fw': ('af_heart', 0.98), 'm': ('am_michael', 1.0), 'k': ('af_sky', 1.1)}
+VOICES = {'n': ('am_puck', 1.0, 2.5),   # narrator: same young voice, 2.5 semitones higher and calmer (Çınar: old one sounded too deep)
+          'f': ('af_heart', 1.08), 'fw': ('af_heart', 0.98), 'm': ('am_michael', 1.0), 'k': ('af_sky', 1.1)}
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 PORT = int(os.environ.get('PORT', '8765'))
 
@@ -99,15 +100,23 @@ def chunks(text, dur, t0=0.0):
     return res
 
 # ---------------- audio ----------------
+def pitch_shift(a, st):
+    """raise pitch by st semitones, keep duration (ffmpeg asetrate + atempo)"""
+    f = 2 ** (st / 12)
+    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'asetrate={SR * f:.0f},aresample={SR},atempo={1 / f:.6f}',
+                        '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], input=a.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).copy()
+
 _k = None
 def tts(text, v):
     global _k
     if _k is None:
         from kokoro_onnx import Kokoro
         _k = Kokoro(os.path.join(ROOT, 'tools/models/kokoro.onnx'), os.path.join(ROOT, 'tools/models/voices.bin'))
-    voice, speed = VOICES[v]
+    voice, speed, *pitch = VOICES[v]
     a, sr = _k.create(text, voice=voice, speed=speed, lang='en-us'); assert sr == SR
     a = a.astype(np.float32)
+    if pitch and pitch[0]: a = pitch_shift(a, pitch[0])
     if v == 'fw': a = np.convolve(a, np.ones(3) / 3, 'same') * 0.6   # softer, darker whisper-ish
     # trim silence
     nz = np.where(np.abs(a) > 0.01)[0]
@@ -144,11 +153,11 @@ async def render(slug, stills=None):
             names = stills or [L['shot'] for L in lines]
             tiles = []
             for n in names:
-                for k in (0.15, 0.5, 0.9):
+                for k in (0.05, 0.3, 0.55, 0.8, 0.97):   # 5 per shot: limbs through walls hide between samples
                     f = await grab(pg, n, k * 3.0, 3.0)
                     cv2.putText(f, f'{n} {k:.2f}', (12, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 255, 255), 3)
                     tiles.append(cv2.resize(f, (180, 320)))
-            cols = 9; rows = (len(tiles) + cols - 1) // cols
+            cols = 10; rows = (len(tiles) + cols - 1) // cols
             sheet = np.full((rows * 324, cols * 184, 3), 255, np.uint8)
             for i, tl in enumerate(tiles): sheet[(i // cols) * 324:(i // cols) * 324 + 320, (i % cols) * 184:(i % cols) * 184 + 180] = tl
             out = os.path.join(work, 'stills_sheet.jpg'); cv2.imwrite(out, sheet); print('stills ->', out)
@@ -159,7 +168,7 @@ async def render(slug, stills=None):
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', tmpv], stdin=subprocess.PIPE)
         audio = []; gl = set(cfg.get('glitch', [])); timeline = []; t_acc = 0.0
         for li, (L, (a, caps)) in enumerate(zip(lines, voice)):
-            lead = 0.0 if li == 0 else 0.04; tail = 0.1 if li < len(lines) - 1 else 0.4
+            lead = 0.0 if li == 0 else 0.04; tail = 0.22 if li < len(lines) - 1 else 0.4   # short breath between lines
             D = lead + len(a) / SR + tail; N = int(round(D * FPS)); D = N / FPS
             seg = np.zeros(int(round(D * SR)), np.float32); st = int(lead * SR); seg[st:st + len(a)] = a[:len(seg) - st]; audio.append(seg)
             for i in range(N):

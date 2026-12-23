@@ -5,15 +5,20 @@ A scheduled run (or Çınar in chat) asks for "a new Short". Follow this file ex
 
 ## What a Short looks like (format rules — learned from real analytics)
 
-- **Vertical 720x1280, 25–40 seconds.** Longer videos lost viewers halfway (avg view 33s of 67s).
+- **Vertical 720x1280, 45–60 seconds.** 28 s videos felt rushed (Çınar); the popular "In this town" videos run ~75 s. Give the rule time to sink in:
+  setup 3–4 lines, the rule being bent 3–4 lines, twist 2–3 lines, ending 1–2 lines (about 14–18 lines).
 - **First words are "In this town…" or "In this world…"** (alternate). That phrase is the trend hook.
-- **The first frame shows the strange/scary thing itself**, big and close, *while* the narrator says the opening line.
+- **The first frame shows the strange/scary thing itself, in its setting**: a medium/wide shot where the threat, the place and the main character
+  are all readable (camera already gliding toward them), *while* the narrator says the opening line and the rule (rule said within 3 s).
+  NOT an extreme close-up of a face with nothing else visible. Close-ups only later, for shock moments.
   No establishing shots, no fade from black, no slow pan. 40% of viewers swipe in the first second otherwise.
 - **Bright and readable on a phone.** At least half the shots in daylight or well lit. Characters large in frame.
 - **High-concept premise** beats generic horror: a strange rule of the world ("everyone has a number above their head",
   "you get one superpower at 13", "the town resets every Sunday"). Then: setup → event → twist that flips the setup → ending.
 - **First person**: the main character tells the story ("I", "my mom").
-- **Fast**: no pauses between lines, a new camera angle every 1–1.5 s (2–3 cuts per line), 1–2 word captions.
+- **Calm camera, steady talk**: the narrator keeps talking (a short breath between lines, no dead air), but shots last 2.5–5 s:
+  usually ONE shot per line with a slow glide/push, at most 2 cuts in a long line. ~80% wide or medium shots so characters and
+  props read on a phone; 1–2 word captions.
 - **Loop ending**: the last line leads back into the first ("…because in this town…" → "In this town…").
 - No chat bubbles, no player UI. Characters are classic Roblox/R6 avatars.
 - Quoted speech by women/kids uses another voice (`parts` with `v: f / fw / k`).
@@ -28,7 +33,10 @@ if a lesson conflicts with an older rule above, the lesson wins. Do not delete l
 
 <!-- lessons:start -->
 - (2026-12-21, from Çınar's earlier analytics) 40% swiped in the first second when the video opened on an establishing shot → frame 0 shows the threat itself.
-- (2026-12-21, from Çınar's earlier analytics) 67 s video kept only 33 s average → stay 25–40 s.
+- (2026-12-21, from Çınar's earlier analytics) 67 s video kept only 33 s average → stay 25–40 s. (retired 2026-12-23: Çınar found the 28 s videos rushed and too fast; popular format runs ~75 s → 45–60 s)
+- (2026-12-23, Çınar's review of noon-freeze vs popular videos) story developed too fast, voice too deep, hands/arms went through objects, opening was
+  an unreadable extreme close-up → 45–60 s, one calm shot per line, narrator voice `am_puck` 1.0 + 2.5 semitones (set in render_story.py),
+  medium/wide opening that shows threat + place + hero, and check for limbs/props clipping into anything (see Pipeline).
 - (2026-12-21, from Çınar's earlier analytics) black box with two eyes as monster: 25% stayed → detailed, well-built monsters only.
 <!-- lessons:end -->
 
@@ -44,11 +52,13 @@ bash tools/setup.sh                                   # every fresh session
 mkdir stories/<slug>                                  # slug: lowercase-with-dashes
 # write stories/<slug>/script.json and stories/<slug>/shots.js (see stories/tall-man for a full example)
 python3 tools/render_story.py <slug> --stills         # ALWAYS check work/<slug>/stills_sheet.jpg with Read
-# fix every bad shot: camera inside a wall/house, character out of frame, black/blown-out frame, wrong facing
+# fix every bad shot: camera inside a wall/house, character out of frame, black/blown-out frame, wrong facing,
+# ANY arm/hand/claw/prop going through a wall, hedge, ground, mailbox, another character or the camera; props shown at the wrong size
 python3 tools/render_story.py <slug>                  # -> videos/<slug>.mp4 + stories/<slug>/timeline.json (~10 s of render per 1 s of video)
 ```
 
-Then look at 4–6 stills of the final video (`ffmpeg -ss T -i videos/<slug>.mp4 -frames:v 1 x.png`) before publishing.
+Then check the WHOLE final video as a contact sheet (`ffmpeg -i videos/<slug>.mp4 -vf "fps=2,scale=144:256,tile=12x8" -frames:v 1 sheet.jpg`, Read it)
+and fix any clipping or unreadable frame before publishing; single stills miss the moments between samples.
 
 ### shots.js contract
 
