@@ -1,0 +1,104 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 4.0,
+  "text": "In this world, on your tenth birthday, the Pet Tree drops a pet just for you."
+ },
+ {
+  "shot": "pets",
+  "start": 4.0,
+  "end": 7.17,
+  "text": "Everybody gets one. A glowing bunny. A tiny dragon."
+ },
+ {
+  "shot": "walkup",
+  "start": 7.17,
+  "end": 9.6,
+  "text": "On my birthday, my mom took me to the tree."
+ },
+ {
+  "shot": "egg",
+  "start": 9.6,
+  "end": 11.97,
+  "text": "A purple egg dropped right into my hands."
+ },
+ {
+  "shot": "hatch",
+  "start": 11.97,
+  "end": 14.83,
+  "text": "It hatched into the cutest little thing I had ever seen."
+ },
+ {
+  "shot": "cute",
+  "start": 14.83,
+  "end": 17.23,
+  "text": "It had three shiny eyes and the biggest smile."
+ },
+ {
+  "shot": "mom",
+  "start": 17.23,
+  "end": 20.63,
+  "text": "My mom smiled. Ivy, it's perfect. Take good care of it."
+ },
+ {
+  "shot": "feed",
+  "start": 20.63,
+  "end": 23.47,
+  "text": "So I fed it. It ate the food. Then it ate the bowl."
+ },
+ {
+  "shot": "grow",
+  "start": 23.47,
+  "end": 28.1,
+  "text": "By lunch, it was as tall as me. By dinner, it was twice as tall as my mom."
+ },
+ {
+  "shot": "runaway",
+  "start": 28.1,
+  "end": 30.83,
+  "text": "The other pets ran away from it. Even the dragon."
+ },
+ {
+  "shot": "night",
+  "start": 30.83,
+  "end": 33.87,
+  "text": "That night, it stood next to my bed and watched me sleep."
+ },
+ {
+  "shot": "eyes",
+  "start": 33.87,
+  "end": 35.5,
+  "text": "It never blinked. Not once."
+ },
+ {
+  "shot": "morning",
+  "start": 35.5,
+  "end": 37.6,
+  "text": "This morning, it was taller than our house."
+ },
+ {
+  "shot": "collar",
+  "start": 37.6,
+  "end": 40.7,
+  "text": "And it had something in its teeth. A collar. My size."
+ },
+ {
+  "shot": "momporch",
+  "start": 40.7,
+  "end": 43.77,
+  "text": "My mom just waved from the porch. Be a good girl, Ivy."
+ },
+ {
+  "shot": "twist",
+  "start": 43.77,
+  "end": 47.23,
+  "text": "The Pet Tree doesn't give pets to kids. It gives kids to pets."
+ },
+ {
+  "shot": "last",
+  "start": 47.23,
+  "end": 50.6,
+  "text": "Now it's walking me back to the tree. Because in this world..."
+ }
+]

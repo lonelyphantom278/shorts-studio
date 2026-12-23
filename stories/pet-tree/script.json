@@ -1,0 +1,96 @@
+{
+ "title": "In this world... the Pet Tree drops a pet just for you",
+ "mood": "mystery",
+ "ambient": "amb_meadow",
+ "glitch": [
+  "twist"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "In this world, on your tenth birthday, the Pet Tree drops a pet just for you."
+  },
+  {
+   "shot": "pets",
+   "text": "Everybody gets one. A glowing bunny. A tiny dragon."
+  },
+  {
+   "shot": "walkup",
+   "text": "On my birthday, my mom took me to the tree."
+  },
+  {
+   "shot": "egg",
+   "text": "A purple egg dropped right into my hands."
+  },
+  {
+   "shot": "hatch",
+   "text": "It hatched into the cutest little thing I had ever seen."
+  },
+  {
+   "shot": "cute",
+   "text": "It had three shiny eyes and the biggest smile."
+  },
+  {
+   "shot": "mom",
+   "parts": [
+    {
+     "v": "n",
+     "t": "My mom smiled."
+    },
+    {
+     "v": "f",
+     "t": "Ivy, it's perfect. Take good care of it."
+    }
+   ]
+  },
+  {
+   "shot": "feed",
+   "text": "So I fed it. It ate the food. Then it ate the bowl."
+  },
+  {
+   "shot": "grow",
+   "text": "By lunch, it was as tall as me. By dinner, it was twice as tall as my mom."
+  },
+  {
+   "shot": "runaway",
+   "text": "The other pets ran away from it. Even the dragon."
+  },
+  {
+   "shot": "night",
+   "text": "That night, it stood next to my bed and watched me sleep."
+  },
+  {
+   "shot": "eyes",
+   "text": "It never blinked. Not once."
+  },
+  {
+   "shot": "morning",
+   "text": "This morning, it was taller than our house."
+  },
+  {
+   "shot": "collar",
+   "text": "And it had something in its teeth. A collar. My size."
+  },
+  {
+   "shot": "momporch",
+   "parts": [
+    {
+     "v": "n",
+     "t": "My mom just waved from the porch."
+    },
+    {
+     "v": "f",
+     "t": "Be a good girl, Ivy."
+    }
+   ]
+  },
+  {
+   "shot": "twist",
+   "text": "The Pet Tree doesn't give pets to kids. It gives kids to pets."
+  },
+  {
+   "shot": "last",
+   "text": "Now it's walking me back to the tree. Because in this world..."
+  }
+ ]
+}
