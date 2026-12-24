@@ -1,0 +1,98 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 4.43,
+  "text": "In this world, if you return a library book late, the Overdue comes to collect it."
+ },
+ {
+  "shot": "rule",
+  "start": 4.43,
+  "end": 8.93,
+  "text": "The librarian stamps the date inside the cover. Two weeks, Nora. Not one day more."
+ },
+ {
+  "shot": "pick",
+  "start": 8.93,
+  "end": 12.1,
+  "text": "I picked a big blue book that nobody had ever checked out."
+ },
+ {
+  "shot": "reading",
+  "start": 12.1,
+  "end": 15.77,
+  "text": "At home, I couldn't stop reading. The girl in it looked just like me."
+ },
+ {
+  "shot": "duedate",
+  "start": 15.77,
+  "end": 18.13,
+  "text": "The due date came, and I still wasn't finished."
+ },
+ {
+  "shot": "mom",
+  "start": 18.13,
+  "end": 21.5,
+  "text": "Mom saw the stamp and went pale. Nora! That book is due today!"
+ },
+ {
+  "shot": "ignore",
+  "start": 21.5,
+  "end": 24.0,
+  "text": "I said tomorrow. I had to know how it ended."
+ },
+ {
+  "shot": "three",
+  "start": 24.0,
+  "end": 27.23,
+  "text": "At three o'clock, every book on my shelf fell over at once."
+ },
+ {
+  "shot": "window",
+  "start": 27.23,
+  "end": 30.63,
+  "text": "Then something tapped on my window. Something made of old books."
+ },
+ {
+  "shot": "keeper",
+  "start": 30.63,
+  "end": 34.43,
+  "text": "It climbed in. Its mouth was full of teeth, sharp as paper cuts."
+ },
+ {
+  "shot": "offer",
+  "start": 34.43,
+  "end": 37.27,
+  "text": "I held the book out. Here! Take it! I'm sorry!"
+ },
+ {
+  "shot": "wrist",
+  "start": 37.27,
+  "end": 40.77,
+  "text": "But it didn't want the book. It grabbed my wrist and turned it over."
+ },
+ {
+  "shot": "barcode",
+  "start": 40.77,
+  "end": 44.23,
+  "text": "There was a barcode on my arm. I always thought it was a birthmark."
+ },
+ {
+  "shot": "momdoor",
+  "start": 44.23,
+  "end": 49.1,
+  "text": "Mom stood in the doorway, crying. I'm sorry, sweetie. I should have brought you back twelve years ago."
+ },
+ {
+  "shot": "street",
+  "start": 49.1,
+  "end": 52.67,
+  "text": "The Overdue walked me back to the library, in broad daylight."
+ },
+ {
+  "shot": "last",
+  "start": 52.67,
+  "end": 57.43,
+  "text": "Now I sit on a shelf, waiting for someone to check me out. Because in this world..."
+ }
+]
