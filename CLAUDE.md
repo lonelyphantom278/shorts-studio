@@ -8,23 +8,32 @@ A scheduled run (or Çınar in chat) asks for "a new Short". Follow this file ex
 - **Vertical 720x1280, 45–60 seconds.** 28 s videos felt rushed (Çınar); the popular "In this town" videos run ~75 s. Give the rule time to sink in:
   setup 3–4 lines, the rule being bent 3–4 lines, twist 2–3 lines, ending 1–2 lines (about 14–18 lines).
 - **First words are "In this town…" or "In this world…"** (alternate). That phrase is the trend hook.
-- **The first frame shows the strange/scary thing itself, in its setting**: a medium/wide shot where the threat, the place and the main character
-  are all readable (camera already gliding toward them), *while* the narrator says the opening line and the rule (rule said within 3 s).
-  NOT an extreme close-up of a face with nothing else visible. Close-ups only later, for shock moments.
-  No establishing shots, no fade from black, no slow pan. 40% of viewers swipe in the first second otherwise.
-- **Bright and readable on a phone.** At least half the shots in daylight or well lit. Characters large in frame.
+- **The first frame shows the premise as ONE striking image with the kid in it** (12 candles on a cake + the kid; a kid splashed with paint
+  on a grey street; the monster + kid + place if the premise is a monster): medium shot, everything readable on a phone, camera already moving,
+  *while* the narrator says the opening line and the rule (rule said within 2–3 s).
+  NOT a close-up of a face, a mouth or a prop with nothing else visible. No establishing shots, no fade from black, no slow pan.
+- **Bright, colourful, readable on a phone.** Strong colour contrast (saturated toy colours, or a deliberately grey world where the
+  important colourful thing pops); no murky grey/dark frames. Characters BIG in frame (head + torso fill much of it), faces change
+  expression on almost every beat (`c.face(...)`).
 - **High-concept premise** beats generic horror: a strange rule of the world ("everyone has a number above their head",
   "you get one superpower at 13", "the town resets every Sunday"). Then: setup → event → twist that flips the setup → ending.
+- **The story is the kid's plan / adventure**, not a monster attack: named people (best friend, grandma, a neighbour, a pet with a name),
+  specific funny or relatable details ("that man owes me five dollars", "don't laugh, it was the only plan I had"), a community around them.
+  The threat arrives mid-story. Twist/ending is warm, funny or clever (grandma has been pretending for 60 years), not only "it got me".
 - **First person**: the main character tells the story ("I", "my mom").
-- **Calm camera, steady talk**: the narrator keeps talking (a short breath between lines, no dead air), but shots last 2.5–5 s:
-  usually ONE shot per line with a slow glide/push, at most 2 cuts in a long line. ~80% wide or medium shots so characters and
-  props read on a phone; 1–2 word captions.
+- **Calm story, lively picture** (Çınar approved 2026-12-24, from the popular references): the STORY never rushes (every beat clear,
+  45–60 s), but the picture cuts every ~1.5 s: 2–3 simple, mostly static shots per line (`cut(t, D, a, b, c)`), each one showing
+  literally what that part of the line says (the clock at "midnight", the name written on the arm, the dog on his foot). Readable
+  text on props is great. Mostly medium shots and medium close-ups of the characters; wide shots for place and scale.
+- **Audio never stops**: no silence between lines (voice + music continuous).
+- **Captions small**: 1–3 words at a time, the spoken word highlighted in yellow (render_story.py does this).
 - **Loop ending**: the last line leads back into the first ("…because in this town…" → "In this town…").
 - No chat bubbles, no player UI. Characters are classic Roblox/R6 avatars.
 - Quoted speech by women/kids uses another voice (`parts` with `v: f / fw / k`).
-- The monster/threat must look good. A black box with two eyes did badly (25% stayed). Build monsters with real
-  detail in shots.js `setup()`: long limbs, claws, hunched pose, many sharp teeth (ConeGeometry rows), glowing eyes,
-  emissive bits that bloom. Never reuse the previous video's monster.
+- A monster is OPTIONAL (Çınar approved 2026-12-24): the rule itself, strange people (lantern men) or a machine can be the threat.
+  If there is a monster/creature/robot it must look good: a black box with two eyes did badly (25% stayed). Build it with real
+  detail in shots.js `setup()`: readable silhouette, glowing eyes or a face that changes expression, many sharp teeth (ConeGeometry rows),
+  emissive bits that bloom. Never reuse the previous video's threat.
 
 ## Lessons from analytics (READ BEFORE WRITING A NEW SHORT — these override taste)
 
@@ -50,6 +59,10 @@ if a lesson conflicts with an older rule above, the lesson wins. Do not delete l
   if a second video shows >120% average viewed.
 - (2026-12-24) every video stalled at 1.2–1.9K views after day one and only 1 share in 8 videos → the next push must come from a higher
   stayed-to-watch rate; the first frame and first line matter more than anything later in the video.
+- (2026-12-24, Çınar approved; 2 popular references in analytics/references.md, 2.5M views and 300K likes) the hits open on the premise
+  as one striking image with the kid, tell the kid's plan with named people and funny specific details, cut every ~1–1.3 s with simple
+  literal shots, keep characters big and expressive, never let the audio go silent, use small 1–3 word captions, and end on a warm or
+  funny reveal; the threat comes mid-story and need not be a monster → format rules above updated (calm story, lively picture).
 <!-- lessons:end -->
 
 ## Variety (avoid "mass-produced" look)
@@ -91,12 +104,17 @@ Add new sets inside your story's `setup()` (e.g. at x=1000 so they never overlap
 
 1. `git add stories/<slug> videos/<slug>.mp4 rotation.json && git commit -m "Short: <slug>" && git -c push.negotiate=true push origin HEAD`
 2. Public URL: `https://raw.githubusercontent.com/lonelyphantom278/shorts-studio/main/videos/<slug>.mp4` (check it returns 200).
-3. `createScheduledPost` with providers youtube, `youtubeData.type = "short"`, **`privacy = "private"`** (Çınar approves and makes it public),
+0. **Final review before publishing** (Çınar, 2026-12-24: videos now go out PUBLIC with no human check, so this is the only check):
+   watch the WHOLE final mp4 once more from the start: a contact sheet at 4 fps (`fps=4,scale=144:256,tile=12x10`, several sheets if needed)
+   Read in full, plus the first 3 s at full size; listen-check with `silencedetect=noise=-35dB:d=0.4` (no gaps) and check that the
+   narration matches the script (no cut-off words). Fix and re-render anything wrong: clipping, unreadable frame, black/blown-out frame,
+   wrong caption, frozen shot, a frame that is not the story. Only a video that passes this goes up.
+3. `createScheduledPost` with providers youtube, `youtubeData.type = "short"`, **`privacy = "public"`** (Çınar, 2026-12-24: publish public directly),
    `madeForKids: false`, category FILM_ANIMATION, title = the opening hook line + an emoji + `#roblox #shorts`, date = now + 5 minutes,
    timezone Europe/Istanbul. Voice is our own engine, so no ElevenLabs credit is needed. Set `isAiGeneratedContent: false`
    (stylized 3D animation, not realistic synthetic media).
 4. Tell Çınar (PushNotification if available, and in the final message): the title, the story in 2 sentences, and that it is
-   waiting as **private** in YouTube Studio for him to make public. Never publish as public unless he says so in that session.
+   scheduled as **public** (with the time). If the final review found something you could not fix, publish it **private** instead and say why.
 
 ## Compilation every 10 Shorts (Çınar, 2026-12-24)
 
@@ -111,9 +129,9 @@ It writes `videos/compilation-<n>.mp4` (1280x720 landscape, each Short centred o
 GitHub takes it), `videos/compilation-<n>.jpg` (1280x720 thumbnail: two monsters + big title) and `compilations.json` (title, description with
 chapter timestamps). Check a contact sheet of the mp4 and Read the thumbnail before publishing.
 Publish like a Short but as a normal video: commit + push, check both raw URLs return 200, then `createScheduledPost` with youtube,
-`youtubeData.type = "video"`, **privacy "private"**, madeForKids false, FILM_ANIMATION, `isAiGeneratedContent: false`, title and description
+`youtubeData.type = "video"`, **privacy "public"** (after the same full final review), madeForKids false, FILM_ANIMATION, `isAiGeneratedContent: false`, title and description
 (chapters) from compilations.json, `videoThumbnailUrl` = raw URL of the jpg (if Metricool rejects the thumbnail, retry without it and tell Çınar
-to set the thumbnail by hand), date now + 5 min, Europe/Istanbul. Tell Çınar it is waiting as private, with the title.
+to set the thumbnail by hand), date now + 5 min, Europe/Istanbul. Tell Çınar it is scheduled as public, with the title.
 
 ## Do not
 - Do not commit the voice models (tools/models), work/ files, or any music you did not make (tools/music.py makes royalty-free music).

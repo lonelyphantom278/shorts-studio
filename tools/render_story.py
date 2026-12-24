@@ -51,35 +51,40 @@ async def grab(pg, name, t, D):
     return cv2.imdecode(np.frombuffer(base64.b64decode(url.split(',')[1]), np.uint8), cv2.IMREAD_COLOR)
 
 # ---------------- look ----------------
-FONT = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Montserrat-900.ttf'), 70)
+FONT = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Montserrat-900.ttf'), 50)
+YELLOW = (255, 214, 40)
 _cap = {}
-def cap_img(text, color):
-    key = (text, color)
+def cap_img(words, idx, color):
+    """1-3 words, the spoken word (idx) in yellow, the rest in `color` (white for the narrator, light blue for quoted voices)"""
+    key = (tuple(words), idx, color)
     if key not in _cap:
-        im = Image.new('RGBA', (W, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        words = text.split(); lines = []; cur = ''
-        for w_ in words:
-            t2 = (cur + ' ' + w_).strip()
-            if d.textlength(t2, font=FONT) > W - 90 and cur: lines.append(cur); cur = w_
-            else: cur = t2
-        lines.append(cur); y = 130 - len(lines) * 42
+        im = Image.new('RGBA', (W, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        sp = d.textlength(' ', font=FONT); ws = [d.textlength(w_, font=FONT) for w_ in words]
+        lines, cur, cw = [], [], 0                                  # wrap by words, keep their indexes
+        for i, w_ in enumerate(ws):
+            if cur and cw + sp + w_ > W - 90: lines.append(cur); cur, cw = [], 0
+            cw += (sp if cur else 0) + w_; cur.append(i)
+        lines.append(cur); y = 100 - len(lines) * 31
         for ln in lines:
-            tw = d.textlength(ln, font=FONT); d.text(((W - tw) / 2, y), ln, font=FONT, fill=color + (255,), stroke_width=9, stroke_fill=(0, 0, 0, 255)); y += 84
+            tw = sum(ws[i] for i in ln) + sp * (len(ln) - 1); x = (W - tw) / 2
+            for i in ln:
+                d.text((x, y), words[i], font=FONT, fill=(YELLOW if i == idx else color) + (255,), stroke_width=7, stroke_fill=(0, 0, 0, 255)); x += ws[i] + sp
+            y += 62
         _cap[key] = im
     return _cap[key]
 
-def caption(frame, text, age, color=(255, 255, 255)):
-    im = cap_img(text, color); sc = 1.0 + 0.2 * max(0, 1 - age / 0.1)
-    if sc != 1.0: im = im.resize((int(W * sc), int(260 * sc)), Image.BILINEAR)
-    ov = np.array(im); h, w = ov.shape[:2]; x0 = (W - w) // 2; y0 = int(H * 0.60) - (h - 260) // 2
+def caption(frame, words, idx, age, color=(255, 255, 255)):
+    im = cap_img(words, idx, color); sc = 1.0 + 0.12 * max(0, 1 - age / 0.08)
+    if sc != 1.0: im = im.resize((int(W * sc), int(200 * sc)), Image.BILINEAR)
+    ov = np.array(im); h, w = ov.shape[:2]; x0 = (W - w) // 2; y0 = int(H * 0.60) - (h - 200) // 2
     xs, xe = max(0, x0), min(W, x0 + w); ov = ov[:, xs - x0: xs - x0 + (xe - xs)]
     a = ov[..., 3:4].astype(np.float32) / 255; reg = frame[y0:y0 + h, xs:xe].astype(np.float32)
     frame[y0:y0 + h, xs:xe] = (reg * (1 - a) + ov[..., :3][..., ::-1].astype(np.float32) * a).astype(np.uint8)
     return frame
 
 def grade(f):
-    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV); hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=1.12)
-    return cv2.convertScaleAbs(cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR), alpha=1.04, beta=-3)
+    hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV); hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=1.45)
+    return cv2.convertScaleAbs(cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR), alpha=1.06, beta=6)
 
 rng = np.random.default_rng(7)
 def glitch(f):
@@ -89,14 +94,17 @@ def glitch(f):
     return f
 
 def chunks(text, dur, t0=0.0):
-    words = text.replace('...', '…').split(); out = []; cur = []
+    """-> [(start, end, words_of_group, index_of_spoken_word)]: groups of <=3 words (break after punctuation), timed by word length"""
+    words = text.replace('...', '…').split(); groups, cur = [], []
     for w_ in words:
         cur.append(w_)
-        if len(cur) >= 2 or w_[-1] in '.,!?…"': out.append(' '.join(cur)); cur = []
-    if cur: out.append(' '.join(cur))
-    tot = sum(len(c) + 4 for c in out) or 1; t = t0; res = []
-    for c in out:
-        d = dur * (len(c) + 4) / tot; res.append((t, t + d, c.replace('…', '...').replace('"', '').upper())); t += d
+        if len(cur) >= 3 or w_[-1] in '.,!?…"': groups.append(cur); cur = []
+    if cur: groups.append(cur)
+    tot = sum(len(w_) + 2 for w_ in words) or 1; t = t0; res = []
+    for g in groups:
+        clean = [w_.replace('…', '...').replace('"', '').upper() for w_ in g]
+        for i, w_ in enumerate(g):
+            d = dur * (len(w_) + 2) / tot; res.append((t, t + d, clean, i)); t += d
     return res
 
 # ---------------- audio ----------------
@@ -131,8 +139,8 @@ def build_voice(lines, workdir):
         for j, p in enumerate(parts):
             a = tts(p['t'], p['v'])
             if j: segs.append(np.zeros(int(0.06 * SR), np.float32)); t += 0.06
-            d = len(a) / SR; col = (255, 255, 255) if p['v'] == 'n' else (255, 220, 70)
-            caps += [(a0, a1, c, col) for a0, a1, c in chunks(p['t'], d, t)]
+            d = len(a) / SR; col = (255, 255, 255) if p['v'] == 'n' else (150, 225, 255)
+            caps += [(a0, a1, g, k, col) for a0, a1, g, k in chunks(p['t'], d, t)]
             segs.append(a); t += d
         a = np.concatenate(segs); sf.write(os.path.join(workdir, f'line{i:02d}.wav'), a, SR)
         out.append((a, caps))
@@ -168,15 +176,17 @@ async def render(slug, stills=None):
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', tmpv], stdin=subprocess.PIPE)
         audio = []; gl = set(cfg.get('glitch', [])); timeline = []; t_acc = 0.0
         for li, (L, (a, caps)) in enumerate(zip(lines, voice)):
-            lead = 0.0 if li == 0 else 0.04; tail = 0.22 if li < len(lines) - 1 else 0.4   # short breath between lines
+            lead = 0.0 if li == 0 else 0.03; tail = 0.1 if li < len(lines) - 1 else 0.4   # tiny breath only: audio never goes silent
             D = lead + len(a) / SR + tail; N = int(round(D * FPS)); D = N / FPS
             seg = np.zeros(int(round(D * SR)), np.float32); st = int(lead * SR); seg[st:st + len(a)] = a[:len(seg) - st]; audio.append(seg)
             for i in range(N):
                 t = i / FPS; f = grade(await grab(pg, L['shot'], t, D))
                 if L['shot'] in gl and rng.random() < 0.07: f = glitch(f)
                 ct = t - lead
-                for a0, a1, c, col in caps:
-                    if a0 <= ct < a1 + (0.2 if (a0, a1, c, col) == caps[-1] else 0): f = caption(f, c, ct - a0, col); break
+                for ci, (a0, a1, g, k, col) in enumerate(caps):
+                    if a0 <= ct < a1 + (0.2 if ci == len(caps) - 1 else 0):
+                        g0 = next(j for j in range(ci, -1, -1) if j == 0 or caps[j - 1][2] is not g)   # first word of this group: pop once per group
+                        f = caption(f, g, k, ct - caps[g0][0], col); break
                 ff.stdin.write(f.tobytes())
             timeline.append({'shot': L['shot'], 'start': round(t_acc, 2), 'end': round(t_acc + D, 2),
                              'text': L.get('text') or ' '.join(p['t'] for p in L['parts'])}); t_acc += D
