@@ -102,13 +102,13 @@ Add new sets inside your story's `setup()` (e.g. at x=1000 so they never overlap
 
 ## Publishing (Metricool connector, brand blogId 9119509, YouTube channel connected)
 
-1. `git add stories/<slug> videos/<slug>.mp4 rotation.json && git commit -m "Short: <slug>" && git -c push.negotiate=true push origin HEAD`
-2. Public URL: `https://raw.githubusercontent.com/lonelyphantom278/shorts-studio/main/videos/<slug>.mp4` (check it returns 200).
 0. **Final review before publishing** (Çınar, 2026-12-24: videos now go out PUBLIC with no human check, so this is the only check):
    watch the WHOLE final mp4 once more from the start: a contact sheet at 4 fps (`fps=4,scale=144:256,tile=12x10`, several sheets if needed)
    Read in full, plus the first 3 s at full size; listen-check with `silencedetect=noise=-35dB:d=0.4` (no gaps) and check that the
    narration matches the script (no cut-off words). Fix and re-render anything wrong: clipping, unreadable frame, black/blown-out frame,
    wrong caption, frozen shot, a frame that is not the story. Only a video that passes this goes up.
+1. `git add stories/<slug> videos/<slug>.mp4 rotation.json && git commit -m "Short: <slug>" && git -c push.negotiate=true push origin HEAD`
+2. Public URL: `https://raw.githubusercontent.com/lonelyphantom278/shorts-studio/main/videos/<slug>.mp4` (check it returns 200).
 3. `createScheduledPost` with providers youtube, `youtubeData.type = "short"`, **`privacy = "public"`** (Çınar, 2026-12-24: publish public directly),
    `madeForKids: false`, category FILM_ANIMATION, title = the opening hook line + an emoji + `#roblox #shorts`, date = now + 5 minutes,
    timezone Europe/Istanbul. Voice is our own engine, so no ElevenLabs credit is needed. Set `isAiGeneratedContent: false`
