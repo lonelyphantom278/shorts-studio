@@ -1,1 +1,9 @@
 date,slug,views,avg_s,length_s,pct,likes,comments,shares,drop_line
+2026-12-24,stillwater,1200,51,99,52,18,,0,stayed_to_watch=58.0%
+2026-12-24,ice-cream-truck,1400,37,67,56,16,,0,stayed_to_watch=63.3% (slug guessed from title "In This Town!")
+2026-12-24,tall-man,1600,21,31,68,7,,0,stayed_to_watch=41.7%
+2026-12-24,sun-eye,1400,21,28,75,8,,0,stayed_to_watch=54.6%
+2026-12-24,bell-tower,1900,24,28,86,11,,0,stayed_to_watch=36.2%
+2026-12-24,snow-builder,1300,23,28,84,18,,0,stayed_to_watch=46.0%
+2026-12-24,noon-freeze,1300,49,29,169,22,,0,stayed_to_watch=45.8% (rewatched/looped)
+2026-12-24,pet-tree,1200,29,51,,15,,1,stayed_to_watch=51.4% (retention curve not ready)
