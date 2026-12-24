@@ -97,7 +97,18 @@ export function shots(E) { const { show, place, cam, ... , C } = E; return { sho
 and `cam(pos, target)`. Faces: angry blank cry grin happy neutral sad shock smug sus talk worried, or 'own'.
 Sets in engine/common.js: street (road along x, z=0; 16 houses, `houseX(i)`, north houses z=-27 door at z≈-21; south z=+27),
 bedroom (`room`, at z=400, beds, window, curtains), hallway with front door (`hall`, z=600, door at z=585), lamps (`lampsOn(x)`).
-Add new sets inside your story's `setup()` (e.g. at x=1000 so they never overlap the street). Never place two floors at the same height
+**Use the shared library `E.lib` (engine/lib.js) instead of building from bare boxes** — see `stories/lib-demo` for every piece in use:
+- Detailed sets (call once in setup, each at its own origin x ≥ 3000, 400 apart): `lib.kitchen(x,z)`, `lib.classroom(x,z,'board text')` (`S.board(text)`
+  changes it), `lib.park(x,z)`, `lib.shop(x,z,'NAME')`; in a shot: `S.show(); S.light()` (after `DAY()`), characters at `S.spots.*`
+  (seats are `[x,y,z,yaw]` → `place(c,x,z,yaw,y); sit(c)`). `lib.furnishBedroom()` fills the engine bedroom, `lib.decorateStreet()` adds fences,
+  flowering bushes, yard trees and parked cars to the street.
+- Props: `lib.car(color)`, `lib.sign(text, opts)`, `lib.tree/bush/fence/plant(group, …)`, `lib.txt(text)` (canvas texture for readable text on props).
+- Poses (on top of `show()`): `lib.pose(c, name, t, k)` with wave, point, pointUp, armsUp, cheer, crossed, hipHands, headHands, facepalm, shrug, think,
+  scared, cry, hold, give, talk, jump, sitFloor, kneel, run, sneak, lookBack. Change `c.face(...)` with the pose.
+- Shots: `lib.cut(t, D, f0, f1, f2)` / `lib.cutAt(t, D, [.4, .7], …)` for 2–3 shots per line (each fi gets local t, D), `lib.glide(t, D, from, to, target, fov)`,
+  `lib.shotOn(t, D, c, {dist, yaw, side})` for a quick medium shot of a character (dist 7 = medium close, 11 = medium, 16 = full body).
+Add a new set to engine/lib.js (not only to one story) when it could serve other stories too.
+Add story-only sets inside your story's `setup()` (e.g. at x=1000 so they never overlap the street). Never place two floors at the same height
 (z-fighting flicker); interiors must call `INSIDE()` or `interiorLight()` which hide the street.
 
 ## Publishing (Metricool connector, brand blogId 9119509, YouTube channel connected)

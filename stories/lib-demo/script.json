@@ -1,0 +1,127 @@
+{
+ "title": "library demo (not a Short, never published)",
+ "mood": "happy",
+ "ambient": "amb_morning",
+ "lines": [
+  {
+   "shot": "kitchen",
+   "text": "demo"
+  },
+  {
+   "shot": "classroom",
+   "text": "demo"
+  },
+  {
+   "shot": "park",
+   "text": "demo"
+  },
+  {
+   "shot": "shop",
+   "text": "demo"
+  },
+  {
+   "shot": "bedroom",
+   "text": "demo"
+  },
+  {
+   "shot": "street",
+   "text": "demo"
+  },
+  {
+   "shot": "poses1",
+   "text": "demo"
+  },
+  {
+   "shot": "poses2",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_wave",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_point",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_pointUp",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_armsUp",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_cheer",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_crossed",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_hipHands",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_headHands",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_facepalm",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_shrug",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_think",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_scared",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_cry",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_hold",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_give",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_talk",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_jump",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_sitFloor",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_kneel",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_run",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_sneak",
+   "text": "demo"
+  },
+  {
+   "shot": "pose_lookBack",
+   "text": "demo"
+  }
+ ]
+}

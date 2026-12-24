@@ -5,6 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { makeLib } from './lib.js';
 // quality: ?q=hi -> 1.5x supersampling (smooth edges), ambient occlusion (contact shadows in corners/under objects), soft shadows
 const HQ = new URLSearchParams(location.search).get('q') === 'hi';
 const PR = HQ ? 1.5 : 1;
@@ -261,12 +262,14 @@ function hideAll() {
   pts.forEach(p => { p.intensity = 0; p.distance = 30; }); shadowSpot.intensity = 0; fdoor.rotation.y = 0; fdoor.position.z = 600 - 15; outside.material.color.set(0x8f9ab4);
   windows.forEach(w => w.material.color.set(0xffd27a)); camera.up.set(0, 1, 0); camera.fov = 50; camera.updateProjectionMatrix(); Object.values(doors).forEach(d => d.rotation.y = 0);
   curtains.forEach((c, i) => c.position.x = -5 + (i ? 2.4 : -2.4)); blanket.visible = false; scene.fog = null; sun.intensity = 2.5;
+  if (window.E && window.E.lib) window.E.lib.hideSets();
 }
 // expose everything a story needs
 window.E = { THREE, scene, camera, renderer, composer, bloom, sky, skyMat, stars, moon, hemi, sun, setSun, pts, std, basic, box, canvasTex, tex, loadImg,
   lerp, clamp01, ease, hash, v3, loadAvatar, reset, place, walk, run, idle, sit, bedPose, LA, RA, LL, RL, HD, FACE_NAMES, faceImgs,
   DAY, NIGHT, FOG, INSIDE, interiorLight, flicker, street, houses, windows, doors, lampList, lampBulbs, room, curtains, blanket, hall, fdoor, outside, shadowSpot,
   show, cam, camCut, lampsOn, houseX, hideAll, C };
+E.lib = makeLib(E);
 (async () => {
   const slug = new URLSearchParams(location.search).get('story');
   const mod = await import(`/stories/${slug}/shots.js`);
