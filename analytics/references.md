@@ -25,3 +25,27 @@ What it does (measured):
 
 Compared with what we do: our colours are grey and dark, our characters small in wide shots, our captions huge and white-only, our stories
 lean on a monster attack instead of a clever plan and an emotional twist.
+
+## ref2 — 300K likes, 107 s, 360x640 (sent 2026-12-24)
+Story: a town where everything you own turns grey; colour only comes from a rainbow well once a year. Named characters (Rex in an alien hat,
+the Professor, Iris). The Professor builds a giant painting robot; Rex sneaks into the workshop and turns it on; it stomps through town
+splashing paint, its face screen turns red ("no, stop"), Rex has to take control; ending is a comic punishment (scrubbing 4,000 houses).
+
+What it does (measured):
+- **Frame 0** = the premise as a striking image with a character: a kid splattered in red paint on a grey street, medium shot. No monster yet.
+- **The threat arrives mid-story** (the robot, ~40 s) and is built well: big, readable face screen whose expression changes (calm cyan → angry red).
+- **Cuts every ~1.1 s** (100 cuts in 107 s), each shot simple; long story (107 s) with many small beats.
+- **Audio never stops** (no silence ≥0.25 s).
+- **Captions tiny**: one word at a time, small white text, lower-middle of the frame.
+- **Characters big and expressive**, many named characters, a whole community (crowds at the fair, neighbours).
+- **Every line shown literally** (equations on a chalkboard for "the Professor", suitcases for "people left", the rainbow well).
+- **Colour as story**: the town is deliberately grey (saturation 59–79) so the colourful objects pop; colour contrast, not just saturation.
+- Humour throughout; ending is funny, not a jump scare.
+
+## Common to ref1 + ref2 (2 references agree → rules in CLAUDE.md once Çınar confirms)
+- Frame 0 shows the premise as one striking image WITH the kid (cake + candles; kid splashed in paint), medium shot, rule in the first ~2 s.
+- The story is the kid's plan/adventure with named people and specific funny details; the threat is not the opening and need not be a monster.
+- Many simple shots (a cut every ~1–1.5 s) while the story beats stay clear; audio continuous (no silences).
+- Characters big in frame with frequent expression changes; every line illustrated literally by a prop or action.
+- Small captions (1–3 words), not big blocks.
+- Twist/ending: warm or funny reveal (grandma pretending for 60 years; scrubbing 4,000 houses), not only "the monster got me".
