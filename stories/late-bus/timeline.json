@@ -1,0 +1,92 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 5.07,
+  "text": "In this town, if you miss the seven o'clock school bus, the seven oh one bus comes for you."
+ },
+ {
+  "shot": "rule",
+  "start": 5.07,
+  "end": 9.73,
+  "text": "My mom says it every single morning. Never get on the seven oh one, Theo. Never."
+ },
+ {
+  "shot": "stop",
+  "start": 9.73,
+  "end": 13.43,
+  "text": "So every day, I'm at the bus stop early. I have never been late."
+ },
+ {
+  "shot": "alarm",
+  "start": 13.43,
+  "end": 15.9,
+  "text": "Then one morning, my alarm clock didn't ring."
+ },
+ {
+  "shot": "missed",
+  "start": 15.9,
+  "end": 19.93,
+  "text": "I ran outside just in time to see my bus turn the corner without me."
+ },
+ {
+  "shot": "silent",
+  "start": 19.93,
+  "end": 23.03,
+  "text": "The whole street went quiet. Even the birds stopped singing."
+ },
+ {
+  "shot": "greybus",
+  "start": 23.03,
+  "end": 27.43,
+  "text": "Then an old grey bus rolled up, and its doors folded open by themselves."
+ },
+ {
+  "shot": "driver",
+  "start": 27.43,
+  "end": 33.8,
+  "text": "The driver was way too tall for his seat. His arms bent in three places, and his smile was full of teeth."
+ },
+ {
+  "shot": "late",
+  "start": 33.8,
+  "end": 36.73,
+  "text": "He leaned toward me and whispered. Late again, Theo."
+ },
+ {
+  "shot": "again",
+  "start": 36.73,
+  "end": 39.83,
+  "text": "Again? I had never been late. Not once in my whole life."
+ },
+ {
+  "shot": "windows",
+  "start": 39.83,
+  "end": 42.03,
+  "text": "Then I looked at the kids sitting behind him."
+ },
+ {
+  "shot": "twist",
+  "start": 42.03,
+  "end": 46.33,
+  "text": "Every seat was full of me. Same backpack. Same face. Every single seat."
+ },
+ {
+  "shot": "mornings",
+  "start": 46.33,
+  "end": 50.13,
+  "text": "Each one of them was a morning I thought was my first time being late."
+ },
+ {
+  "shot": "doors",
+  "start": 50.13,
+  "end": 53.97,
+  "text": "I don't remember climbing in. I only heard the doors close behind me."
+ },
+ {
+  "shot": "last",
+  "start": 53.97,
+  "end": 57.67,
+  "text": "And tomorrow, my alarm won't ring again. Because in this town..."
+ }
+]

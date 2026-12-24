@@ -1,0 +1,27 @@
+{
+ "title": "In this town... if you miss the 7:00 bus, the 7:01 bus comes for you",
+ "mood": "mystery",
+ "ambient": "amb_morning",
+ "glitch": ["twist", "mornings"],
+ "lines": [
+  {"shot": "hook", "text": "In this town, if you miss the seven o'clock school bus, the seven oh one bus comes for you."},
+  {"shot": "rule", "parts": [
+    {"v": "n", "t": "My mom says it every single morning."},
+    {"v": "f", "t": "Never get on the seven oh one, Theo. Never."}]},
+  {"shot": "stop", "text": "So every day, I'm at the bus stop early. I have never been late."},
+  {"shot": "alarm", "text": "Then one morning, my alarm clock didn't ring."},
+  {"shot": "missed", "text": "I ran outside just in time to see my bus turn the corner without me."},
+  {"shot": "silent", "text": "The whole street went quiet. Even the birds stopped singing."},
+  {"shot": "greybus", "text": "Then an old grey bus rolled up, and its doors folded open by themselves."},
+  {"shot": "driver", "text": "The driver was way too tall for his seat. His arms bent in three places, and his smile was full of teeth."},
+  {"shot": "late", "parts": [
+    {"v": "n", "t": "He leaned toward me and whispered."},
+    {"v": "m", "t": "Late again, Theo."}]},
+  {"shot": "again", "text": "Again? I had never been late. Not once in my whole life."},
+  {"shot": "windows", "text": "Then I looked at the kids sitting behind him."},
+  {"shot": "twist", "text": "Every seat was full of me. Same backpack. Same face. Every single seat."},
+  {"shot": "mornings", "text": "Each one of them was a morning I thought was my first time being late."},
+  {"shot": "doors", "text": "I don't remember climbing in. I only heard the doors close behind me."},
+  {"shot": "last", "text": "And tomorrow, my alarm won't ring again. Because in this town..."}
+ ]
+}
