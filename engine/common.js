@@ -4,17 +4,25 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+// quality: ?q=hi -> 1.5x supersampling (smooth edges), ambient occlusion (contact shadows in corners/under objects), soft shadows
+const HQ = new URLSearchParams(location.search).get('q') === 'hi';
+const PR = HQ ? 1.5 : 1;
 
 const W = 720, H = 1280;
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.setSize(W, H); renderer.setPixelRatio(PR);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 1500);
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer); composer.setPixelRatio(PR);
 composer.addPass(new RenderPass(scene, camera));
+let gtao = null;
+if (HQ) { gtao = new GTAOPass(scene, camera, W * PR, H * PR); gtao.blendIntensity = 1.0;
+  gtao.updateGtaoMaterial({ radius: 1.6, distanceExponent: 1.5, thickness: 2, scale: 1 }); composer.addPass(gtao);
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.55, 0.45, 0.88); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -116,7 +124,7 @@ const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position
   new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false })); scene.add(stars);
 const moon = new THREE.Mesh(new THREE.SphereGeometry(18, 24, 16), basic(0xf4f1dd, { fog: false })); moon.position.set(-250, 260, -560); scene.add(moon);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x556644, 1.0); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffffff, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+const sun = new THREE.DirectionalLight(0xffffff, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(HQ ? 4096 : 2048, HQ ? 4096 : 2048); if (HQ) sun.shadow.radius = 3; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
 function setSun(col, I, at, off = [30, 60, 35], span = 45) { sun.color.set(col); sun.intensity = I; sun.target.position.set(...at);
   sun.position.set(at[0] + off[0], at[1] + off[1], at[2] + off[2]); const c = sun.shadow.camera; c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.far = 300; c.updateProjectionMatrix(); }

@@ -36,7 +36,8 @@ async def open_page(p, slug):
     b = await p.chromium.launch(executable_path=CHROME, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     pg = await b.new_page(viewport={'width': W, 'height': H})
     msgs = []; pg.on('console', lambda m: msgs.append(m.text)); pg.on('pageerror', lambda e: msgs.append('ERR ' + str(e)))
-    await pg.goto(f'http://127.0.0.1:{PORT}/engine/index.html?story={slug}')
+    q = '&q=hi' if os.environ.get('QUALITY', 'hi') == 'hi' else ''
+    await pg.goto(f'http://127.0.0.1:{PORT}/engine/index.html?story={slug}{q}')
     for _ in range(900):
         if await pg.evaluate('!!window.ready'): break
         await asyncio.sleep(0.1)
@@ -48,7 +49,8 @@ async def open_page(p, slug):
 
 async def grab(pg, name, t, D):
     url = await pg.evaluate(f'draw({json.dumps(name)},{t},{D})')
-    return cv2.imdecode(np.frombuffer(base64.b64decode(url.split(',')[1]), np.uint8), cv2.IMREAD_COLOR)
+    f = cv2.imdecode(np.frombuffer(base64.b64decode(url.split(',')[1]), np.uint8), cv2.IMREAD_COLOR)
+    return f if f.shape[1] == W else cv2.resize(f, (W, H), interpolation=cv2.INTER_AREA)   # supersampled -> 720x1280
 
 # ---------------- look ----------------
 FONT = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Montserrat-900.ttf'), 50)

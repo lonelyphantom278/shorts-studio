@@ -79,7 +79,7 @@ mkdir stories/<slug>                                  # slug: lowercase-with-das
 python3 tools/render_story.py <slug> --stills         # ALWAYS check work/<slug>/stills_sheet.jpg with Read
 # fix every bad shot: camera inside a wall/house, character out of frame, black/blown-out frame, wrong facing,
 # ANY arm/hand/claw/prop going through a wall, hedge, ground, mailbox, another character or the camera; props shown at the wrong size
-python3 tools/render_story.py <slug>                  # -> videos/<slug>.mp4 + stories/<slug>/timeline.json (~10 s of render per 1 s of video)
+python3 tools/render_story.py <slug>                  # -> videos/<slug>.mp4 + stories/<slug>/timeline.json (high quality by default: 1.5x supersampling + ambient occlusion, ~30 s of render per 1 s of video; QUALITY=lo for quick tests)
 ```
 
 Then check the WHOLE final video as a contact sheet (`ffmpeg -i videos/<slug>.mp4 -vf "fps=2,scale=144:256,tile=12x8" -frames:v 1 sheet.jpg`, Read it)
