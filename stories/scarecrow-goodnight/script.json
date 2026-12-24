@@ -1,0 +1,110 @@
+{
+ "title": "In this town... you must tell your scarecrow goodnight",
+ "mood": "mystery",
+ "ambient": "amb_farm",
+ "glitch": [
+  "mouth"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "In this town, you have to tell your scarecrow goodnight before the sun goes down."
+  },
+  {
+   "shot": "rule",
+   "text": "If you forget, it climbs down and comes to say goodnight to you."
+  },
+  {
+   "shot": "farm",
+   "text": "Ours is called Mister Patch. He was in our corn before I was born."
+  },
+  {
+   "shot": "dad",
+   "parts": [
+    {
+     "v": "n",
+     "t": "Every evening, my dad walks to the corn and says it."
+    },
+    {
+     "v": "m",
+     "t": "Goodnight, Mister Patch."
+    }
+   ]
+  },
+  {
+   "shot": "city",
+   "parts": [
+    {
+     "v": "n",
+     "t": "But today, Dad drove to the city. So it was my job."
+    },
+    {
+     "v": "m",
+     "t": "Don't forget, Tess!"
+    }
+   ]
+  },
+  {
+   "shot": "creek",
+   "text": "I went down to the creek to catch frogs, and I lost track of time."
+  },
+  {
+   "shot": "sunset",
+   "text": "When I looked up, the sun was already gone. I ran all the way home."
+  },
+  {
+   "shot": "empty",
+   "text": "Mister Patch was not on his pole."
+  },
+  {
+   "shot": "porch",
+   "text": "There was straw on our porch steps, and the front door was open."
+  },
+  {
+   "shot": "bed",
+   "parts": [
+    {
+     "v": "n",
+     "t": "I hid under my blanket and whispered it, again and again."
+    },
+    {
+     "v": "k",
+     "t": "Goodnight. Goodnight. Goodnight."
+    }
+   ]
+  },
+  {
+   "shot": "creak",
+   "text": "Then the floor creaked, and something very tall bent over my bed."
+  },
+  {
+   "shot": "mouth",
+   "parts": [
+    {
+     "v": "n",
+     "t": "Its stitched mouth opened. It was full of needles."
+    },
+    {
+     "v": "m",
+     "t": "Goodnight, Tess."
+    }
+   ]
+  },
+  {
+   "shot": "window",
+   "text": "Then it turned around, and stood at my window, all night long."
+  },
+  {
+   "shot": "prints",
+   "text": "In the morning, giant claw prints came out of the corn, right up to my window, and stopped."
+  },
+  {
+   "shot": "twist",
+   "text": "Mister Patch never came to get me. He came to keep something else out."
+  },
+  {
+   "shot": "last",
+   "text": "So now I never forget to tell him goodnight. Because in this town..."
+  }
+ ]
+}

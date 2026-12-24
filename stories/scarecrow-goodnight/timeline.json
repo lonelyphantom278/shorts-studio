@@ -1,0 +1,98 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 4.1,
+  "text": "In this town, you have to tell your scarecrow goodnight before the sun goes down."
+ },
+ {
+  "shot": "rule",
+  "start": 4.1,
+  "end": 7.5,
+  "text": "If you forget, it climbs down and comes to say goodnight to you."
+ },
+ {
+  "shot": "farm",
+  "start": 7.5,
+  "end": 11.43,
+  "text": "Ours is called Mister Patch. He was in our corn before I was born."
+ },
+ {
+  "shot": "dad",
+  "start": 11.43,
+  "end": 15.5,
+  "text": "Every evening, my dad walks to the corn and says it. Goodnight, Mister Patch."
+ },
+ {
+  "shot": "city",
+  "start": 15.5,
+  "end": 20.0,
+  "text": "But today, Dad drove to the city. So it was my job. Don't forget, Tess!"
+ },
+ {
+  "shot": "creek",
+  "start": 20.0,
+  "end": 23.63,
+  "text": "I went down to the creek to catch frogs, and I lost track of time."
+ },
+ {
+  "shot": "sunset",
+  "start": 23.63,
+  "end": 27.33,
+  "text": "When I looked up, the sun was already gone. I ran all the way home."
+ },
+ {
+  "shot": "empty",
+  "start": 27.33,
+  "end": 29.13,
+  "text": "Mister Patch was not on his pole."
+ },
+ {
+  "shot": "porch",
+  "start": 29.13,
+  "end": 32.33,
+  "text": "There was straw on our porch steps, and the front door was open."
+ },
+ {
+  "shot": "bed",
+  "start": 32.33,
+  "end": 36.93,
+  "text": "I hid under my blanket and whispered it, again and again. Goodnight. Goodnight. Goodnight."
+ },
+ {
+  "shot": "creak",
+  "start": 36.93,
+  "end": 40.37,
+  "text": "Then the floor creaked, and something very tall bent over my bed."
+ },
+ {
+  "shot": "mouth",
+  "start": 40.37,
+  "end": 44.03,
+  "text": "Its stitched mouth opened. It was full of needles. Goodnight, Tess."
+ },
+ {
+  "shot": "window",
+  "start": 44.03,
+  "end": 47.1,
+  "text": "Then it turned around, and stood at my window, all night long."
+ },
+ {
+  "shot": "prints",
+  "start": 47.1,
+  "end": 52.03,
+  "text": "In the morning, giant claw prints came out of the corn, right up to my window, and stopped."
+ },
+ {
+  "shot": "twist",
+  "start": 52.03,
+  "end": 55.7,
+  "text": "Mister Patch never came to get me. He came to keep something else out."
+ },
+ {
+  "shot": "last",
+  "start": 55.7,
+  "end": 59.7,
+  "text": "So now I never forget to tell him goodnight. Because in this town..."
+ }
+]
