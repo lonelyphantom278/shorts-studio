@@ -38,6 +38,18 @@ if a lesson conflicts with an older rule above, the lesson wins. Do not delete l
   an unreadable extreme close-up → 45–60 s, one calm shot per line, narrator voice `am_puck` 1.0 + 2.5 semitones (set in render_story.py),
   medium/wide opening that shows threat + place + hero, and check for limbs/props clipping into anything (see Pipeline).
 - (2026-12-21, from Çınar's earlier analytics) black box with two eyes as monster: 25% stayed → detailed, well-built monsters only.
+- (2026-12-24, Studio "stayed to watch", 5 of our Shorts, analytics/studio/) the first frame decides the swipe: wide/medium openings with monster +
+  place + kid in one frame kept the most viewers (sun-eye 54.6%, pet-tree 51.4%); openings on a monster-face close-up kept the fewest
+  (bell-tower 36.2% = face + clock only, noon-freeze 45.8%, snow-builder 46.0%) → frame 0 is ALWAYS a wide/medium shot where the kid, the place
+  and the whole monster are readable at once. Never open on a face, a mouth or a prop close-up.
+- (2026-12-24, Studio, 8 Shorts) longer Shorts are watched longer: 51–99 s videos averaged 29–51 s watched (stillwater 0:51 of 1:39,
+  ice-cream-truck 0:37 of 1:07, pet-tree 0:29 of 0:51) vs 21–24 s for the 28–31 s ones; the two longest also had the best stayed-to-watch
+  (58–63%) → keep every Short 45–60 s, never under 45 s.
+- (2026-12-24, observation, 1 video, not a rule yet) noon-freeze (twist: the narrator IS the monster) was rewatched: avg 0:49 on a 0:29 video (169%)
+  and the most likes (22) → prefer a twist that makes the viewer want to watch again from the start, tied to the loop ending. Promote to a rule
+  if a second video shows >120% average viewed.
+- (2026-12-24) every video stalled at 1.2–1.9K views after day one and only 1 share in 8 videos → the next push must come from a higher
+  stayed-to-watch rate; the first frame and first line matter more than anything later in the video.
 <!-- lessons:end -->
 
 ## Variety (avoid "mass-produced" look)
@@ -85,6 +97,23 @@ Add new sets inside your story's `setup()` (e.g. at x=1000 so they never overlap
    (stylized 3D animation, not realistic synthetic media).
 4. Tell Çınar (PushNotification if available, and in the final message): the title, the story in 2 sentences, and that it is
    waiting as **private** in YouTube Studio for him to make public. Never publish as public unless he says so in that session.
+
+## Compilation every 10 Shorts (Çınar, 2026-12-24)
+
+Every time 10 new Shorts exist that are not in a compilation yet, ALSO make one long compilation video of those 10 stories
+(after publishing that run's Short, in the same run). `compilations.json` records which slugs were already used.
+
+```bash
+python3 tools/compile.py                 # prints "not yet: k/10" and exits if fewer than 10 new Shorts have an mp4 in videos/
+python3 tools/compile.py --thumb a,b     # optional: the two Shorts whose monsters go on the thumbnail (default: the 2 with the best stayed-to-watch in analytics/log.csv, else the first two)
+```
+It writes `videos/compilation-<n>.mp4` (1280x720 landscape, each Short centred on a blurred copy of itself, a "STORY k/10" tag, under 95 MB so
+GitHub takes it), `videos/compilation-<n>.jpg` (1280x720 thumbnail: two monsters + big title) and `compilations.json` (title, description with
+chapter timestamps). Check a contact sheet of the mp4 and Read the thumbnail before publishing.
+Publish like a Short but as a normal video: commit + push, check both raw URLs return 200, then `createScheduledPost` with youtube,
+`youtubeData.type = "video"`, **privacy "private"**, madeForKids false, FILM_ANIMATION, `isAiGeneratedContent: false`, title and description
+(chapters) from compilations.json, `videoThumbnailUrl` = raw URL of the jpg (if Metricool rejects the thumbnail, retry without it and tell Çınar
+to set the thumbnail by hand), date now + 5 min, Europe/Istanbul. Tell Çınar it is waiting as private, with the title.
 
 ## Do not
 - Do not commit the voice models (tools/models), work/ files, or any music you did not make (tools/music.py makes royalty-free music).
