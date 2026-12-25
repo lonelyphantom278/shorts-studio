@@ -201,6 +201,15 @@ export function makeLib(E) {
       if (i % 3 === 0) tree(g, [hx + 9, 0, side * 16], .9, i * 7);
       if (i % 4 === 1) { const c = car([0x3a7ad8, 0xd83a3a, 0xf4c42a, 0x5ac86a][(i >> 2) % 4]); street.add(c); c.visible = true; c.position.set(hx + 6, 0, side * 5.3); c.rotation.y = side > 0 ? PI : 0; } } }
 
+  // ======================= channel mascot =======================
+  // The channel's signature: a small yellow rubber duck hidden in EVERY Short (once, small but findable in a mid-story shot) and revealed in the
+  // last shot (in someone's hand, on a shelf, in grandma's hair...). lib.duck(s) returns a new duck group (height ~1.2*s, base at y=0, faces +z).
+  function duck(s = 1) { const g = new THREE.Group(); g.scale.setScalar(s); scene.add(g); const y = std(0xffd21a, { roughness: .35 }), o = std(0xff8a1a, { roughness: .4 });
+    ball(g, [0, .38, 0], .45, y, [1.1, .8, 1.35], 18); ball(g, [0, .86, .3], .3, y, [1, 1, 1], 16); ball(g, [0, .5, -.55], .18, y, [1.2, 1, 1], 10);   // body, head, tail
+    const bk = ball(g, [0, .8, .6], .13, o, [1.4, .55, 1.3], 10);
+    for (const sx of [-1, 1]) { ball(g, [sx * .13, .95, .54], .055, basic(0x111111), [1, 1, 1], 8); ball(g, [sx * .145, .975, .58], .018, basic(0xffffff), [1, 1, 1], 6); ball(g, [sx * .42, .42, .02], .16, y, [.5, .9, 1.3], 10); }
+    g.visible = false; return g; }
+
   // ======================= poses =======================
   // lib.pose(c, name, t = 0, k = 1): sets arm/leg/head joints on top of reset(). k blends 0..1 (for easing into a pose).
   // names: wave, point, pointUp, armsUp, cheer, crossed, hipHands, headHands, facepalm, shrug, think, scared, cry, hold, give, talk, jump, sitFloor, kneel, run, sneak, lookBack
@@ -241,6 +250,6 @@ export function makeLib(E) {
     const p = c.root.position, a = c.root.rotation.y + yaw, dx = Math.sin(a), dz = Math.cos(a), sx = Math.cos(a) * side, sz = -Math.sin(a) * side;
     const P = d => [p.x + dx * d + sx, p.y + h, p.z + dz * d + sz]; glide(t, D, P(dist), P(dist - push), [p.x + sx * .3, p.y + look, p.z + sz * .3], fov); };
 
-  return { sets, hideSets, interior, kitchen, classroom, park, shop, furnishBedroom, decorateStreet, car, sign, tree, bush, fence, plant, txt, ball, cyl,
+  return { sets, hideSets, interior, kitchen, classroom, park, shop, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
     pose, POSES, cut, cutAt, glide, shotOn };
 }

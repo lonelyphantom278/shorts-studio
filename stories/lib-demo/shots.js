@@ -1,8 +1,8 @@
 // Library demo: every set + every pose from engine/lib.js. Reference for writing new stories; never published.
 export const cast = { a: 'jax', b: 'lily', c: 'grandma', d: 'pip', e: 'zoe', f: 'theo' };
-let K, CL, P, SH;
+let K, CL, P, SH, DK;
 export async function setup(E) { const { lib } = E; K = lib.kitchen(3000, 0); CL = lib.classroom(3400, 0, 'NO RUNNING\nIN THE HALL'); P = lib.park(3800, 0); SH = lib.shop(4200, 0, "BOB'S SHOP");
-  lib.furnishBedroom(); lib.decorateStreet(); }
+  lib.furnishBedroom(); lib.decorateStreet(); DK = lib.duck(1); }
 export function shots(E) {
   const { lib, DAY, show, place, idle, sit, C, cam } = E; const { a, b, c, d, e, f } = C; const PI = Math.PI;
   const seat = (ch, p) => { place(ch, p[0], p[2], p[3], p[1]); sit(ch); };
@@ -23,6 +23,9 @@ export function shots(E) {
       lib.glide(t, D, SH.w(-4, 8, 20), SH.w(-3.5, 7.8, 18), SH.w(3, 4, 0)); },
     bedroom(t, D) { DAY(); E.room.visible = true; E.interiorLight(true); E.street.visible = false; show(f); place(f, -6, 404, .6); lib.pose(f, 'think', t); f.face('sus');
       E.pts[0].intensity = 120; E.pts[0].position.set(0, 12, 404); lib.glide(t, D, [6, 8, 414], [5.5, 7.8, 412], [-6, 4.5, 400]); },
+    duck(t, D) { DAY(); K.show(); K.light(); show(c); place(c, K.x + 7, K.z + 6, 0); lib.pose(c, 'give', t); c.face('smug');
+      DK.visible = true; E.RA(c).add(DK); DK.position.set(-.5, -1.2, .5); DK.rotation.set(PI / 2, 0, 0);   // sits on the palm of a forward arm
+      lib.shotOn(t, D, c, { dist: 10, yaw: -.9, h: 4.5, look: 3.6, side: -1 }); },
     street(t, D) { DAY(); show(e); place(e, 14, -10.5, .3); lib.pose(e, 'cheer', t); e.face('grin'); lib.glide(t, D, [30, 8, 14], [29, 7.6, 12], [12, 4, -14]); },
     ...Object.fromEntries(Object.keys(lib.POSES).map(n => ['pose_' + n, (t, D) => { DAY(); show(f); place(f, 40, -2, 0); lib.pose(f, n, t); f.face('happy');
       E.camera.fov = 50; E.camera.updateProjectionMatrix(); cam([43, 5, 9], [40, 3, -2]); }])),

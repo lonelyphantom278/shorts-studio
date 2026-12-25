@@ -63,7 +63,32 @@ if a lesson conflicts with an older rule above, the lesson wins. Do not delete l
   as one striking image with the kid, tell the kid's plan with named people and funny specific details, cut every ~1–1.3 s with simple
   literal shots, keep characters big and expressive, never let the audio go silent, use small 1–3 word captions, and end on a warm or
   funny reveal; the threat comes mid-story and need not be a monster → format rules above updated (calm story, lively picture).
+- (2026-12-24, Çınar approved; tips from a creator of this format, analytics/references.md ref3) videos that look like everyone else's stall at
+  ~1,000–1,200 views (our exact plateau) → story first with 3 candidates + emotional trigger + rewatch twist, a channel signature (the duck),
+  camera that pushes in on hits and pulls out for the town, and ONE good video a day instead of three.
 <!-- lessons:end -->
+
+## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
+
+"Simple animation + great story beats amazing animation + boring story, every time." Before writing any shots.js:
+1. Write **3 different complete story candidates** in `stories/<slug>/story.md` (each: the rule in one line, all 14–18 lines, the twist).
+   Every candidate must have:
+   - a **loved family member at real risk from the start** (grandma, mom, dad, little sister, the old dog) — the emotional trigger that keeps people to the end;
+   - **the kid's clever plan** with named people and specific, funny, relatable details (five dollars, the dog called Biscuit, "don't laugh");
+   - a **twist that reframes the whole story** and makes people rewatch (grandma was pretending for 60 years), plus the loop back into the first line;
+   - a **premise you can show as one striking first image** with the kid in it.
+2. **Score each candidate 1–5** on: hook (would I stop scrolling at line 1?), emotion (do I care about the family member?), specificity/humour,
+   twist (surprising AND it makes sense on rewatch), first image, and freshness (nothing like rotation.json or a famous video). Write the scores.
+3. Pick the best, then do **one rewrite pass**: make the first line stronger, make the twist sharper (darker or warmer), cut any line that does not move
+   the story. Only then write script.json from it. Keep story.md in the commit (it shows what was considered).
+
+## Channel signature: the duck (Çınar, 2026-12-24)
+Our identity, so the channel doesn't look like everyone else's: a small yellow rubber duck, `lib.duck(scale)`, is hidden in EVERY Short.
+- Hide it once, small but findable (a shelf, a windowsill, under a chair, in the crowd), in a mid-story shot.
+- Reveal it in the last shot, clearly (in someone's hand, in grandma's hair, on the monster's head, sitting on the bus seat) — people rewatch to find
+  where it was. Never mention the duck in the narration. Put it in the story.md plan (where hidden, where revealed).
+- On a forward arm (`lib.pose(c,'give')` / `'hold'`): `RA(c).add(duck); duck.position.set(-.5, -1.2, .5); duck.rotation.set(Math.PI/2, 0, 0)` sits it on the palm.
+- Our own narrator voice and music are the other half of the signature: never switch to the stock TTS voice or music the other channels use.
 
 ## Variety (avoid "mass-produced" look)
 
