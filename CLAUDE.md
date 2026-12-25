@@ -130,6 +130,16 @@ bedroom (`room`, at z=400, beds, window, curtains), hallway with front door (`ha
 - Props: `lib.car(color)`, `lib.sign(text, opts)`, `lib.tree/bush/fence/plant(group, …)`, `lib.txt(text)` (canvas texture for readable text on props).
 - Poses (on top of `show()`): `lib.pose(c, name, t, k)` with wave, point, pointUp, armsUp, cheer, crossed, hipHands, headHands, facepalm, shrug, think,
   scared, cry, hold, give, talk, jump, sitFloor, kneel, run, sneak, lookBack. Change `c.face(...)` with the pose.
+- **Movement must be real** (Çınar 2026-12-25: "they jump in place, it is not real movement, it looks very bad"): never call `walk()/run()`
+  on a character whose position does not change. Use `lib.walkTo(c, [x0,z0], [x1,z1], u, {gait:'walk'|'run'|'sneak'})` (u = 0..1, e.g.
+  `clamp01(t/D)`): it travels, eases in/out, faces where it goes and the legs follow the distance (no sliding); let the camera follow or
+  frame the whole path. Jumps: `lib.hop(c, u)` (crouch → air → land), never a continuous bounce. Characters standing still use `idle()`.
+- **Emotions must be alive** (Çınar 2026-12-25: "emotions are not lively"): on every emotional beat call `lib.react(c, t, at, face)` (face
+  switches at `at` seconds with a body jolt) and usually `lib.emote(c, kind, t - at)` ('!', '?', 'heart', 'anger', 'sweat', 'sparkle', 'note',
+  'zzz', 'tears'); whoever is speaking a quoted line uses `lib.speak(c, t, mood)` (mouth flaps). Pair every face with a pose that shows the
+  same feeling (scared, cry, facepalm, headHands, cheer, shrug, think, crossed…). No character stands blank while something big happens.
+- **No arm inside a body**: `lib.unclip` runs on every visible character before each frame and swings arms out of heads/torsos and apart.
+  It cannot fix arms going into ANOTHER character: no hugs/handshakes where limbs overlap someone else's body — keep a small gap.
 - Shots: `lib.cut(t, D, f0, f1, f2)` / `lib.cutAt(t, D, [.4, .7], …)` for 2–3 shots per line (each fi gets local t, D), `lib.glide(t, D, from, to, target, fov)`,
   `lib.shotOn(t, D, c, {dist, yaw, side})` for a quick medium shot of a character (dist 7 = medium close, 11 = medium, 16 = full body).
 Add a new set to engine/lib.js (not only to one story) when it could serve other stories too.

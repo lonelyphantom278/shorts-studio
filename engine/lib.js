@@ -26,7 +26,7 @@ export function makeLib(E) {
   function newSet(name, x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); g.visible = false; scene.add(g); const S = { name, g, x, z, spots: {},
     show() { g.visible = true; street.visible = false; room.visible = false; E.sky.position.set(x, 0, z); return S; },
     w(lx, ly, lz) { return [x + lx, ly, z + lz]; } }; sets.push(S); return S; }
-  function hideSets() { sets.forEach(S => S.g.visible = false); E.sky.position.set(0, 0, 0); }
+  function hideSets() { sets.forEach(S => S.g.visible = false); E.sky.position.set(0, 0, 0); Object.values(E.C).forEach(c => { if (c._emo) c._emo.forEach(m => m.visible = false); }); }
   // bright, warm, colourful interior light around a set-local point
   function interior(S, { warm = 1, at = [0, 0, 0], I = 1 } = {}) {
     street.visible = false; scene.fog = null; skyMat.uniforms.top.value.set(0x8ec8ff); skyMat.uniforms.bot.value.set(0xe8f4ff); stars.visible = moon.visible = false;
@@ -37,6 +37,7 @@ export function makeLib(E) {
   }
   const room3 = (S, W, D, H, wallMat, floorMat, { front = false, ceil = true } = {}) => {   // floor + back/left/right walls (+ceiling); camera side (+z) open
     const g = S.g; const f = box(W, .4, D, floorMat, 0, -.2, 0, g, false); f.receiveShadow = true;
+    const apron = box(W + 40, .4, 60, floorMat.clone ? floorMat : floorMat, 0, -.25, D / 2 + 30, g, false); apron.receiveShadow = true;   // floor continues past the open side so wide shots never see the void
     box(W, H, .5, wallMat, 0, H / 2, -D / 2, g); box(.5, H, D, wallMat, -W / 2, H / 2, 0, g); box(.5, H, D, wallMat, W / 2, H / 2, 0, g);
     if (ceil) box(W, .4, D, std(0xf4f0e8), 0, H, 0, g, false);
     if (front) box(W, H, .5, wallMat, 0, H / 2, D / 2, g);
@@ -218,19 +219,19 @@ export function makeLib(E) {
     point: (c, t, k) => { RA(c).rotation.x = -1.55 * k; HD(c).rotation.y = -.15 * k; },
     pointUp: (c, t, k) => { RA(c).rotation.x = -2.8 * k; HD(c).rotation.x = -.35 * k; },
     armsUp: (c, t, k) => { LA(c).rotation.x = RA(c).rotation.x = -3.0 * k; LA(c).rotation.z = .25 * k; RA(c).rotation.z = -.25 * k; },
-    cheer: (c, t, k) => { const b = Math.abs(Math.sin(t * 6)); LA(c).rotation.x = RA(c).rotation.x = -2.9 * k; LA(c).rotation.z = .5 * k; RA(c).rotation.z = -.5 * k; c.body.position.y = b * .5 * k; },
-    crossed: (c, t, k) => { LA(c).rotation.set(-1.3 * k, 0, -.9 * k); RA(c).rotation.set(-1.3 * k, 0, .9 * k); },
+    cheer: (c, t, k) => { const w = Math.sin(t * 7) * .25; LA(c).rotation.set((-2.8 + w) * k, 0, .45 * k); RA(c).rotation.set((-2.8 - w) * k, 0, -.45 * k); HD(c).rotation.x = -.15 * k; },
+    crossed: (c, t, k) => { LA(c).rotation.set(-1.15 * k, 0, -.3 * k); RA(c).rotation.set(-1.05 * k, 0, .3 * k); HD(c).rotation.z = .08 * k; },   // arms folded in front (unclip keeps them apart)
     hipHands: (c, t, k) => { LA(c).rotation.set(.2 * k, 0, .65 * k); RA(c).rotation.set(.2 * k, 0, -.65 * k); },
-    headHands: (c, t, k) => { LA(c).rotation.set(-2.6 * k, 0, -.7 * k); RA(c).rotation.set(-2.6 * k, 0, .7 * k); },
-    facepalm: (c, t, k) => { RA(c).rotation.set(-2.2 * k, 0, .55 * k); HD(c).rotation.x = .3 * k; },
+    headHands: (c, t, k) => { LA(c).rotation.set(-2.75 * k, 0, .12 * k); RA(c).rotation.set(-2.75 * k, 0, -.12 * k); HD(c).rotation.x = .1 * k; },   // hands up beside the head
+    facepalm: (c, t, k) => { RA(c).rotation.set(-2.25 * k, 0, .05 * k); HD(c).rotation.set(.35 * k, .25 * k, 0); },   // hand in front of the face, head bowed
     shrug: (c, t, k) => { LA(c).rotation.set(-.5 * k, 0, .9 * k); RA(c).rotation.set(-.5 * k, 0, -.9 * k); HD(c).rotation.z = .15 * k; },
-    think: (c, t, k) => { RA(c).rotation.set(-2.1 * k, 0, .45 * k); LA(c).rotation.set(-.8 * k, 0, -.5 * k); HD(c).rotation.set(-.15 * k, .2 * k, .1 * k); },
+    think: (c, t, k) => { RA(c).rotation.set(-1.95 * k, 0, .05 * k); LA(c).rotation.set(-.7 * k, 0, -.1 * k); HD(c).rotation.set(-.15 * k, -.25 * k, .12 * k); },
     scared: (c, t, k) => { const s = Math.sin(t * 30) * .03; LA(c).rotation.set(-1.9 * k, 0, -.3 * k + s); RA(c).rotation.set(-1.9 * k, 0, .3 * k - s); c.J.Torso.rotation.x = -.12 * k; },
-    cry: (c, t, k) => { LA(c).rotation.set(-2.3 * k, 0, -.5 * k); RA(c).rotation.set(-2.3 * k, 0, .5 * k); HD(c).rotation.x = .35 * k; c.body.position.y = Math.abs(Math.sin(t * 8)) * .06 * k; },
+    cry: (c, t, k) => { const s = Math.sin(t * 9) * .04; LA(c).rotation.set((-2.2 + s) * k, 0, .06 * k); RA(c).rotation.set((-2.2 - s) * k, 0, -.06 * k); HD(c).rotation.x = .4 * k; },   // hands in front of the face, shoulders shaking
     hold: (c, t, k) => { LA(c).rotation.set(-1.25 * k, 0, -.25 * k); RA(c).rotation.set(-1.25 * k, 0, .25 * k); },
     give: (c, t, k) => { RA(c).rotation.set(-1.4 * k, 0, .1 * k); LA(c).rotation.set(-1.4 * k, 0, -.1 * k); c.J.Torso.rotation.x = .12 * k; },
     talk: (c, t, k) => { RA(c).rotation.set((-.6 + Math.sin(t * 5) * .3) * k, 0, -.15 * k); LA(c).rotation.set((-.3 + Math.sin(t * 4 + 1) * .2) * k, 0, .1 * k); HD(c).rotation.y = Math.sin(t * 2) * .12 * k; },
-    jump: (c, t, k) => { const p = Math.abs(Math.sin(t * 5)); c.body.position.y = p * 2.2 * k; LA(c).rotation.set(-2.6 * p * k, 0, .4 * k); RA(c).rotation.set(-2.6 * p * k, 0, -.4 * k); LL(c).rotation.x = -.5 * p * k; RL(c).rotation.x = .3 * p * k; },
+    jump: (c, t, k) => hop(c, (t % 1.1) / 1.1, 1.8 * k),   // one real hop (crouch, air, land) per 1.1 s; for a single jump use lib.hop(c, u)
     sitFloor: (c, t, k) => { LL(c).rotation.x = RL(c).rotation.x = -PI / 2 * k; c.body.position.y = -1.5 * k; LA(c).rotation.x = RA(c).rotation.x = -.4 * k; },
     kneel: (c, t, k) => { LL(c).rotation.x = RL(c).rotation.x = PI / 2 * k; c.body.position.y = -1.5 * k; },   // on both knees, shins behind
     run: (c, t, k) => { const s = Math.sin(t * 10); LA(c).rotation.x = s * 1.25 * k; RA(c).rotation.x = -s * 1.25 * k; LL(c).rotation.x = -s * 1.1 * k; RL(c).rotation.x = s * 1.1 * k; c.body.position.y = Math.abs(Math.cos(t * 10)) * .35 * k; c.J.Torso.rotation.x = .15 * k; },
@@ -238,6 +239,75 @@ export function makeLib(E) {
     lookBack: (c, t, k) => { HD(c).rotation.y = 1.1 * k; c.J.Torso.rotation.y = .25 * k; },
   };
   function pose(c, name, t = 0, k = 1) { const f = POSES[name]; if (!f) throw new Error('unknown pose ' + name + ' (have: ' + Object.keys(POSES).join(', ') + ')'); f(c, t, k); }
+
+
+  // ======================= real movement (no running on the spot) =======================
+  // walkTo(c, [x0,z0], [x1,z1], u, {gait, y}) : u = 0..1 progress (e.g. clamp01(t / D)). The character really travels, eases in/out,
+  // faces where it goes, and the leg cycle follows the distance covered, so feet never slide. At u >= 1 it stands (idle).
+  const STRIDE = { walk: 5.2, run: 7.4, sneak: 3.2 };
+  function walkTo(c, a, b, u, { gait = 'walk', y = 0, face = true } = {}) {
+    const k = ease(Math.min(1, Math.max(0, u))), dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz);
+    c.root.position.set(a[0] + dx * k, y, a[1] + dz * k); if (face && L > .01) c.root.rotation.y = Math.atan2(dx, dz);
+    if (u >= 1 || L < .01) { E.idle(c, u * 3); return; }
+    const ph = (L * k) / STRIDE[gait] * PI * 2;
+    if (gait === 'run') E.run(c, ph); else if (gait === 'sneak') { pose(c, 'sneak', 0); const s = Math.sin(ph); LL(c).rotation.x = -s * .45; RL(c).rotation.x = s * .45; }
+    else { E.walk(c, ph, .7); c.body.position.y = Math.abs(Math.cos(ph)) * .12; }
+  }
+  // hop(c, u, h): one jump over u = 0..1: crouch (0-.2), air (.2-.8), land (.8-1). Optional travel: call walkTo first with face, then hop.
+  function hop(c, u, h = 1.8) {
+    const crouch = u < .2 ? Math.sin(u / .2 * PI / 2) : u > .8 ? Math.sin((1 - u) / .2 * PI / 2) : 0;
+    const air = u > .2 && u < .8 ? (u - .2) / .6 : -1;
+    c.body.position.y = air >= 0 ? 4 * h * air * (1 - air) : -.35 * crouch;
+    const arms = air >= 0 ? -2.6 * Math.sin(air * PI) : .5 * crouch;
+    LA(c).rotation.set(arms, 0, .3); RA(c).rotation.set(arms, 0, -.3);
+    LL(c).rotation.x = air >= 0 ? -.4 * Math.sin(air * PI) : -.3 * crouch; RL(c).rotation.x = air >= 0 ? .25 * Math.sin(air * PI) : -.3 * crouch;
+    c.J.Torso.rotation.x = .25 * crouch;
+  }
+
+  // ======================= alive faces =======================
+  // speak(c, t, mood): mouth flaps between 'talk' and the mood face while the character speaks (use on the speaker in dialogue lines).
+  function speak(c, t, mood = 'happy') { c.face(Math.sin(t * 21) + Math.sin(t * 13.7) > .2 ? 'talk' : mood); HD(c).rotation.x += Math.sin(t * 6) * .04; }
+  // react(c, t, at, face): the moment a feeling hits (at = seconds into the shot): face switches, the body jolts (stretch + head snap), then settles.
+  function react(c, t, at, face) { if (t < at) return false; if (face) c.face(face); const a = Math.max(0, 1 - (t - at) / .35);
+    if (a > 0) { const w = Math.sin((t - at) / .35 * PI) * a; c.root.scale.set(1 - .05 * w, 1 + .09 * w, 1 - .05 * w); HD(c).rotation.x -= .25 * w; } return true; }
+  // emote(c, kind, t, k): floating sign above the head that pops in: '!', '?', 'heart', 'anger', 'sweat', 'sparkle', 'note', 'zzz', or 'tears' (drops from the eyes).
+  const emoTex = {};
+  const drawEmo = kind => emoTex[kind] || (emoTex[kind] = canvasTex(128, 128, (g, W, H) => { g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = '#111';
+    const fillText = (s, col) => { g.font = 'bold 104px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText(s, 64, 70); g.fillStyle = col; g.fillText(s, 64, 70); };
+    if (kind === '!') fillText('!', '#ff3030'); else if (kind === '?') fillText('?', '#ffd21a'); else if (kind === 'note') fillText('♪', '#6ad0ff'); else if (kind === 'zzz') { g.font = 'bold 60px sans-serif'; g.fillStyle = '#9ad0ff'; g.strokeText('Z z', 64, 64); g.fillText('Z z', 64, 64); }
+    else if (kind === 'heart') { g.beginPath(); g.moveTo(64, 112); g.bezierCurveTo(4, 70, 14, 12, 64, 40); g.bezierCurveTo(114, 12, 124, 70, 64, 112); g.stroke(); g.fillStyle = '#ff3a6a'; g.fill(); }
+    else if (kind === 'anger') { g.strokeStyle = '#e02020'; g.lineWidth = 16; for (const [a, b] of [[0, 1], [PI / 2, 1], [PI, 1], [PI * 1.5, 1]]) { g.beginPath(); g.arc(64 + Math.cos(a + PI / 4) * 30, 64 + Math.sin(a + PI / 4) * 30, 22, a + PI * .75, a + PI * 1.25 + .6); g.stroke(); } }
+    else if (kind === 'sweat' || kind === 'tear') { g.beginPath(); g.moveTo(64, 10); g.bezierCurveTo(30, 60, 30, 112, 64, 112); g.bezierCurveTo(98, 112, 98, 60, 64, 10); g.stroke(); g.fillStyle = '#5ac8ff'; g.fill(); g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(54, 80, 9, 0, 7); g.fill(); }
+    else if (kind === 'sparkle') { g.fillStyle = '#ffe23a'; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 18 : 58, a = i / 8 * PI * 2; g.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); } g.closePath(); g.stroke(); g.fill(); } }));
+  function emoSprites(c) { if (!c._emo) { c._emo = [0, 1, 2].map(() => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: drawEmo('!'), depthTest: true })); m.visible = false; scene.add(m); return m; }); } return c._emo; }
+  function emote(c, kind, t, k = 1) {
+    const [m, m2, m3] = emoSprites(c); c.root.updateMatrixWorld(true); const hd = new THREE.Vector3(); HD(c).getWorldPosition(hd);
+    if (kind === 'tears') { for (const [i, sx] of [[0, -.28], [1, .28]]) { const d = [m, m2][i]; d.material.map = drawEmo('tear'); d.visible = true;
+        const f = ((t * 1.6) + i * .5) % 1, p = new THREE.Vector3(sx, 1.45 - f * 1.1, .7); HD(c).localToWorld(p); d.position.copy(p); d.scale.setScalar(.38 * k); } return; }
+    const pop = Math.min(1, t / .18), sc = (pop < 1 ? pop * 1.25 : 1 + Math.max(0, .25 - (t - .18) * 1.5)) * k;
+    m.material.map = drawEmo(kind); m.material.needsUpdate = true; m.visible = true;
+    const off = kind === 'sweat' ? new THREE.Vector3(.8, 1.7, .4) : new THREE.Vector3(.85, 2.6 + Math.sin(t * 4) * .08, 0); HD(c).localToWorld(off); m.position.copy(off);
+    m.scale.setScalar((kind === 'sweat' ? .6 : 1.1) * sc); if (kind === 'sweat') m.position.y -= (t % 1.2) * .3;
+  }
+
+  // ======================= anti-clipping (runs on every visible character before each frame, see common.js draw) =======================
+  // R6 arms are straight bricks: any pose that brings a hand to the face or chest pushes the arm through the head/torso. unclip() swings
+  // each arm outward (and the two arms apart) in small steps until it is clear, so no story can show an arm inside a body.
+  const _inv = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Vector3();
+  const BOXES = [{ c: [0, 0, 0], h: [1, 1, .5] }, { c: [0, 1.55, 0], h: [.62, .62, .62] }];   // torso, head (Torso joint frame)
+  const ARM_PTS = [.3, -.2, -.7, -1.2, -1.45];
+  function armHits(c, arm, s) {
+    _inv.copy(c.J.Torso.matrixWorld).invert(); const r = .42;
+    for (const y of ARM_PTS) { _p.set(s * .5, y, 0).applyMatrix4(arm.matrixWorld).applyMatrix4(_inv);
+      for (const B of BOXES) if (Math.abs(_p.x - B.c[0]) < B.h[0] + r && Math.abs(_p.y - B.c[1]) < B.h[1] + r && Math.abs(_p.z - B.c[2]) < B.h[2] + r) return true; }
+    return false; }
+  function armsTouch(c) { const L = LA(c), Rr = RA(c);
+    for (const y of ARM_PTS) { _p.set(.5, y, 0).applyMatrix4(L.matrixWorld); for (const y2 of ARM_PTS) { _q.set(-.5, y2, 0).applyMatrix4(Rr.matrixWorld); if (_p.distanceTo(_q) < .9) return true; } } return false; }
+  function unclip(c) {
+    if (!c.root.visible || !c.J.Torso) return; c.root.updateMatrixWorld(true);
+    for (const [arm, s] of [[LA(c), 1], [RA(c), -1]]) { let n = 0; while (n++ < 24 && armHits(c, arm, s)) { arm.rotation.z += s * .06; arm.updateMatrixWorld(true); } }
+    let n = 0; while (n++ < 16 && armsTouch(c)) { LA(c).rotation.z += .05; RA(c).rotation.z -= .05; c.root.updateMatrixWorld(true); }
+  }
 
   // ======================= shot helpers =======================
   // cut(t, D, f0, f1, f2): splits the line into equal parts, calls fi(localT, localD) for the active part -> a cut every D/n seconds
@@ -251,5 +321,5 @@ export function makeLib(E) {
     const P = d => [p.x + dx * d + sx, p.y + h, p.z + dz * d + sz]; glide(t, D, P(dist), P(dist - push), [p.x + sx * .3, p.y + look, p.z + sz * .3], fov); };
 
   return { sets, hideSets, interior, kitchen, classroom, park, shop, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
-    pose, POSES, cut, cutAt, glide, shotOn };
+    pose, POSES, cut, cutAt, glide, shotOn, walkTo, hop, speak, react, emote, unclip };
 }

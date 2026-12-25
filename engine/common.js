@@ -280,7 +280,7 @@ E.lib = makeLib(E);
   if (mod.setup) await mod.setup(E);
   const S = mod.shots(E);
   window.SHOTS = Object.keys(S);
-  window.draw = (name, t, D) => { hideAll(); S[name](t, D); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.9); };
+  window.draw = (name, t, D) => { hideAll(); S[name](t, D); Object.values(C).forEach(c => E.lib.unclip(c)); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.9); };
   await new Promise(r => setTimeout(r, 1500));
   window.ready = true;
 })();

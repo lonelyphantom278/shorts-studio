@@ -126,6 +126,18 @@
   {
    "shot": "pose_lookBack",
    "text": "demo"
+  },
+  {
+   "shot": "motion",
+   "text": "demo"
+  },
+  {
+   "shot": "faces",
+   "text": "demo"
+  },
+  {
+   "shot": "faces2",
+   "text": "demo"
   }
  ]
 }

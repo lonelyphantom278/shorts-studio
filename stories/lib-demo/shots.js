@@ -26,6 +26,16 @@ export function shots(E) {
     duck(t, D) { DAY(); K.show(); K.light(); show(c); place(c, K.x + 7, K.z + 6, 0); lib.pose(c, 'give', t); c.face('smug');
       DK.visible = true; E.RA(c).add(DK); DK.position.set(-.5, -1.2, .5); DK.rotation.set(PI / 2, 0, 0);   // sits on the palm of a forward arm
       lib.shotOn(t, D, c, { dist: 10, yaw: -.9, h: 4.5, look: 3.6, side: -1 }); },
+    motion(t, D) { DAY(); show(a, e); const u = t / D;
+      lib.walkTo(a, [0, -10.5], [26, -10.5], u, { gait: 'run' }); a.face('shock'); lib.emote(a, 'sweat', t);
+      lib.walkTo(e, [-6, -10.8], [14, -10.8], u * 1.2); e.face('happy');
+      const px = a.root.position.x; lib.glide(t, D, [px - 4, 6, 6], [px - 2, 6, 6], [px + 1, 3.5, -10.5]); },
+    faces(t, D) { DAY(); K.show(); K.light(); show(b, c, d); const P = [['cry', 'tears', 'cry'], ['facepalm', 'sweat', 'worried'], ['headHands', '!', 'shock']];
+      [b, c, d].forEach((ch, i) => { place(ch, K.x - 3 + i * 3.6, K.z + 7 - i * .3, 0); lib.pose(ch, P[i][0], t); lib.react(ch, t, .4, P[i][2]); if (t > .4) lib.emote(ch, P[i][1], t - .4); });
+      lib.glide(t, D, K.w(0.6, 5, 24), K.w(0.6, 5, 23.5), K.w(0.6, 3.8, 6), 55); },
+    faces2(t, D) { DAY(); K.show(); K.light(); show(b, c, d); const P = [['crossed', 'anger', 'angry'], ['think', '?', 'sus'], ['cheer', 'heart', 'grin']];
+      [b, c, d].forEach((ch, i) => { place(ch, K.x - 3 + i * 3.6, K.z + 7 - i * .3, 0); lib.pose(ch, P[i][0], t); lib.react(ch, t, .4, P[i][2]); if (t > .4) lib.emote(ch, P[i][1], t - .4); });
+      lib.speak(c, t, 'sus'); lib.glide(t, D, K.w(0.6, 5, 24), K.w(0.6, 5, 23.5), K.w(0.6, 3.8, 6), 55); },
     street(t, D) { DAY(); show(e); place(e, 14, -10.5, .3); lib.pose(e, 'cheer', t); e.face('grin'); lib.glide(t, D, [30, 8, 14], [29, 7.6, 12], [12, 4, -14]); },
     ...Object.fromEntries(Object.keys(lib.POSES).map(n => ['pose_' + n, (t, D) => { DAY(); show(f); place(f, 40, -2, 0); lib.pose(f, n, t); f.face('happy');
       E.camera.fov = 50; E.camera.updateProjectionMatrix(); cam([43, 5, 9], [40, 3, -2]); }])),
