@@ -1,0 +1,89 @@
+{
+ "title": "In this town... gravity turns off every Tuesday at noon",
+ "mood": "happy",
+ "ambient": "amb_day",
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "In this town, gravity turns off every Tuesday at noon. For one minute, everything floats."
+  },
+  {
+   "shot": "grab",
+   "text": "At eleven fifty nine, everyone grabs something. Mom, the fridge. Mr. Ortiz, his car."
+  },
+  {
+   "shot": "noodle",
+   "text": "My dog Noodle just grabs me."
+  },
+  {
+   "shot": "sky",
+   "text": "Past the clouds, nothing comes back. That's where all our frisbees went."
+  },
+  {
+   "shot": "gran",
+   "text": "Grandma Rosie forgets everything. Her glasses. And on Tuesdays, to hold on."
+  },
+  {
+   "shot": "rope",
+   "text": "Every Tuesday I tie her to the porch with my jump rope. She calls it her seatbelt."
+  },
+  {
+   "shot": "laundry",
+   "text": "This Tuesday at eleven fifty eight, Grandma was hanging laundry."
+  },
+  {
+   "shot": "noon",
+   "text": "The clock hit twelve. Up went the socks, the sheets, and Grandma."
+  },
+  {
+   "shot": "hose",
+   "text": "I tied the hose around my waist and jumped."
+  },
+  {
+   "shot": "lily",
+   "text": "My best friend Lily held the other end. She was eating a sandwich."
+  },
+  {
+   "shot": "up",
+   "text": "Past the roofs, past the birds, up to the clouds."
+  },
+  {
+   "shot": "shoe",
+   "text": "I grabbed her shoe. She was laughing. Not the scared kind."
+  },
+  {
+   "shot": "twist",
+   "parts": [
+    {
+     "v": "n",
+     "t": "She winked."
+    },
+    {
+     "v": "f",
+     "t": "Sweetie, I never forget to hold on. I let go."
+    }
+   ]
+  },
+  {
+   "shot": "grandpa",
+   "text": "On the cloud, on a mountain of our frisbees, sat Grandpa. The one who moved to Florida."
+  },
+  {
+   "shot": "fine",
+   "parts": [
+    {
+     "v": "m",
+     "t": "Tell your mother I'm fine."
+    },
+    {
+     "v": "n",
+     "t": "Then gravity came back."
+    }
+   ]
+  },
+  {
+   "shot": "last",
+   "text": "We landed in Mr. Ortiz's pool. Next Tuesday, I'm letting go too. Because in this town..."
+  }
+ ]
+}
