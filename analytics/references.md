@@ -49,3 +49,19 @@ What it does (measured):
 - Characters big in frame with frequent expression changes; every line illustrated literally by a prop or action.
 - Small captions (1–3 words), not big blocks.
 - Twist/ending: warm or funny reveal (grandma pretending for 60 years; scrubbing 4,000 houses), not only "the monster got me".
+
+## ref3 — tips video from a creator of this format (sent 2026-12-24; the end is an ad for a paid course, ignore that part)
+- "Everyone uses the same method (same characters, same camera, same story style) → 1,000–1,200 views while others get millions. Your video
+  isn't bad, it looks like everyone else's." (exactly our 1.2–1.9K plateau)
+- Camera moves WITH the story: push in when something hits, pull out when the place/town matters. Faces carry the emotion: surprise, anger,
+  fear, happiness on every beat.
+- The story is the most important step: write it, reread it, ask for a stronger hook and a darker/better twist, and only build once you love it.
+  "Simple animation + great story beats amazing animation + boring story, every time."
+- Three hits, three reasons:
+  1. Emotional trigger tied to real life: a grandma/mom/dad is in danger from the start; everyone fears losing them → people watch to the end.
+  2. Identity: one thing that is only yours (a voice, an accent, a type of character, the way you always open). The call-centre creator's
+     opening became his signature; viewers came back for it.
+  3. A hidden object shown in every scene and revealed at the end ("everybody digs for one golden needle… it's in grandma's hair")
+     → people rewatch to find it: a loop.
+- Don't copy other channels (YouTube sees it) and don't post 10 videos a day: one good video a day beats ten copies.
+- They use a paid TTS voice and YouTube "In This Town" music: we do NOT (our own voice engine + our own music only).
