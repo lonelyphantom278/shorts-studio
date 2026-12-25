@@ -1,0 +1,80 @@
+{
+ "title": "In this world... everyone has a number over their head",
+ "mood": "happy",
+ "ambient": "amb_evening",
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "In this world, everyone has a number over their head. Everybody says it counts how many people love you."
+  },
+  {
+   "shot": "others",
+   "text": "My best friend Zoe has two hundred and twelve. My mom has fifty."
+  },
+  {
+   "shot": "mine",
+   "text": "Me? One. Just one. Probably my dog, Waffles."
+  },
+  {
+   "shot": "gary",
+   "text": "Hit zero and you go see-through, like Mr. Gary across the street. We just wave at his hat."
+  },
+  {
+   "shot": "plan",
+   "text": "So I made a plan, and a poster. Love me, I have cookies."
+  },
+  {
+   "shot": "cookies",
+   "text": "I gave cookies to the whole street. A little burnt. Okay, very burnt."
+  },
+  {
+   "shot": "birthday",
+   "text": "I told everyone it was my birthday. It was not my birthday."
+  },
+  {
+   "shot": "still",
+   "text": "My number stayed at one."
+  },
+  {
+   "shot": "yell",
+   "text": "Then Waffles ate my last cookie, and I yelled that I didn't love him anymore."
+  },
+  {
+   "shot": "zero",
+   "text": "My number dropped to zero. I could see my socks through my shoes."
+  },
+  {
+   "shot": "run",
+   "text": "I ran to Grandma's house in the dark, half invisible."
+  },
+  {
+   "shot": "gran",
+   "parts": [
+    {
+     "v": "n",
+     "t": "Grandma just laughed."
+    },
+    {
+     "v": "f",
+     "t": "Oh, sweetie. It never counted who loves you. It counts who you love."
+    }
+   ]
+  },
+  {
+   "shot": "granum",
+   "text": "Grandma's number was three thousand. She even loves the mailman."
+  },
+  {
+   "shot": "waffles",
+   "text": "My one was never Waffles loving me. It was me loving Waffles. So I ran home and hugged him."
+  },
+  {
+   "shot": "hugs",
+   "text": "Then Zoe. Then Mom. Then even Mr. Gary's hat. Four."
+  },
+  {
+   "shot": "last",
+   "text": "And Mr. Gary's number? It says one now. Because in this world..."
+  }
+ ]
+}

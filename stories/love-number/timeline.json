@@ -1,0 +1,98 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 5.5,
+  "text": "In this world, everyone has a number over their head. Everybody says it counts how many people love you."
+ },
+ {
+  "shot": "others",
+  "start": 5.5,
+  "end": 9.3,
+  "text": "My best friend Zoe has two hundred and twelve. My mom has fifty."
+ },
+ {
+  "shot": "mine",
+  "start": 9.3,
+  "end": 12.0,
+  "text": "Me? One. Just one. Probably my dog, Waffles."
+ },
+ {
+  "shot": "gary",
+  "start": 12.0,
+  "end": 17.13,
+  "text": "Hit zero and you go see-through, like Mr. Gary across the street. We just wave at his hat."
+ },
+ {
+  "shot": "plan",
+  "start": 17.13,
+  "end": 20.3,
+  "text": "So I made a plan, and a poster. Love me, I have cookies."
+ },
+ {
+  "shot": "cookies",
+  "start": 20.3,
+  "end": 24.03,
+  "text": "I gave cookies to the whole street. A little burnt. Okay, very burnt."
+ },
+ {
+  "shot": "birthday",
+  "start": 24.03,
+  "end": 27.4,
+  "text": "I told everyone it was my birthday. It was not my birthday."
+ },
+ {
+  "shot": "still",
+  "start": 27.4,
+  "end": 28.67,
+  "text": "My number stayed at one."
+ },
+ {
+  "shot": "yell",
+  "start": 28.67,
+  "end": 32.83,
+  "text": "Then Waffles ate my last cookie, and I yelled that I didn't love him anymore."
+ },
+ {
+  "shot": "zero",
+  "start": 32.83,
+  "end": 36.4,
+  "text": "My number dropped to zero. I could see my socks through my shoes."
+ },
+ {
+  "shot": "run",
+  "start": 36.4,
+  "end": 39.3,
+  "text": "I ran to Grandma's house in the dark, half invisible."
+ },
+ {
+  "shot": "gran",
+  "start": 39.3,
+  "end": 44.23,
+  "text": "Grandma just laughed. Oh, sweetie. It never counted who loves you. It counts who you love."
+ },
+ {
+  "shot": "granum",
+  "start": 44.23,
+  "end": 47.7,
+  "text": "Grandma's number was three thousand. She even loves the mailman."
+ },
+ {
+  "shot": "waffles",
+  "start": 47.7,
+  "end": 52.93,
+  "text": "My one was never Waffles loving me. It was me loving Waffles. So I ran home and hugged him."
+ },
+ {
+  "shot": "hugs",
+  "start": 52.93,
+  "end": 55.9,
+  "text": "Then Zoe. Then Mom. Then even Mr. Gary's hat. Four."
+ },
+ {
+  "shot": "last",
+  "start": 55.9,
+  "end": 59.67,
+  "text": "And Mr. Gary's number? It says one now. Because in this world..."
+ }
+]
