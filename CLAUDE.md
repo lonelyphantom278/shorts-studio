@@ -5,7 +5,7 @@ A scheduled run (or Çınar in chat) asks for "a new Short". Follow this file ex
 
 ## What a Short looks like (format rules — learned from real analytics)
 
-- **Vertical 720x1280, 45–60 seconds.** 28 s videos felt rushed (Çınar); the popular "In this town" videos run ~75 s. Give the rule time to sink in:
+- **Vertical 720x1280, 60 fps (Çınar 2026-12-25: a final video is never below 60 fps; compilations too), 45–60 seconds.** 28 s videos felt rushed (Çınar); the popular "In this town" videos run ~75 s. Give the rule time to sink in:
   setup 3–4 lines, the rule being bent 3–4 lines, twist 2–3 lines, ending 1–2 lines (about 14–18 lines).
 - **First words are "In this town…" or "In this world…"** (alternate). That phrase is the trend hook.
 - **The first frame shows the premise as ONE striking image with the kid in it** (12 candles on a cake + the kid; a kid splashed with paint
@@ -104,7 +104,7 @@ mkdir stories/<slug>                                  # slug: lowercase-with-das
 python3 tools/render_story.py <slug> --stills         # ALWAYS check work/<slug>/stills_sheet.jpg with Read
 # fix every bad shot: camera inside a wall/house, character out of frame, black/blown-out frame, wrong facing,
 # ANY arm/hand/claw/prop going through a wall, hedge, ground, mailbox, another character or the camera; props shown at the wrong size
-python3 tools/render_story.py <slug>                  # -> videos/<slug>.mp4 + stories/<slug>/timeline.json (high quality by default: 1.5x supersampling + ambient occlusion, ~30 s of render per 1 s of video; QUALITY=lo for quick tests)
+python3 tools/render_story.py <slug>                  # -> videos/<slug>.mp4 + stories/<slug>/timeline.json (high quality by default: 1.5x supersampling + ambient occlusion, ~60 s of render per 1 s of video at 60 fps; QUALITY=lo for quick tests)
 ```
 
 Then check the WHOLE final video as a contact sheet (`ffmpeg -i videos/<slug>.mp4 -vf "fps=2,scale=144:256,tile=12x8" -frames:v 1 sheet.jpg`, Read it)

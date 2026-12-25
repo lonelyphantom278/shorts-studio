@@ -106,7 +106,7 @@ def build(clips, out, tags=True):
     for i in range(len(clips)):
         tag = (f",drawtext=fontfile={FONT}:text='STORY {i + 1}/{len(clips)}':x=36:y=30:fontsize=38:fontcolor=white:borderw=4:bordercolor=black") if tags else ''
         fc.append(f'[{i}:v]split[a{i}][b{i}];[a{i}]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=24:2,eq=brightness=-0.18:saturation=0.8[bg{i}];'
-                  f'[b{i}]scale=-2:720[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:0{tag},setsar=1,fps=30,format=yuv420p[v{i}];'
+                  f'[b{i}]scale=-2:720[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:0{tag},setsar=1,fps=60,format=yuv420p[v{i}];'
                   f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo[s{i}]')
     fc.append(''.join(f'[v{i}][s{i}]' for i in range(len(clips))) + f'concat=n={len(clips)}:v=1:a=1[v][a]')
     args += ['-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast',

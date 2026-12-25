@@ -16,7 +16,7 @@ import numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W, H, FPS, SR = 720, 1280, 30, 24000
+W, H, FPS, SR = 720, 1280, 60, 24000   # Çınar 2026-12-25: final videos never below 60 fps
 VOICES = {'n': ('am_puck', 1.0, 2.5),   # narrator: same young voice, 2.5 semitones higher and calmer (Çınar: old one sounded too deep)
           'f': ('af_heart', 1.08), 'fw': ('af_heart', 0.98), 'm': ('am_michael', 1.0), 'k': ('af_sky', 1.1)}
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
