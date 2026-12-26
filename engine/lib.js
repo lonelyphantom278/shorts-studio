@@ -180,6 +180,82 @@ export function makeLib(E) {
     S.spots = { counter: S.w(9, 0, 4), cashier: S.w(12, 0, 4), aisle: S.w(0.5, 0, -1), door: S.w(0, 0, 11), center: S.w(0, 0, 0) };
     S.light = (o = {}) => interior(S, { I: .75, ...o }); return S; }
 
+  // LIVING ROOM (open-plan family room: kitchenette with stove + fridge along the back, a back window that REALLY opens onto the garden next door
+  // (someone can stand outside at spots.outside and pass things through), dining table with 4 chairs, sofa, bookshelf on the left wall, front door
+  // on the right wall that opens (S.door.rotation.y = 1.6 opens inward) onto a sunny porch, wall clock S.clock(h, m)). spots: see below.
+  function livingRoom(x = 4600, z = 0) {
+    const S = newSet('livingRoom', x, z), g = S.g; const W = 36, D = 26, H = 13, hx = W / 2, hz = D / 2;
+    const fl = planks([196, 142, 88]); fl.repeat.set(5, 4); const floorM = new THREE.MeshStandardMaterial({ map: fl, roughness: .6 });
+    box(W, .4, D, floorM, 0, -.2, 0, g, false).receiveShadow = true; box(W + 40, .4, 60, floorM, 0, -.25, hz + 30, g, false).receiveShadow = true;
+    const wp = canvasTex(256, 256, (c, Wd, Hd) => { c.fillStyle = '#ffd6b0'; c.fillRect(0, 0, Wd, Hd); c.fillStyle = '#ffe8d2'; for (let i = 0; i < 8; i++) c.fillRect(i * 32 + 8, 0, 14, Hd);
+      c.fillStyle = '#ff9a7a'; for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(i * 32 + 15, j * 64 + 32, 4, 0, 7); c.fill(); } });
+    wp.wrapS = wp.wrapT = THREE.RepeatWrapping; wp.repeat.set(4, 1.5); const wallM = new THREE.MeshStandardMaterial({ map: wp, roughness: .9 });
+    // back wall with a window hole x 2..8, y 4.5..9.5
+    const wx0 = 2, wx1 = 8, wy0 = 4.5, wy1 = 9.5;
+    box(wx0 + hx, H, .5, wallM, (-hx + wx0) / 2, H / 2, -hz, g); box(hx - wx1, H, .5, wallM, (wx1 + hx) / 2, H / 2, -hz, g);
+    box(wx1 - wx0, wy0, .5, wallM, (wx0 + wx1) / 2, wy0 / 2, -hz, g); box(wx1 - wx0, H - wy1, .5, wallM, (wx0 + wx1) / 2, (H + wy1) / 2, -hz, g);
+    // left wall; right wall with a door hole z -4..0, height 8.5
+    box(.5, H, D, wallM, -hx, H / 2, 0, g);
+    const dz0 = -4, dz1 = 0, dh = 8.5;
+    box(.5, H, dz0 + hz, wallM, hx, H / 2, (-hz + dz0) / 2, g); box(.5, H, hz - dz1, wallM, hx, H / 2, (dz1 + hz) / 2, g); box(.5, H - dh, dz1 - dz0, wallM, hx, (H + dh) / 2, (dz0 + dz1) / 2, g);
+    box(W, .4, D, std(0xfff6ea), 0, H, 0, g, false);
+    // white wainscot band + skirting
+    const wn = std(0xffffff, { roughness: .5 }); box(wx0 + hx - .2, 3.2, .2, wn, (-hx + wx0) / 2, 1.6, -hz + .35, g, false); box(hx - wx1 - .2, 3.2, .2, wn, (wx1 + hx) / 2, 1.6, -hz + .35, g, false);
+    box(wx1 - wx0, 3.2, .2, wn, (wx0 + wx1) / 2, 1.6, -hz + .35, g, false); box(.2, 3.2, D, wn, -hx + .35, 1.6, 0, g, false);
+    box(.2, 3.2, dz0 + hz, wn, hx - .35, 1.6, (-hz + dz0) / 2, g, false); box(.2, 3.2, hz - dz1, wn, hx - .35, 1.6, (dz1 + hz) / 2, g, false);
+    // window frame, sill, curtains
+    const fm = std(0xffffff, { roughness: .4 }); box(wx1 - wx0 + .8, .4, .9, fm, (wx0 + wx1) / 2, wy1 + .2, -hz, g, false); box(wx1 - wx0 + 1.2, .45, 1.6, fm, (wx0 + wx1) / 2, wy0 - .2, -hz + .3, g, false);
+    box(.4, wy1 - wy0, .9, fm, wx0 - .2, (wy0 + wy1) / 2, -hz, g, false); box(.4, wy1 - wy0, .9, fm, wx1 + .2, (wy0 + wy1) / 2, -hz, g, false);
+    for (const s of [-1, 1]) box(1.6, 6.4, .3, std(0xffd23a), (wx0 + wx1) / 2 + s * 4.1, 8, -hz + .5, g);
+    box(9, .3, .3, std(0x8a5a32), (wx0 + wx1) / 2, 11.2, -hz + .55, g, false);
+    // outside the window: lawn, hedge, the blue house next door, sky
+    const gt = E.tex('/assets/tex/grass_col.jpg', 12); plane(g, 80, 40, new THREE.MeshStandardMaterial({ map: gt, color: 0xa8e078, roughness: .95 }), [0, 0, -hz - 20.3], [-PI / 2, 0, 0]);
+    for (let i = 0; i < 6; i++) bush(g, [-4 + i * 3.2, 0, -hz - 9], 1.2, i % 2);
+    box(40, 14, 2, std(0x8ac8f0), 6, 7, -hz - 22, g); for (const ox of [-2, 12]) { box(4, 4, .2, basic(0xfff2c0), ox, 8, -hz - 20.9, g, false); box(4.6, .4, .4, fm, ox, 5.8, -hz - 20.8, g, false); }
+    plane(g, 200, 80, basic(0x9fd8ff, { fog: false }), [0, 30, -hz - 40]);
+    // kitchenette: mint cabinets + counter + stove + upper cabinets, fridge
+    const cab = std(0x9fe0c8, { roughness: .5 }), top = std(0xf4f4f0, { roughness: .3 });
+    box(12, 3.6, 2.8, cab, -10.5, 1.8, -hz + 1.7, g); box(12.3, .35, 3.1, top, -10.5, 3.75, -hz + 1.7, g);
+    for (let i = 0; i < 4; i++) box(.8, .15, .15, std(0xd8b04a, { metalness: .6 }), -15 + i * 3, 3.0, -hz + 3.2, g, false);
+    box(3.8, .2, 2.6, std(0x2a2a2e), -9, 3.95, -hz + 1.7, g, false);
+    for (const [a, b] of [[-.9, -.6], [.9, -.6], [-.9, .6], [.9, .6]]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.45, .08, 6, 20), basic(0xff6a2a)); r.rotation.x = PI / 2; r.position.set(-9 + a, 4.08, -hz + 1.7 + b); g.add(r); }
+    for (let i = 0; i < 3; i++) box(3.6, 2.8, 1.5, cab, -14.5 + i * 4, 10.2, -hz + 1.0, g);
+    { const fr = new THREE.Group(); fr.position.set(-2.4, 0, -hz + 2); g.add(fr); box(3.6, 9.5, 3.4, std(0xff8a7a, { roughness: .35 }), 0, 4.75, 0, fr); box(3.62, .12, 3.42, std(0xd86a5a), 0, 6.4, 0, fr, false);
+      box(.25, 2, .3, std(0xf0f0f0, { metalness: .6 }), 1.3, 7.8, 1.8, fr, false); box(.25, 2.4, .3, std(0xf0f0f0, { metalness: .6 }), 1.3, 4.2, 1.8, fr, false); }
+    // dining table + 4 chairs + rug
+    const rug = new THREE.Mesh(new THREE.CircleGeometry(7, 40), std(0x5a9ae0, { roughness: .9 })); rug.rotation.x = -PI / 2; rug.position.set(2, .02, 1); rug.receiveShadow = true; g.add(rug);
+    table(g, [2, 0, 1], 8, 4.6, 0xc88a4a); chair(g, [0, 0, -1.6], 0, 0xff6a5a); chair(g, [4, 0, -1.6], 0, 0x5ab8ff); chair(g, [-3.2, 0, 1], PI / 2, 0xffc83a); chair(g, [7.2, 0, 1], -PI / 2, 0x7ad86a);
+    // sofa against the left wall, facing +x
+    { const so = new THREE.Group(); so.position.set(-15.5, 0, 6.5); so.rotation.y = PI / 2; g.add(so); const m = std(0xe8604a, { roughness: .8 });
+      box(8, 1.8, 3, m, 0, 1.4, 0, so); box(8, 3.2, 1, m, 0, 3, -1.4, so); for (const s of [-1, 1]) box(1, 2.6, 3, m, s * 4.3, 1.9, 0, so); for (const s of [-1.8, 1.8]) box(3.4, .6, 2.6, std(0xf07a62), s, 2.55, .15, so);
+      ball(so, [-2.6, 3.2, -.7], .7, std(0xffd23a), [1, 1, .5]); }
+    // bookshelf on the left wall (z -6..-1): top shelf middle is left free for a story's photo frame (spots.shelf)
+    { const sh = new THREE.Group(); sh.position.set(-17.1, 0, -3.5); g.add(sh); const w = std(0xb07a48);
+      box(1.8, 9, .3, w, 0, 4.5, -2.6, sh); box(1.8, 9, .3, w, 0, 4.5, 2.6, sh); box(.2, 9, 5.4, w, -.8, 4.5, 0, sh, false);
+      for (let l = 0; l < 4; l++) box(1.8, .25, 5.2, w, 0, .4 + l * 2.6, 0, sh, false);
+      for (let l = 0; l < 3; l++) for (let i = 0; i < 7; i++) { if (l === 2 && i > 1 && i < 6) continue; const h = 1.3 + hash(i + l * 7) * .7;
+        box(1.1, h, .55, std([0xff5a5a, 0x5ab8ff, 0xffd23a, 0x7ad85a, 0xff9a3a, 0x9a6aff][(i + l) % 6]), .1, .55 + l * 2.6 + h / 2, -2.1 + i * .7, sh, false); } }
+    plant(g, [-16, 0, 11], 1.2); plant(g, [16, 0, -11], 1.1); frame(g, [-17.6, 8.5, 6.5], 4, 3, PI / 2, '#7ac8f0'); frame(g, [-6, 8.5, -hz + .35], 3, 2.4, 0, '#ffb0d0');
+    // wall clock (analog, big) on the back wall
+    const clk = new THREE.Group(); clk.position.set(12.5, 9.6, -hz + .4); g.add(clk);
+    clk.add(new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), basic(0xffffff))); { const r = new THREE.Mesh(new THREE.TorusGeometry(1.6, .18, 8, 32), std(0x3a7ad8)); clk.add(r); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; const tk = new THREE.Mesh(new THREE.BoxGeometry(i % 3 ? .08 : .16, i % 3 ? .25 : .4, .02), basic(0x222222)); tk.position.set(Math.sin(a) * 1.3, Math.cos(a) * 1.3, .02); tk.rotation.z = -a; clk.add(tk); }
+    const hand = (len, w) => { const p = new THREE.Group(); p.position.z = .05; clk.add(p); const m = new THREE.Mesh(new THREE.BoxGeometry(w, len, .03), basic(0x111111)); m.position.y = len / 2 - .1; p.add(m); return p; };
+    const hH = hand(.85, .14), hM = hand(1.25, .08); S.clock = (h, m) => { hM.rotation.z = -m / 60 * PI * 2; hH.rotation.z = -((h % 12) + m / 60) / 12 * PI * 2; }; S.clock(7, 50);
+    // front door (hinge at z = 0 edge, opens inward with rotation.y > 0), porch + sunny front yard outside
+    const door = new THREE.Group(); door.position.set(hx - .1, 0, dz1); g.add(door); S.door = door;
+    box(.3, dh, dz1 - dz0, std(0x2a8a7a, { roughness: .5 }), 0, dh / 2, (dz0 - dz1) / 2, door); ball(door, [-.3, 4.2, -3.4], .22, std(0xffd23a, { metalness: .6 })); box(.1, 1.6, 1.2, basic(0xcfeaff), -.17, 6.6, -2, door, false);
+    box(.7, dh + .6, .5, fm, hx - .2, dh / 2, dz0 - .25, g, false); box(.7, dh + .6, .5, fm, hx - .2, dh / 2, dz1 + .25, g, false); box(.7, .5, dz1 - dz0 + 1, fm, hx - .2, dh + .25, (dz0 + dz1) / 2, g, false);
+    plane(g, 30, 30, new THREE.MeshStandardMaterial({ map: gt, color: 0xa8e078, roughness: .95 }), [hx + 15.3, 0, -2], [-PI / 2, 0, 0]);
+    box(5, .3, 7, std(0xd8c4a0), hx + 2.7, .15, -2, g); box(1, 14, 30, std(0x8ac8f0), hx + 16, 7, -2, g);
+    for (let i = 0; i < 4; i++) bush(g, [hx + 10, 0, -10 + i * 5], 1.2, 1);
+    { const r = new THREE.Group(); r.position.set(hx - 1.4, 0, 3); g.add(r); cyl(r, [0, 3.5, 0], .15, .15, 7, std(0x6a4a2a)); for (let i = 0; i < 3; i++) { const a = i * 2.1; cyl(r, [Math.cos(a) * .45, 6.4, Math.sin(a) * .45], .08, .08, .9, std(0x6a4a2a)); }
+      box(1.1, 2.4, .6, std(0x3a6ad8), .1, 5.3, .5, r); }
+    S.spots = { table: S.w(2, 0, 1), seatA: [...S.w(0, 1.5, -1.6), 0], seatB: [...S.w(4, 1.5, -1.6), 0], seatL: [...S.w(-3.2, 1.5, 1), PI / 2], seatR: [...S.w(7.2, 1.5, 1), -PI / 2],
+      stove: S.w(-9, 0, -9.6), fridge: S.w(-2.4, 0, -9), window: S.w(5, 0, -10.6), outside: S.w(5, 0, -15.2), door: S.w(15.5, 0, -2), doorway: S.w(19.6, 0, -2),
+      shelf: S.w(-16.8, 5.65, -3.5), sofa: S.w(-15, 1.6, 6.5), clock: S.w(12.5, 9.6, -hz + .4), center: S.w(0, 0, 0) };
+    S.light = (o = {}) => interior(S, { at: [2, 0, 0], ...o }); return S; }
+
   // extra furniture for the engine bedroom (room at z=400): desk + chair + lamp, posters, bookshelf, toy box, beanbag. Parented to room.
   let furnished = null;
   function furnishBedroom() { if (furnished) return furnished; const g = new THREE.Group(); room.add(g); furnished = g;
@@ -320,6 +396,6 @@ export function makeLib(E) {
     const p = c.root.position, a = c.root.rotation.y + yaw, dx = Math.sin(a), dz = Math.cos(a), sx = Math.cos(a) * side, sz = -Math.sin(a) * side;
     const P = d => [p.x + dx * d + sx, p.y + h, p.z + dz * d + sz]; glide(t, D, P(dist), P(dist - push), [p.x + sx * .3, p.y + look, p.z + sz * .3], fov); };
 
-  return { sets, hideSets, interior, kitchen, classroom, park, shop, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
+  return { sets, hideSets, interior, kitchen, classroom, park, shop, livingRoom, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
     pose, POSES, cut, cutAt, glide, shotOn, walkTo, hop, speak, react, emote, unclip };
 }

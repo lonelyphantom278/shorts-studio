@@ -1,0 +1,23 @@
+{
+ "title": "In this world... kids grade their parents every Friday",
+ "mood": "mystery",
+ "ambient": "amb_home",
+ "lines": [
+  {"shot": "hook", "text": "In this world, kids grade their parents every Friday. Three F's, and Dad goes back to the Parent Store."},
+  {"shot": "card", "text": "My dad already had two. Pancakes, F. Jokes, F."},
+  {"shot": "store", "text": "I've seen the Parent Store. Dads in boxes, on shelves, still smiling."},
+  {"shot": "love", "text": "But he's my dad. Burnt pancakes and all. I wasn't trading him."},
+  {"shot": "plan", "text": "So on Friday morning, I had a plan."},
+  {"shot": "omar", "text": "My best friend Omar made perfect pancakes next door and passed them through the window."},
+  {"shot": "gran", "text": "Grandma Pearl wrote new jokes inside the cereal box."},
+  {"shot": "dog", "text": "And I taught our dog Pickles to laugh at everything."},
+  {"shot": "knock", "text": "At eight o'clock sharp, the Inspector knocked."},
+  {"shot": "insp", "text": "His smile was way too wide. His clipboard said, returns."},
+  {"shot": "grades", "text": "Pancakes, A. Jokes, A. Pickles laughed so hard he fell over."},
+  {"shot": "ask", "parts": [{"v": "n", "t": "Then he smiled at Dad."}, {"v": "m2", "t": "Last question. How's the boy?"}]},
+  {"shot": "answer", "parts": [{"v": "n", "t": "Dad looked at me for a long time."}, {"v": "m", "t": "Honestly? Way better than the last one."}]},
+  {"shot": "photo", "text": "The last one. On the shelf was our family photo. Dad, Grandma, and a boy who wasn't me."},
+  {"shot": "tag", "text": "Then I found the tag on my back. Kids get graded on Mondays."},
+  {"shot": "last", "text": "So now I eat every burnt pancake, and I laugh at every joke. Because in this world..."}
+ ]
+}

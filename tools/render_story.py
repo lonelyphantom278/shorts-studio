@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS, SR = 720, 1280, 60, 24000   # Çınar 2026-12-25: final videos never below 60 fps
 VOICES = {'n': ('am_puck', 1.0, 2.5),   # narrator: same young voice, 2.5 semitones higher and calmer (Çınar: old one sounded too deep)
-          'f': ('af_heart', 1.08), 'fw': ('af_heart', 0.98), 'm': ('am_michael', 1.0), 'k': ('af_sky', 1.1)}
+          'f': ('af_heart', 1.08), 'fw': ('af_heart', 0.98), 'm': ('am_michael', 1.0), 'm2': ('bm_george', 0.95), 'k': ('af_sky', 1.1)}   # m2: second man (a stranger, e.g. an inspector)
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 PORT = int(os.environ.get('PORT', '8765'))
 
