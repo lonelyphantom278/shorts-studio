@@ -424,7 +424,7 @@ export function makeLib(E) {
     for (const B of boxes) if (Math.abs(_q2.x - B.c[0]) < B.h[0] + r && Math.abs(_q2.y - B.c[1]) < B.h[1] + r && Math.abs(_q2.z - B.c[2]) < B.h[2] + r) return true; return false; };
   function solids(c, self) {   // [matrixWorld, boxes] list that c's arms must stay out of
     const out = [];
-    if (self) { out.push([c.J.Torso.matrixWorld, BOXES]); out.push([LL(c).matrixWorld, LIMB]); out.push([RL(c).matrixWorld, LIMB]); return out; }
+    if (self) { const hk = c._headK || 1; out.push([c.J.Torso.matrixWorld, hk === 1 ? BOXES : [BOXES[0], { c: [0, 1 + .55 * hk, 0], h: [.62 * hk, .62 * hk, .62 * hk] }]]); out.push([LL(c).matrixWorld, LIMB]); out.push([RL(c).matrixWorld, LIMB]); return out; }
     for (const o of Object.values(E.C)) { if (o === c || !o.root.visible || !o.J.Torso) continue;
       if (o.root.position.distanceTo(c.root.position) > 9) continue;
       o.root.updateMatrixWorld(true);
@@ -439,8 +439,8 @@ export function makeLib(E) {
     if (!c.root.visible || !c.J.Torso || c.noUnclip) return; c.root.updateMatrixWorld(true);
     const own = solids(c, true), others = solids(c, false);
     for (const [arm, s] of [[LA(c), 1], [RA(c), -1]]) {
-      let n = 0; while (n++ < 24 && armHits(c, arm, s, [own[0]], .42)) { arm.rotation.z += s * .06; arm.updateMatrixWorld(true); }
-      n = 0; while (n++ < 20 && armHits(c, arm, s, own.slice(1), .3)) { arm.rotation.z += s * .05; arm.updateMatrixWorld(true); }
+      let n = 0; while (n++ < 30 && armHits(c, arm, s, [own[0]], .47)) { arm.rotation.z += s * .06; arm.updateMatrixWorld(true); }
+      n = 0; while (n++ < 24 && armHits(c, arm, s, own.slice(1), .47)) { arm.rotation.z += s * .05; arm.updateMatrixWorld(true); }
       n = 0; while (n++ < 30 && others.length && armHits(c, arm, s, others, .15)) { arm.rotation.x *= .88; arm.rotation.z += s * .03; arm.updateMatrixWorld(true); }
     }
     let n = 0; while (n++ < 16 && armsTouch(c)) { LA(c).rotation.z += .05; RA(c).rotation.z -= .05; c.root.updateMatrixWorld(true); }
@@ -473,11 +473,13 @@ export function makeLib(E) {
     E.camera.fov = fov; E.camera.updateProjectionMatrix();
     cam([p.x + Math.sin(ang) * d + sx, p.y + hh, p.z + Math.cos(ang) * d + sz], [p.x + sx * .25, p.y + look, p.z + sz * .25]);
     if (roll) E.camera.rotateZ(roll * (move === 'still' ? 1 : (1 - .4 * k)));
+    for (const o of Object.values(E.C)) { if (o === c || !o.root.visible) continue; const q = o.root.position;
+      const dx = E.camera.position.x - q.x, dz = E.camera.position.z - q.z; if (dx * dx + dz * dz < 3.2 * 3.2) o.root.visible = false; }
   };
   // wideMove(t, D, from, to, target, fov): any camera move with the same punchy ease-out (for places / several characters)
   const wideMove = (t, D, a, b, target, fov = 62) => { E.camera.fov = fov; E.camera.updateProjectionMatrix(); cam(v3(a, b, easeOut(t / D)), target); };
   // bigHead(c, 1.3): cartoon proportions like the popular videos (bigger head + face, grows up from the neck). Call once in setup.
-  const bigHead = (c, k = 1.3) => { const h = HD(c); h.scale.setScalar(k); };
+  const bigHead = (c, k = 1.3) => { const h = HD(c); h.scale.setScalar(k); c._headK = k; };
   // chestText(c, '95%', '#38ff5a'): big glowing text printed on a character's chest (the premise shown ON the character). '' hides it.
   const chestText = (c, text, color = '#38ff5a') => {
     if (!c._chest) {
