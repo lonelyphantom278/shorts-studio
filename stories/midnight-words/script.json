@@ -1,0 +1,21 @@
+{
+ "title": "In this town... whatever you say at midnight comes true",
+ "mood": "happy",
+ "ambient": "amb_winter",
+ "lines": [
+  {"shot": "hook", "text": "In this town, whatever you say at midnight on New Year's Eve comes true. And my grandpa never stops talking."},
+  {"shot": "cats", "text": "Last year, Mister Lee said it was raining cats and dogs. He has eleven dogs now."},
+  {"shot": "walt", "text": "Grandpa Walt moved in with us this year. He's my favourite person in the world."},
+  {"shot": "catch", "parts": [{"v": "n", "t": "But every New Year, at midnight, he shouts the same thing."}, {"v": "m", "t": "I could die happy right now!"}]},
+  {"shot": "plan", "text": "So I had a plan. Grandpa could not be happy at midnight."},
+  {"shot": "leo", "text": "My best friend Leo played the recorder. Badly. For three hours."},
+  {"shot": "pretzel", "text": "Our dog Pretzel ate Grandpa's lucky hat."},
+  {"shot": "cocoa", "text": "And I made his cocoa with salt instead of sugar."},
+  {"shot": "grumpy", "text": "It worked. It always works. At eleven fifty-nine, Grandpa was the grumpiest man in town."},
+  {"shot": "midnight", "parts": [{"v": "n", "t": "Then the clock struck twelve. Grandpa looked at us, and started to laugh."}, {"v": "m", "t": "Honestly? I could die..."}]},
+  {"shot": "shout", "text": "So I shouted first. Let's do tonight again!"},
+  {"shot": "rewind", "text": "And everything went back to eleven o'clock. The recorder, the hat, the cocoa."},
+  {"shot": "tally", "text": "That was three hundred and twelve New Year's Eves ago."},
+  {"shot": "last", "text": "Leo is amazing at the recorder now. Grandpa never gets older. And every midnight, I shout first. Because in this town..."}
+ ]
+}
