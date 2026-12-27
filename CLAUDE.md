@@ -138,8 +138,15 @@ bedroom (`room`, at z=400, beds, window, curtains), hallway with front door (`ha
   switches at `at` seconds with a body jolt) and usually `lib.emote(c, kind, t - at)` ('!', '?', 'heart', 'anger', 'sweat', 'sparkle', 'note',
   'zzz', 'tears'); whoever is speaking a quoted line uses `lib.speak(c, t, mood)` (mouth flaps). Pair every face with a pose that shows the
   same feeling (scared, cry, facepalm, headHands, cheer, shrug, think, crossed…). No character stands blank while something big happens.
+- **Recorded human motion (Çınar 2026-12-27: hand-made poses look robotic)**: 54 Mixamo motion-capture clips retargeted to R6 live in
+  `assets/anim/` (names in `assets/anim/index.json`; see `stories/motion-test` and `stories/anim-demo`). `lib.anim(c, 'Talking_2', t, {mirror, speed,
+  offset, inPlace, ground, k})` plays one on a character; `lib.walkClip(c, [x0,z0], [x1,z1], u, {clip:'Walking'|'Running'|...})` walks/runs with
+  recorded legs and no foot sliding. Seated clips (`Sitting_Idle`, `Sitting_Talking`, `Cheering_While_Sitting`) put the hips 1.08 above the root:
+  `place(c, x, z, yaw, seatTop - 1.08)` + `{ground:false}`. Give each person a different clip (several Talking/Looking/Waving variants exist).
+  Avoid deep squats (`Picking_Up`): R6 has no knees. New clips: download from Mixamo (FBX, Without Skin, 60 fps), run `tools/anim_convert.py <dir>`
+  (needs `pip install bpy`); never commit the raw FBX (repo is public, Mixamo forbids redistributing them).
 - **No arm inside a body**: `lib.unclip` runs on every visible character before each frame and swings arms out of heads/torsos and apart.
-  It cannot fix arms going into ANOTHER character: no hugs/handshakes where limbs overlap someone else's body — keep a small gap.
+  It also pulls arms back out of OTHER nearby characters (2026-12-27), but still keep a small gap between people.
 - Shots: `lib.cut(t, D, f0, f1, f2)` / `lib.cutAt(t, D, [.4, .7], …)` for 2–3 shots per line (each fi gets local t, D), `lib.glide(t, D, from, to, target, fov)`,
   `lib.shotOn(t, D, c, {dist, yaw, side})` for a quick medium shot of a character (dist 7 = medium close, 11 = medium, 16 = full body).
 Add a new set to engine/lib.js (not only to one story) when it could serve other stories too.

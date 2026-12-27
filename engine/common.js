@@ -265,11 +265,11 @@ function hideAll() {
   if (window.E && window.E.lib) window.E.lib.hideSets();
 }
 // expose everything a story needs
-window.E = { THREE, scene, camera, renderer, composer, bloom, sky, skyMat, stars, moon, hemi, sun, setSun, pts, std, basic, box, canvasTex, tex, loadImg,
+window.E = { ANIM: {}, THREE, scene, camera, renderer, composer, bloom, sky, skyMat, stars, moon, hemi, sun, setSun, pts, std, basic, box, canvasTex, tex, loadImg,
   lerp, clamp01, ease, hash, v3, loadAvatar, reset, place, walk, run, idle, sit, bedPose, LA, RA, LL, RL, HD, FACE_NAMES, faceImgs,
   DAY, NIGHT, FOG, INSIDE, interiorLight, flicker, street, houses, windows, doors, lampList, lampBulbs, room, curtains, blanket, hall, fdoor, outside, shadowSpot,
   show, cam, camCut, lampsOn, houseX, hideAll, C };
-E.lib = makeLib(E);
+
 (async () => {
   const slug = new URLSearchParams(location.search).get('story');
   const mod = await import(`/stories/${slug}/shots.js`);
@@ -277,6 +277,10 @@ E.lib = makeLib(E);
   const roles = Object.entries(mod.cast);
   const chars = await Promise.all(roles.map(([, av]) => loadAvatar(av)));
   roles.forEach(([role], i) => { C[role] = chars[i]; });
+  // recorded human motion (assets/anim, from tools/anim_convert.py) before the library is built
+  try { const idx = await (await fetch('/assets/anim/index.json')).json();
+    await Promise.all(Object.keys(idx).map(async n => { E.ANIM[n] = await (await fetch(`/assets/anim/${n}.json`)).json(); })); } catch (e) { console.warn('no animations', e); }
+  E.lib = makeLib(E);
   if (mod.setup) await mod.setup(E);
   const S = mod.shots(E);
   window.SHOTS = Object.keys(S);

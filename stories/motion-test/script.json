@@ -1,0 +1,9 @@
+{"title": "motion test", "mood": "happy", "ambient": "amb_day", "lines": [
+ {"shot": "talk", "text": "This is the new motion. Ben is talking, Grandma is laughing, and Lily is just happy to be here."},
+ {"shot": "walk", "text": "Real walking now. The feet stay on the ground and the arms swing like a real person."},
+ {"shot": "run", "text": "And this is Lily running, as fast as she can."},
+ {"shot": "react", "text": "Ben is surprised. Grandma is crying."},
+ {"shot": "sit", "text": "Sitting on a park bench, telling a long story about the old days."},
+ {"shot": "scared", "text": "Mister Ortiz is terrified. Lily looks around nervously."},
+ {"shot": "cheer", "text": "And everybody cheers, claps and waves goodbye."}
+]}

@@ -1,0 +1,326 @@
+{
+ "Angry": {
+  "frames": 1151,
+  "seconds": 19.18,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Breathing_Idle": {
+  "frames": 596,
+  "seconds": 9.93,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Cheering": {
+  "frames": 175,
+  "seconds": 2.92,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Cheering_While_Sitting": {
+  "frames": 261,
+  "seconds": 4.35,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Clapping": {
+  "frames": 70,
+  "seconds": 1.17,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Clapping_1": {
+  "frames": 70,
+  "seconds": 1.17,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Crying": {
+  "frames": 376,
+  "seconds": 6.27,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Falling": {
+  "frames": 271,
+  "seconds": 4.52,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Falling_Idle": {
+  "frames": 42,
+  "seconds": 0.7,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Happy_Idle": {
+  "frames": 120,
+  "seconds": 2.0,
+  "stride": 0,
+  "travel": 0.001
+ },
+ "Having_A_Meeting__Male": {
+  "frames": 2801,
+  "seconds": 46.68,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Injured_Walking": {
+  "frames": 31,
+  "seconds": 0.52,
+  "stride": 0,
+  "travel": 3.528
+ },
+ "Jump": {
+  "frames": 156,
+  "seconds": 2.6,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Jumping": {
+  "frames": 114,
+  "seconds": 1.9,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Laughing": {
+  "frames": 586,
+  "seconds": 9.77,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Looking_Around": {
+  "frames": 389,
+  "seconds": 6.48,
+  "stride": 0,
+  "travel": 0.882
+ },
+ "Looking_Around_1": {
+  "frames": 381,
+  "seconds": 6.35,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Nervously_Look_Around": {
+  "frames": 377,
+  "seconds": 6.28,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Pick_Fruit": {
+  "frames": 426,
+  "seconds": 7.1,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Picking_Up": {
+  "frames": 574,
+  "seconds": 9.57,
+  "stride": 0,
+  "travel": 0.082
+ },
+ "Picking_Up_Object": {
+  "frames": 206,
+  "seconds": 3.43,
+  "stride": 0,
+  "travel": 0.112
+ },
+ "Pointing": {
+  "frames": 166,
+  "seconds": 2.77,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Right_Turn_W__Briefcase": {
+  "frames": 128,
+  "seconds": 2.13,
+  "stride": 0,
+  "travel": 5.681
+ },
+ "Running": {
+  "frames": 43,
+  "seconds": 0.72,
+  "stride": 4.515,
+  "travel": 0.0
+ },
+ "Running_1": {
+  "frames": 39,
+  "seconds": 0.65,
+  "stride": 4.862,
+  "travel": 0.0
+ },
+ "Running_2": {
+  "frames": 153,
+  "seconds": 2.55,
+  "stride": 0,
+  "travel": 8.972
+ },
+ "Running_Right_Turn": {
+  "frames": 46,
+  "seconds": 0.77,
+  "stride": 4.293,
+  "travel": 0.017
+ },
+ "Sad_Idle": {
+  "frames": 161,
+  "seconds": 2.68,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Shrugging": {
+  "frames": 121,
+  "seconds": 2.02,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Sitting": {
+  "frames": 267,
+  "seconds": 4.45,
+  "stride": 0,
+  "travel": 0.958
+ },
+ "Sitting_Idle": {
+  "frames": 258,
+  "seconds": 4.3,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Sitting_Idle_1": {
+  "frames": 653,
+  "seconds": 10.88,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Sitting_Talking": {
+  "frames": 2644,
+  "seconds": 44.07,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Stand_Up": {
+  "frames": 291,
+  "seconds": 4.85,
+  "stride": 0,
+  "travel": 0.851
+ },
+ "Standing_Arguing": {
+  "frames": 1248,
+  "seconds": 20.8,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Standing_Clap": {
+  "frames": 295,
+  "seconds": 4.92,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Start_Walking": {
+  "frames": 177,
+  "seconds": 2.95,
+  "stride": 0,
+  "travel": 3.921
+ },
+ "Stop_Walking": {
+  "frames": 91,
+  "seconds": 1.52,
+  "stride": 0,
+  "travel": 2.386
+ },
+ "Surprised": {
+  "frames": 240,
+  "seconds": 4.0,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Swimming": {
+  "frames": 272,
+  "seconds": 4.53,
+  "stride": 0,
+  "travel": 4.323
+ },
+ "Swimming_To_Edge": {
+  "frames": 301,
+  "seconds": 5.02,
+  "stride": 0,
+  "travel": 1.967
+ },
+ "Talking": {
+  "frames": 226,
+  "seconds": 3.77,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Talking_1": {
+  "frames": 237,
+  "seconds": 3.95,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Talking_2": {
+  "frames": 616,
+  "seconds": 10.27,
+  "stride": 0,
+  "travel": 0.001
+ },
+ "Talking_3": {
+  "frames": 301,
+  "seconds": 5.02,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Talking_On_Phone": {
+  "frames": 2331,
+  "seconds": 38.85,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Talking_Phone_Pacing": {
+  "frames": 2535,
+  "seconds": 42.25,
+  "stride": 0,
+  "travel": 7.086
+ },
+ "Terrified": {
+  "frames": 1201,
+  "seconds": 20.02,
+  "stride": 0,
+  "travel": 0.244
+ },
+ "Thinking": {
+  "frames": 255,
+  "seconds": 4.25,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Treading_Water": {
+  "frames": 181,
+  "seconds": 3.02,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Walking": {
+  "frames": 32,
+  "seconds": 0.53,
+  "stride": 3.102,
+  "travel": 0.0
+ },
+ "Walking_Left_Turn": {
+  "frames": 72,
+  "seconds": 1.2,
+  "stride": 2.804,
+  "travel": 0.016
+ },
+ "Waving": {
+  "frames": 191,
+  "seconds": 3.18,
+  "stride": 0,
+  "travel": 0.0
+ },
+ "Waving_1": {
+  "frames": 285,
+  "seconds": 4.75,
+  "stride": 0,
+  "travel": 0.0
+ }
+}

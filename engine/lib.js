@@ -144,7 +144,7 @@ export function makeLib(E) {
     tree(g, [10, 0, -14], 1.3, 40); tree(g, [-20, 0, 6], 1.2, 41);
     // bench
     { const b = new THREE.Group(); b.position.set(6, 0, 6); b.rotation.y = -.5; g.add(b); const w = std(0xb06a3a); for (let i = 0; i < 3; i++) box(6, .25, .5, w, 0, 2.1, -.6 + i * .6, b);
-      for (let i = 0; i < 2; i++) box(6, .5, .25, w, 0, 3 + i * .7, -1.05, b); for (const s of [-1, 1]) { box(.3, 2.1, 1.8, std(0x333333), s * 2.6, 1.05, -.2, b); box(.3, 1.8, .3, std(0x333333), s * 2.6, 3, -1.05, b); } S.spots.bench = [x + 6, 1.6, z + 6]; S.spots.benchYaw = -.5 + PI; }
+      for (let i = 0; i < 2; i++) box(6, .5, .25, w, 0, 3 + i * .7, -1.05, b); for (const s of [-1, 1]) { box(.3, 2.1, 1.8, std(0x333333), s * 2.6, 1.05, -.2, b); box(.3, 1.8, .3, std(0x333333), s * 2.6, 3, -1.05, b); } S.spots.bench = [x + 6, 1.6, z + 6]; S.spots.benchYaw = -.5; }   // benchYaw = the direction a person sitting on it faces
     // swings
     { const s = new THREE.Group(); s.position.set(-6, 0, 10); g.add(s); const m = std(0xd8402a);
       for (const sx of [-5, 5]) { const a = box(.4, 10, .4, m, sx, 4.6, -1.6, s); a.rotation.x = .3; const b2 = box(.4, 10, .4, m, sx, 4.6, 1.6, s); b2.rotation.x = -.3; }
@@ -366,22 +366,83 @@ export function makeLib(E) {
     m.scale.setScalar((kind === 'sweat' ? .6 : 1.1) * sc); if (kind === 'sweat') m.position.y -= (t % 1.2) * .3;
   }
 
+  // ======================= real motion capture (Mixamo, retargeted to R6 by tools/anim_convert.py) =======================
+  // lib.anim(c, 'Talking_2', t, opts) plays a recorded human motion on an R6 character (60 fps data, interpolated). Names: see
+  // assets/anim/index.json (lib.ANIMS lists them). opts: speed (1), mirror (false: left/right swapped), loop (true), inPlace (false: keep the
+  // recorded hip travel), k (1: blend weight over the pose already set, e.g. to cross-fade two clips), ground (true: feet never sink into the floor),
+  // offset (seconds into the clip). Returns the hip offset {x, y, z} (root motion, in the character's own frame).
+  // Use it INSTEAD of hand-made poses for people: standing, talking, walking, sitting, reacting. Faces still come from c.face()/react().
+  const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), _va = new THREE.Vector3(), _vb = new THREE.Vector3(), DOWN = new THREE.Vector3(0, -1, 0);
+  const ANIMS = E.ANIM || {};
+  function sampleQ(arr, i0, i1, a, mir, out) { _qa.fromArray(arr, i0 * 4); _qb.fromArray(arr, i1 * 4); out.copy(_qa).slerp(_qb, a); if (mir) { out.y = -out.y; out.z = -out.z; } return out; }
+  function sampleV(arr, i0, i1, a, mir, out) { _va.fromArray(arr, i0 * 3); _vb.fromArray(arr, i1 * 3); out.copy(_va).lerp(_vb, a); if (mir) out.x = -out.x; return out; }
+  const _q = new THREE.Quaternion(), _d = new THREE.Vector3(), _h = new THREE.Vector3(), _tq = new THREE.Quaternion();
+  // R6 shoulders are as wide as the torso, so a relaxed human arm (hand beside the thigh, elbow bent) would stick out and forward on a straight
+  // R6 brick. CORR turns the recorded relaxed-arm direction (mean of Breathing_Idle) into straight down; gestures keep their shape around it.
+  const CORR = { L: new THREE.Quaternion(), R: new THREE.Quaternion() };
+  if (ANIMS.Breathing_Idle) for (const [side, key] of [['L', 'la'], ['R', 'ra']]) { const a = ANIMS.Breathing_Idle[key], N = a.length / 3, m = new THREE.Vector3();
+    for (let i = 0; i < N; i++) m.x += a[i * 3], m.y += a[i * 3 + 1], m.z += a[i * 3 + 2]; m.normalize(); CORR[side].setFromUnitVectors(m, DOWN); }
+  function setQ(j, q, k) { if (k >= 1) j.quaternion.copy(q); else j.quaternion.slerp(q, k); }
+  function anim(c, name, t, { speed = 1, mirror = false, loop = true, inPlace = false, k = 1, ground = true, offset = 0 } = {}) {
+    const A = ANIMS[name]; if (!A) throw new Error('unknown animation ' + name + ' (have: ' + Object.keys(ANIMS).join(', ') + ')');
+    const n = A.frames; let f = Math.max(0, (t + offset) * 60 * speed);
+    if (loop) f = f % (n - 1); else f = Math.min(f, n - 1);
+    const i0 = Math.floor(f), i1 = Math.min(n - 1, i0 + 1), a = f - i0;
+    sampleQ(A.t, i0, i1, a, mirror, _tq); setQ(c.J.Torso, _tq, k);
+    sampleQ(A.hd, i0, i1, a, mirror, _q); setQ(HD(c), _q, k);
+    const limbs = mirror ? [['ra', LA(c)], ['la', RA(c)], ['rl', LL(c)], ['ll', RL(c)]] : [['la', LA(c)], ['ra', RA(c)], ['ll', LL(c)], ['rl', RL(c)]];
+    for (const [key, j] of limbs) { sampleV(A[key], i0, i1, a, mirror, _d).normalize();
+      if (j === LA(c)) _d.applyQuaternion(CORR.L); else if (j === RA(c)) _d.applyQuaternion(CORR.R);
+      _q.setFromUnitVectors(DOWN, _d); setQ(j, _q, k); }
+    sampleV(A.h, i0, i1, a, mirror, _h); if (inPlace) { _h.x = 0; _h.z = 0; }
+    // hips follow the recording: the torso pivots at its centre (y=3), so place the body so that the torso's bottom sits at the recorded hip point
+    const tb = new THREE.Vector3(0, -1, 0).applyQuaternion(c.J.Torso.quaternion);
+    const bx = _h.x - tb.x, by = 2 + _h.y - 3 - tb.y, bz = _h.z - tb.z;
+    if (k >= 1) c.body.position.set(bx, by, bz); else c.body.position.lerp(new THREE.Vector3(bx, by, bz), k);
+    if (ground) { c.root.updateMatrixWorld(true); let low = Infinity; for (const L of [LL(c), RL(c)]) { const p = new THREE.Vector3(0, -2, 0).applyMatrix4(L.matrixWorld); low = Math.min(low, p.y - c.root.position.y); }
+      if (low < 0) c.body.position.y -= low; }
+    return { x: _h.x, y: _h.y, z: _h.z };
+  }
+  // walkTo with recorded legs: travels from a to b over u = 0..1 (eased), faces where it goes, and the clip advances by the distance covered
+  // (clip stride from the data), so the feet never slide. gait: 'Walking' | 'Running' | 'Running_1' | 'Injured_Walking' ... (any in-place cycle)
+  function walkClip(c, a, b, u, { clip = 'Walking', ground = true, face = true } = {}) {
+    const kk = ease(Math.min(1, Math.max(0, u))), dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz);
+    c.root.position.set(a[0] + dx * kk, c.root.position.y, a[1] + dz * kk); if (face && L > .01) c.root.rotation.y = Math.atan2(dx, dz);
+    const A = ANIMS[clip], stride = (A && A.stride) || 4; const cyc = (L * kk) / stride;
+    return anim(c, clip, cyc * (A.frames - 1) / 60, { inPlace: true, ground });
+  }
+
   // ======================= anti-clipping (runs on every visible character before each frame, see common.js draw) =======================
-  // R6 arms are straight bricks: any pose that brings a hand to the face or chest pushes the arm through the head/torso. unclip() swings
-  // each arm outward (and the two arms apart) in small steps until it is clear, so no story can show an arm inside a body.
-  const _inv = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Vector3();
+  // R6 arms are straight bricks. unclip() checks each arm against this character's own torso, head and legs AND against every other visible
+  // character (torso, head, legs, arms); while an arm is inside something it is swung outward/back in small steps until it is clear.
+  const _inv = new THREE.Matrix4(), _p = new THREE.Vector3(), _q2 = new THREE.Vector3();
   const BOXES = [{ c: [0, 0, 0], h: [1, 1, .5] }, { c: [0, 1.55, 0], h: [.62, .62, .62] }];   // torso, head (Torso joint frame)
+  const LIMB = [{ c: [0, -1, 0], h: [.5, 1, .5] }];                                           // a leg in its own joint frame
+  const ARMB = (s) => [{ c: [s * .5, -.5, 0], h: [.5, 1, .5] }];                                // an arm in its own joint frame
   const ARM_PTS = [.3, -.2, -.7, -1.2, -1.45];
-  function armHits(c, arm, s) {
-    _inv.copy(c.J.Torso.matrixWorld).invert(); const r = .42;
-    for (const y of ARM_PTS) { _p.set(s * .5, y, 0).applyMatrix4(arm.matrixWorld).applyMatrix4(_inv);
-      for (const B of BOXES) if (Math.abs(_p.x - B.c[0]) < B.h[0] + r && Math.abs(_p.y - B.c[1]) < B.h[1] + r && Math.abs(_p.z - B.c[2]) < B.h[2] + r) return true; }
+  const inBoxes = (pw, M, boxes, r) => { _inv.copy(M).invert(); _q2.copy(pw).applyMatrix4(_inv);
+    for (const B of boxes) if (Math.abs(_q2.x - B.c[0]) < B.h[0] + r && Math.abs(_q2.y - B.c[1]) < B.h[1] + r && Math.abs(_q2.z - B.c[2]) < B.h[2] + r) return true; return false; };
+  function solids(c, self) {   // [matrixWorld, boxes] list that c's arms must stay out of
+    const out = [];
+    if (self) { out.push([c.J.Torso.matrixWorld, BOXES]); out.push([LL(c).matrixWorld, LIMB]); out.push([RL(c).matrixWorld, LIMB]); return out; }
+    for (const o of Object.values(E.C)) { if (o === c || !o.root.visible || !o.J.Torso) continue;
+      if (o.root.position.distanceTo(c.root.position) > 9) continue;
+      o.root.updateMatrixWorld(true);
+      out.push([o.J.Torso.matrixWorld, BOXES], [LL(o).matrixWorld, LIMB], [RL(o).matrixWorld, LIMB], [LA(o).matrixWorld, ARMB(1)], [RA(o).matrixWorld, ARMB(-1)]); }
+    return out; }
+  function armHits(c, arm, s, list, r) {
+    for (const y of ARM_PTS) { _p.set(s * .5, y, 0).applyMatrix4(arm.matrixWorld); for (const [M, bx] of list) if (inBoxes(_p, M, bx, r)) return true; }
     return false; }
   function armsTouch(c) { const L = LA(c), Rr = RA(c);
-    for (const y of ARM_PTS) { _p.set(.5, y, 0).applyMatrix4(L.matrixWorld); for (const y2 of ARM_PTS) { _q.set(-.5, y2, 0).applyMatrix4(Rr.matrixWorld); if (_p.distanceTo(_q) < .9) return true; } } return false; }
+    for (const y of ARM_PTS) { _p.set(.5, y, 0).applyMatrix4(L.matrixWorld); for (const y2 of ARM_PTS) { _q2.set(-.5, y2, 0).applyMatrix4(Rr.matrixWorld); if (_p.distanceTo(_q2) < .9) return true; } } return false; }
   function unclip(c) {
-    if (!c.root.visible || !c.J.Torso) return; c.root.updateMatrixWorld(true);
-    for (const [arm, s] of [[LA(c), 1], [RA(c), -1]]) { let n = 0; while (n++ < 24 && armHits(c, arm, s)) { arm.rotation.z += s * .06; arm.updateMatrixWorld(true); } }
+    if (!c.root.visible || !c.J.Torso || c.noUnclip) return; c.root.updateMatrixWorld(true);
+    const own = solids(c, true), others = solids(c, false);
+    for (const [arm, s] of [[LA(c), 1], [RA(c), -1]]) {
+      let n = 0; while (n++ < 24 && armHits(c, arm, s, [own[0]], .42)) { arm.rotation.z += s * .06; arm.updateMatrixWorld(true); }
+      n = 0; while (n++ < 20 && armHits(c, arm, s, own.slice(1), .3)) { arm.rotation.z += s * .05; arm.updateMatrixWorld(true); }
+      n = 0; while (n++ < 30 && others.length && armHits(c, arm, s, others, .15)) { arm.rotation.x *= .88; arm.rotation.z += s * .03; arm.updateMatrixWorld(true); }
+    }
     let n = 0; while (n++ < 16 && armsTouch(c)) { LA(c).rotation.z += .05; RA(c).rotation.z -= .05; c.root.updateMatrixWorld(true); }
   }
 
@@ -397,5 +458,5 @@ export function makeLib(E) {
     const P = d => [p.x + dx * d + sx, p.y + h, p.z + dz * d + sz]; glide(t, D, P(dist), P(dist - push), [p.x + sx * .3, p.y + look, p.z + sz * .3], fov); };
 
   return { sets, hideSets, interior, kitchen, classroom, park, shop, livingRoom, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
-    pose, POSES, cut, cutAt, glide, shotOn, walkTo, hop, speak, react, emote, unclip };
+    pose, POSES, cut, cutAt, glide, shotOn, walkTo, hop, speak, react, emote, unclip, anim, walkClip, ANIMS };
 }

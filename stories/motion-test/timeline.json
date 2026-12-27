@@ -1,0 +1,44 @@
+[
+ {
+  "shot": "talk",
+  "start": 0.0,
+  "end": 5.43,
+  "text": "This is the new motion. Ben is talking, Grandma is laughing, and Lily is just happy to be here."
+ },
+ {
+  "shot": "walk",
+  "start": 5.43,
+  "end": 10.18,
+  "text": "Real walking now. The feet stay on the ground and the arms swing like a real person."
+ },
+ {
+  "shot": "run",
+  "start": 10.18,
+  "end": 12.53,
+  "text": "And this is Lily running, as fast as she can."
+ },
+ {
+  "shot": "react",
+  "start": 12.53,
+  "end": 14.65,
+  "text": "Ben is surprised. Grandma is crying."
+ },
+ {
+  "shot": "sit",
+  "start": 14.65,
+  "end": 18.2,
+  "text": "Sitting on a park bench, telling a long story about the old days."
+ },
+ {
+  "shot": "scared",
+  "start": 18.2,
+  "end": 21.52,
+  "text": "Mister Ortiz is terrified. Lily looks around nervously."
+ },
+ {
+  "shot": "cheer",
+  "start": 21.52,
+  "end": 24.45,
+  "text": "And everybody cheers, claps and waves goodbye."
+ }
+]
