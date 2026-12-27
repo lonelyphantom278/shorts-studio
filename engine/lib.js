@@ -474,7 +474,10 @@ export function makeLib(E) {
     cam([p.x + Math.sin(ang) * d + sx, p.y + hh, p.z + Math.cos(ang) * d + sz], [p.x + sx * .25, p.y + look, p.z + sz * .25]);
     if (roll) E.camera.rotateZ(roll * (move === 'still' ? 1 : (1 - .4 * k)));
     for (const o of Object.values(E.C)) { if (o === c || !o.root.visible) continue; const q = o.root.position;
-      const dx = E.camera.position.x - q.x, dz = E.camera.position.z - q.z; if (dx * dx + dz * dz < 3.2 * 3.2) o.root.visible = false; }
+      const dx = E.camera.position.x - q.x, dz = E.camera.position.z - q.z; if (dx * dx + dz * dz < 3.2 * 3.2) { o.root.visible = false; continue; }
+      // also anyone standing between the lens and the hero (would block the shot with a giant arm/torso)
+      const cx = E.camera.position.x, cz = E.camera.position.z, tx = p.x - cx, tz = p.z - cz, L2 = tx * tx + tz * tz, u = ((q.x - cx) * tx + (q.z - cz) * tz) / L2;
+      if (u > 0 && u < 1) { const ex = cx + tx * u - q.x, ez = cz + tz * u - q.z; if (ex * ex + ez * ez < 2.6 * 2.6) o.root.visible = false; } }
   };
   // wideMove(t, D, from, to, target, fov): any camera move with the same punchy ease-out (for places / several characters)
   const wideMove = (t, D, a, b, target, fov = 62) => { E.camera.fov = fov; E.camera.updateProjectionMatrix(); cam(v3(a, b, easeOut(t / D)), target); };
