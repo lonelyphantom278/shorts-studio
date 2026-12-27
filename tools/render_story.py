@@ -75,7 +75,52 @@ def cap_img(words, idx, color):
         _cap[key] = im
     return _cap[key]
 
+# ---- ref4 captions (Çınar 2026-12-27, from the 2.5M-view references): 2 lines at ~70% height, small white words on top,
+# the KEY word of the group big, UPPERCASE and coloured on the line below; the whole group pops in at once (no karaoke).
+# Mark key words in script.json with ^ ("everyone is ^born"): a group ends at a marked word and its LAST word is the big one. Colour by meaning:
+# ^word = auto (good -> green, bad -> red, else cycles blue/yellow/orange/purple), ^g ^r ^b ^y ^o ^p force a colour (^r:word).
+CAPSTYLE = os.environ.get('CAPSTYLE', 'ref4')
+FT_S = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Montserrat-900.ttf'), 34)
+FT_K = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Montserrat-900.ttf'), 46)
+KCOL = {'g': (60, 235, 90), 'r': (240, 50, 45), 'b': (40, 150, 255), 'y': (255, 214, 40), 'o': (255, 140, 30), 'p': (190, 80, 255)}
+GOOD = set('luck lucky good best happy love free win won winning safe saved alive home gift money smile laugh hero friend friends yes rich gold green magic perfect wish'.split())
+BAD = set('bad dead die died death dying kill monster scream screaming blood fear afraid scared never no wrong gone lost danger attack attacked heart cry crying alone dark worst red trap fate curse cursed broken'.split())
+_kc = [0]
+def key_of(g):
+    """-> (index of the key word = the last word, colour) for a caption group (the last word may carry a ^x: colour marker)"""
+    m = g[-1][1:] if g[-1].startswith('^') else ''
+    return len(g) - 1, (KCOL[m[0].lower()] if len(m) > 2 and m[1] == ':' and m[0].lower() in KCOL else None)
+def strip(w_):
+    w_ = w_[1:] if w_.startswith('^') else w_
+    return w_[2:] if len(w_) > 2 and w_[1] == ':' and w_[0].lower() in KCOL else w_
+def auto_col(word):
+    b = word.lower().strip('.,!?…"\'')
+    if b in GOOD: return KCOL['g']
+    if b in BAD: return KCOL['r']
+    _kc[0] += 1; return [KCOL['b'], KCOL['y'], KCOL['o'], KCOL['p']][_kc[0] % 4]
+_cap4 = {}
+def cap4_img(g, color):
+    key = (tuple(g), color)
+    if key not in _cap4:
+        ki, kc = key_of(g); words = [strip(w_) for w_ in g]
+        kw = words[ki].strip('.,!?…;:').upper(); kc = kc or auto_col(words[ki]); top = ' '.join(words[:ki]).lower()
+        im = Image.new('RGBA', (W, 140), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        if top:
+            tw = d.textlength(top, font=FT_S); d.text(((W - tw) / 2, 10), top, font=FT_S, fill=color + (255,), stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        tw = d.textlength(kw, font=FT_K); d.text(((W - tw) / 2, 52), kw, font=FT_K, fill=kc + (255,), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        _cap4[key] = im
+    return _cap4[key]
+
 def caption(frame, words, idx, age, color=(255, 255, 255)):
+    if CAPSTYLE == 'ref4':
+        im = cap4_img(words, color); sc = 1.0 + 0.18 * max(0, 1 - age / 0.1)
+        if sc != 1.0: im = im.resize((int(W * sc), int(140 * sc)), Image.BILINEAR)
+        ov = np.array(im); h, w = ov.shape[:2]; x0 = (W - w) // 2; y0 = int(H * 0.70) - (h - 140) // 2
+        xs, xe = max(0, x0), min(W, x0 + w); ov = ov[:, xs - x0: xs - x0 + (xe - xs)]
+        a = ov[..., 3:4].astype(np.float32) / 255; reg = frame[y0:y0 + h, xs:xe].astype(np.float32)
+        frame[y0:y0 + h, xs:xe] = (reg * (1 - a) + ov[..., :3][..., ::-1].astype(np.float32) * a).astype(np.uint8)
+        return frame
+    words = [strip(w_) for w_ in words]
     im = cap_img(words, idx, color); sc = 1.0 + 0.12 * max(0, 1 - age / 0.08)
     if sc != 1.0: im = im.resize((int(W * sc), int(200 * sc)), Image.BILINEAR)
     ov = np.array(im); h, w = ov.shape[:2]; x0 = (W - w) // 2; y0 = int(H * 0.60) - (h - 200) // 2
@@ -100,11 +145,11 @@ def chunks(text, dur, t0=0.0):
     words = text.replace('...', '…').split(); groups, cur = [], []
     for w_ in words:
         cur.append(w_)
-        if len(cur) >= 3 or w_[-1] in '.,!?…"': groups.append(cur); cur = []
+        if len(cur) >= 3 or w_[-1] in '.,!?…"' or (CAPSTYLE == 'ref4' and w_.startswith('^')): groups.append(cur); cur = []
     if cur: groups.append(cur)
-    tot = sum(len(w_) + 2 for w_ in words) or 1; t = t0; res = []
+    tot = sum(len(w_.lstrip('^')) + 2 for w_ in words) or 1; t = t0; res = []
     for g in groups:
-        clean = [w_.replace('…', '...').replace('"', '').upper() for w_ in g]
+        clean = [w_.replace('…', '...').replace('"', '') if CAPSTYLE == 'ref4' else w_.replace('…', '...').replace('"', '').upper() for w_ in g]
         for i, w_ in enumerate(g):
             d = dur * (len(w_) + 2) / tot; res.append((t, t + d, clean, i)); t += d
     return res
@@ -139,7 +184,7 @@ def build_voice(lines, workdir):
         parts = L.get('parts') or [{'v': L.get('v', 'n'), 't': L['text']}]
         segs, caps, t = [], [], 0.0
         for j, p in enumerate(parts):
-            a = tts(p['t'], p['v'])
+            a = tts(p['t'].replace('^', ''), p['v'])
             if j: segs.append(np.zeros(int(0.06 * SR), np.float32)); t += 0.06
             d = len(a) / SR; col = (255, 255, 255) if p['v'] == 'n' else (150, 225, 255)
             caps += [(a0, a1, g, k, col) for a0, a1, g, k in chunks(p['t'], d, t)]

@@ -457,6 +457,40 @@ export function makeLib(E) {
     const p = c.root.position, a = c.root.rotation.y + yaw, dx = Math.sin(a), dz = Math.cos(a), sx = Math.cos(a) * side, sz = -Math.sin(a) * side;
     const P = d => [p.x + dx * d + sx, p.y + h, p.z + dz * d + sz]; glide(t, D, P(dist), P(dist - push), [p.x + sx * .3, p.y + look, p.z + sz * .3], fov); };
 
+
+  // ======================= ref4 look (Çınar 2026-12-27): close wide-angle camera that never stops moving =======================
+  // hero(t, D, c, {...}): camera 4-6 studs from the character's chest, slightly LOW, wide lens (fov ~70), always moving.
+  //   move: 'in' (fast push in, default) | 'out' (pull back to reveal) | 'orbit' (swing round) | 'rise' (crane up) | 'still'
+  //   dist: final distance (4 = face+chest fills the frame, 6 = head to knees, 9 = full body + place); amt: how far it travels
+  //   yaw: angle around the character (0 = in front, .5 = three-quarter); side: shift left/right; roll: dutch tilt (radians, ±.12)
+  const easeOut = u => { u = Math.min(1, Math.max(0, u)); return 1 - (1 - u) * (1 - u); };
+  const hero = (t, D, c, { dist = 4.6, amt = 2.4, yaw = 0, h = 3.3, look = 3.9, fov = 70, move = 'in', side = 0, roll = 0 } = {}) => {
+    const p = c.root.position, k = easeOut(t / D);
+    let d = dist, ang = c.root.rotation.y + yaw, hh = h;
+    if (move === 'in') d = dist + amt * (1 - k); else if (move === 'out') d = dist + amt * k;
+    else if (move === 'orbit') ang += (k - .5) * .7; else if (move === 'rise') hh = h - 1.2 + 2.4 * k;
+    const sx = Math.cos(ang) * side, sz = -Math.sin(ang) * side;
+    E.camera.fov = fov; E.camera.updateProjectionMatrix();
+    cam([p.x + Math.sin(ang) * d + sx, p.y + hh, p.z + Math.cos(ang) * d + sz], [p.x + sx * .25, p.y + look, p.z + sz * .25]);
+    if (roll) E.camera.rotateZ(roll * (move === 'still' ? 1 : (1 - .4 * k)));
+  };
+  // wideMove(t, D, from, to, target, fov): any camera move with the same punchy ease-out (for places / several characters)
+  const wideMove = (t, D, a, b, target, fov = 62) => { E.camera.fov = fov; E.camera.updateProjectionMatrix(); cam(v3(a, b, easeOut(t / D)), target); };
+  // bigHead(c, 1.3): cartoon proportions like the popular videos (bigger head + face, grows up from the neck). Call once in setup.
+  const bigHead = (c, k = 1.3) => { const h = HD(c); h.scale.setScalar(k); };
+  // chestText(c, '95%', '#38ff5a'): big glowing text printed on a character's chest (the premise shown ON the character). '' hides it.
+  const chestText = (c, text, color = '#38ff5a') => {
+    if (!c._chest) {
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320; const tx = new E.THREE.CanvasTexture(cv); tx.colorSpace = E.THREE.SRGBColorSpace;
+      const m = new E.THREE.Mesh(new E.THREE.PlaneGeometry(1.95, 1.22), new E.THREE.MeshBasicMaterial({ map: tx, transparent: true, toneMapped: false }));
+      m.position.set(0, .1, .515); c.J.Torso.add(m); c._chest = { cv, tx, m, key: '' };
+    }
+    const ch = c._chest, key = text + color; ch.m.visible = !!text; if (!text || ch.key === key) return; ch.key = key;
+    const g = ch.cv.getContext('2d'); g.clearRect(0, 0, 512, 320); let fs = 230; g.font = `900 ${fs}px Montserrat, Arial Black, sans-serif`;
+    while (g.measureText(text).width > 490 && fs > 60) { fs -= 10; g.font = `900 ${fs}px Montserrat, Arial Black, sans-serif`; }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = fs * .12; g.strokeStyle = '#111'; g.strokeText(text, 256, 168);
+    g.shadowColor = color; g.shadowBlur = 30; g.fillStyle = color; g.fillText(text, 256, 168); ch.tx.needsUpdate = true;
+  };
   return { sets, hideSets, interior, kitchen, classroom, park, shop, livingRoom, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
-    pose, POSES, cut, cutAt, glide, shotOn, walkTo, hop, speak, react, emote, unclip, anim, walkClip, ANIMS };
+    pose, POSES, cut, cutAt, glide, shotOn, hero, wideMove, chestText, bigHead, walkTo, hop, speak, react, emote, unclip, anim, walkClip, ANIMS };
 }

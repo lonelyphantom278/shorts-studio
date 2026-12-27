@@ -65,3 +65,17 @@ What it does (measured):
      → people rewatch to find it: a loop.
 - Don't copy other channels (YouTube sees it) and don't post 10 videos a day: one good video a day beats ten copies.
 - They use a paid TTS voice and YouTube "In This Town" music: we do NOT (our own voice engine + our own music only).
+
+## ref4 — "In this world… glowing luck number on the chest" (sent by Çınar 2026-12-27, a channel that makes these with Claude, far more views than ours)
+Video not committed (not ours). Measured: 360x640, 30 fps, 40.9 s; ~30 shots (a cut or a new camera move every ~1.3 s).
+Story: everyone has a glowing luck % on the chest; Kai wakes up with 1000%, best day ever ($100 bill, compliments, free car) → his number flips to
+-1,000,000 → little sister crying on the kitchen floor over mom → twist: luck is never free, it is moved from someone else; he was stealing his mother's luck.
+**Camera language (this is what we copy, NOT the story):**
+- Camera 3–6 studs from the character's chest, slightly BELOW eye level looking up, wide lens (fov ~65–75): head + torso fill the frame, perspective exaggerated.
+- The camera never stands still: every shot is a fast push-in (ease-out), a pull-out reveal, a small orbit or a crane; dutch tilt on shocks.
+- On every big beat (the number changes, the shock) a push-in to a HUGE face/number filling the frame.
+- The premise is printed ON the characters: giant glowing chest numbers (green good, red bad), readable in every frame.
+- Big cartoon heads with big expressive faces (shock, grin, blush, cry, XX eyes) that change every beat.
+- Warm golden-hour / sunset light, glow halos, bloom; night graveyard is the only dark scene.
+- Captions: 2 lines at ~70% height: small white lowercase words on top, the KEY word below in UPPERCASE and coloured by meaning (green good, red bad, blue/yellow/orange/purple otherwise); the group appears at once.
+- Settings change almost every line (bedroom, street, dealership, kitchen, graveyard, roller coaster).

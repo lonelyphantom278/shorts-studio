@@ -1,0 +1,9 @@
+{
+ "title": "camera test: ref4 look",
+ "mood": "happy",
+ "lines": [
+  {"shot": "a", "text": "In this world, everyone is ^born with a glowing ^number on their ^chest."},
+  {"shot": "b", "text": "It shows how many ^hugs they have ^left. Grandma had ^three."},
+  {"shot": "c", "text": "So I ^hid from her. For a whole ^year."}
+ ]
+}

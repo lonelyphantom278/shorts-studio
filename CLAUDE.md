@@ -68,6 +68,21 @@ if a lesson conflicts with an older rule above, the lesson wins. Do not delete l
   camera that pushes in on hits and pulls out for the town, and ONE good video a day instead of three.
 <!-- lessons:end -->
 
+
+## Camera + caption look: copy ref4 (Çınar 2026-12-27: "KAMERA AÇISI, STILL HERŞEY AYNI OLACAK" — the popular channels' look; analytics/references.md ref4)
+This overrides the older "mostly static shots" wording above. See `stories/ref4-test` for every piece in use.
+- **Character shots use `lib.hero(t, D, c, {dist, move, yaw, roll})`**: camera 4–5 studs from the chest, slightly low, wide lens (fov 70),
+  head + torso fill the frame. `move`: 'in' (default, fast push-in), 'out' (reveal), 'orbit', 'rise'; `roll: ±.1` on shocks. **No static shots.**
+- Every line has 2–3 shots (`lib.cut`), each a different character/angle/move; on every big beat a push-in to a HUGE face (dist ~3.8).
+- Wide/place shots use `lib.wideMove(t, D, from, to, target)` (same punchy ease), never a slow drift.
+- `lib.bigHead(c, 1.3)` on every character in `setup()` (cartoon proportions); faces change every beat.
+- **Show the premise ON the characters** when it fits (`lib.chestText(c, '95%', '#38ff5a')`, a sign, a glowing object) so frame 0 explains the rule.
+- Light: `GOLDEN()` (warm sun, blue-to-orange sky) for day scenes; bright and saturated; one dark scene at most.
+- Captions are the ref4 style by default (render_story.py `CAPSTYLE=ref4`): 2 lines at 70% height, small white words + one BIG coloured key word.
+  In script.json mark 1–2 key words per sentence with `^` (`everyone is ^born with a glowing ^number`); `^r:word` / `^g:word` forces red/green.
+  Good words go green, bad words red automatically. The `^` is never spoken.
+- Change setting often (a new place every 2–3 lines) and keep characters in many different places, like ref4.
+
 ## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
 
 "Simple animation + great story beats amazing animation + boring story, every time." Before writing any shots.js:

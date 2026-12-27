@@ -92,7 +92,7 @@ async function loadAvatar(name) {
     face(k = 'own') {
       if (cur === k) return; cur = k;
       const g = headCanvas.getContext('2d'); g.fillStyle = skinCss; g.fillRect(0, 0, 256, 256);
-      g.drawImage(k === 'own' ? ownFace : faceImgs[k], 0, 0, 256, 256); headTex.needsUpdate = true;
+      const s = 256 * (window.FACE_SCALE || 1.18), o = (256 - s) / 2; g.drawImage(k === 'own' ? ownFace : faceImgs[k], o, o - 6, s, s); headTex.needsUpdate = true;
     },
   };
   ch.face('own');
@@ -249,6 +249,9 @@ function INSIDE() { street.visible = false; scene.fog = null; skyMat.uniforms.to
   pts[0].color.set(0xffd59a); pts[0].intensity = 90; pts[0].distance = 30; pts[0].position.set(-9.5, 5.5, 600 - 6);
   pts[1].color.set(0xffe8c8); pts[1].intensity = 50; pts[1].distance = 30; pts[1].position.set(4, 13, 600 + 4); }
 
+function GOLDEN() { DAY(); skyMat.uniforms.top.value.set(0x7fb4ec); skyMat.uniforms.bot.value.set(0xffc27a);
+  hemi.color.set(0xffe2c4); hemi.groundColor.set(0x8a6a4a); hemi.intensity = 1.25; setSun(0xffc27a, 3.0, [0, 0, 0], [-60, 28, 40]);
+  scene.fog = new THREE.Fog(0xffd3a0, 90, 420); renderer.toneMappingExposure = 1.12; bloom.strength = 0.55; }
 // ---------------- generic helpers ----------------
 const show = (...cs) => cs.forEach(c => { reset(c); c.root.visible = true; c.face('own'); });
 function cam(p, t, shake = 0, time = 0) { camera.up.set(0, 1, 0); camera.position.set(p[0] + Math.sin(time * 31) * shake, p[1] + Math.cos(time * 37) * shake, p[2]); camera.lookAt(...t); }
@@ -267,7 +270,7 @@ function hideAll() {
 // expose everything a story needs
 window.E = { ANIM: {}, THREE, scene, camera, renderer, composer, bloom, sky, skyMat, stars, moon, hemi, sun, setSun, pts, std, basic, box, canvasTex, tex, loadImg,
   lerp, clamp01, ease, hash, v3, loadAvatar, reset, place, walk, run, idle, sit, bedPose, LA, RA, LL, RL, HD, FACE_NAMES, faceImgs,
-  DAY, NIGHT, FOG, INSIDE, interiorLight, flicker, street, houses, windows, doors, lampList, lampBulbs, room, curtains, blanket, hall, fdoor, outside, shadowSpot,
+  DAY, GOLDEN, NIGHT, FOG, INSIDE, interiorLight, flicker, street, houses, windows, doors, lampList, lampBulbs, room, curtains, blanket, hall, fdoor, outside, shadowSpot,
   show, cam, camCut, lampsOn, houseX, hideAll, C };
 
 (async () => {
