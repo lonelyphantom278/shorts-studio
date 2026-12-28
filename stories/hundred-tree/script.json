@@ -1,0 +1,76 @@
+{
+ "title": "In this world... when you turn 100, you turn into a tree",
+ "mood": "happy",
+ "ambient": "amb_park",
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "In this world, when you turn a ^hundred, you turn into a ^tree. My grandma Rosa is ^ninety-nine."
+  },
+  {
+   "shot": "sunday",
+   "text": "Her birthday was on ^Sunday. I had ^six days to stop it."
+  },
+  {
+   "shot": "oak",
+   "text": "Grandpa Ray is the big ^oak in our backyard. He still wears his ^glasses."
+  },
+  {
+   "shot": "plan",
+   "text": "I was ^not losing Grandma too. So I made a ^plan."
+  },
+  {
+   "shot": "calendars",
+   "text": "My best friend Lily hid every ^calendar in town. Even the ^dentist's."
+  },
+  {
+   "shot": "baker",
+   "text": "Mister Pinto the baker agreed to ^forget ^cake. He ^cried a little. But he said ^yes."
+  },
+  {
+   "shot": "waffles",
+   "text": "Our dog ^Waffles chased away the ^mailman. No birthday ^cards."
+  },
+  {
+   "shot": "water",
+   "text": "Grandma didn't notice. She just ^watered the empty ^dirt next to Grandpa."
+  },
+  {
+   "shot": "saturday",
+   "text": "On Saturday night, she was still ^ninety-nine. I thought I'd ^won."
+  },
+  {
+   "shot": "midnight",
+   "text": "Then the clock hit ^midnight. And it turned to ^r:one ^r:hundred."
+  },
+  {
+   "shot": "run",
+   "text": "I ran outside. Grandma was already standing in the ^dirt, ^smiling."
+  },
+  {
+   "shot": "spot",
+   "parts": [
+    {
+     "v": "f",
+     "t": "Sammy, sweetheart. I've been ^saving this spot for ^twenty years."
+    }
+   ]
+  },
+  {
+   "shot": "roots",
+   "text": "Her feet turned into ^roots, her arms into ^branches, and they reached for ^Grandpa."
+  },
+  {
+   "shot": "counting",
+   "text": "She was never ^scared of a hundred. She was the one ^counting down."
+  },
+  {
+   "shot": "together",
+   "text": "Now they hold my ^treehouse up ^together."
+  },
+  {
+   "shot": "last",
+   "text": "And yesterday, a tiny ^sign appeared. It says: ^Sam. Not ^yet. Because in this world..."
+  }
+ ]
+}

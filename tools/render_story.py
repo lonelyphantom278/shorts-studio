@@ -11,7 +11,7 @@ stories/<slug>/script.json:
               {"shot": "moms_voice", "parts": [{"v": "n", "t": "Then I heard mom outside."}, {"v": "f", "t": "Milo, let me in."}]} ]}
   voices: n = narrator (young energetic male), f = woman, fw = woman whispering, m = man, k = kid/girl
 """
-import asyncio, base64, json, os, subprocess, sys, threading, http.server, socketserver, functools
+import asyncio, base64, json, os, subprocess, sys, threading, http.server, socketserver, functools, re
 import numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 
@@ -184,7 +184,7 @@ def build_voice(lines, workdir):
         parts = L.get('parts') or [{'v': L.get('v', 'n'), 't': L['text']}]
         segs, caps, t = [], [], 0.0
         for j, p in enumerate(parts):
-            a = tts(p['t'].replace('^', ''), p['v'])
+            a = tts(re.sub(r'\^([grbyopGRBYOP]:)?', '', p['t']), p['v'])
             if j: segs.append(np.zeros(int(0.06 * SR), np.float32)); t += 0.06
             d = len(a) / SR; col = (255, 255, 255) if p['v'] == 'n' else (150, 225, 255)
             caps += [(a0, a1, g, k, col) for a0, a1, g, k in chunks(p['t'], d, t)]
