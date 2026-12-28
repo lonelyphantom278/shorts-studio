@@ -138,7 +138,7 @@ export function makeLib(E) {
   function park(x = 3800, z = 0) {
     const S = newSet('park', x, z), g = S.g;
     const gt = E.tex('/assets/tex/grass_col.jpg', 40); plane(g, 220, 220, new THREE.MeshStandardMaterial({ map: gt, color: 0xa8e078, roughness: .95 }), [0, .01, 0], [-PI / 2, 0, 0]);
-    const path = new THREE.Mesh(new THREE.RingGeometry(14, 18, 48, 1, 0, PI * 1.4), std(0xe8d4a8, { roughness: .9 })); path.rotation.x = -PI / 2; path.position.set(0, .03, 0); path.receiveShadow = true; g.add(path);
+    const path = new THREE.Mesh(new THREE.RingGeometry(14, 18, 48, 1, 0, PI * 1.4), E.surf('cobble', .12, .12, 0xfff0dc)); path.rotation.x = -PI / 2; path.position.set(0, .03, 0); path.receiveShadow = true; g.add(path);
     const pond = new THREE.Mesh(new THREE.CircleGeometry(7, 40), std(0x4aa8e0, { roughness: .15, metalness: .2 })); pond.rotation.x = -PI / 2; pond.position.set(-8, .04, -8); g.add(pond);
     for (let i = 0; i < 18; i++) { const a = i / 18 * PI * 2, r = 34 + hash(i) * 14; tree(g, [Math.cos(a) * r, 0, Math.sin(a) * r - 6], 1 + hash(i + 3) * .5, i); }
     tree(g, [10, 0, -14], 1.3, 40); tree(g, [-20, 0, 6], 1.2, 41);
@@ -430,20 +430,26 @@ export function makeLib(E) {
       o.root.updateMatrixWorld(true);
       out.push([o.J.Torso.matrixWorld, BOXES], [LL(o).matrixWorld, LIMB], [RL(o).matrixWorld, LIMB], [LA(o).matrixWorld, ARMB(1)], [RA(o).matrixWorld, ARMB(-1)]); }
     return out; }
-  function armHits(c, arm, s, list, r) {
-    for (const y of ARM_PTS) { _p.set(s * .5, y, 0).applyMatrix4(arm.matrixWorld); for (const [M, bx] of list) if (inBoxes(_p, M, bx, r)) return true; }
+  function armHits(c, arm, s, list, r, pts = ARM_PTS) {
+    for (const y of pts) { _p.set(s * .5, y, 0).applyMatrix4(arm.matrixWorld); for (const [M, bx] of list) if (inBoxes(_p, M, bx, r)) return true; }
     return false; }
+  // swing an arm outward about the torso's forward axis (works whatever the arm's current orientation is, e.g. after aimArm)
+  const _sq = new THREE.Quaternion(), _sz = new THREE.Vector3(0, 0, 1), _sx = new THREE.Vector3(1, 0, 0);
+  const swingOut = (arm, s, a) => { _sq.setFromAxisAngle(_sz, s * a); arm.quaternion.premultiply(_sq); arm.updateMatrixWorld(true); };
+  const swingFwd = (arm, a) => { _sq.setFromAxisAngle(_sx, -a); arm.quaternion.premultiply(_sq); arm.updateMatrixWorld(true); };
+  const LOWER = [-.7, -1.2, -1.45];   // forearm + hand: these must never be inside the own body (the shoulder end may touch it)
   function armsTouch(c) { const L = LA(c), Rr = RA(c);
-    for (const y of ARM_PTS) { _p.set(.5, y, 0).applyMatrix4(L.matrixWorld); for (const y2 of ARM_PTS) { _q2.set(-.5, y2, 0).applyMatrix4(Rr.matrixWorld); if (_p.distanceTo(_q2) < .9) return true; } } return false; }
+    for (const y of ARM_PTS) { _p.set(.5, y, 0).applyMatrix4(L.matrixWorld); for (const y2 of ARM_PTS) { _q2.set(-.5, y2, 0).applyMatrix4(Rr.matrixWorld); if (_p.distanceTo(_q2) < .95) return true; } } return false; }
   function unclip(c) {
     if (!c.root.visible || !c.J.Torso || c.noUnclip) return; c.root.updateMatrixWorld(true);
     const own = solids(c, true), others = solids(c, false);
     for (const [arm, s] of [[LA(c), 1], [RA(c), -1]]) {
-      let n = 0; while (n++ < 30 && armHits(c, arm, s, [own[0]], .47)) { arm.rotation.z += s * .06; arm.updateMatrixWorld(true); }
-      n = 0; while (n++ < 24 && armHits(c, arm, s, own.slice(1), .47)) { arm.rotation.z += s * .05; arm.updateMatrixWorld(true); }
-      n = 0; while (n++ < 30 && others.length && armHits(c, arm, s, others, .15)) { arm.rotation.x *= .88; arm.rotation.z += s * .03; arm.updateMatrixWorld(true); }
+      // hand/forearm inside the own torso or head: if the hand is in front of the body, bring it further forward, else swing it outward
+      let n = 0; while (n++ < 30 && armHits(c, arm, s, [own[0]], .42, LOWER)) swingOut(arm, s, .05);
+      n = 0; while (n++ < 24 && armHits(c, arm, s, own.slice(1), .4, LOWER)) swingOut(arm, s, .05);
+      n = 0; while (n++ < 30 && others.length && armHits(c, arm, s, others, .15)) { swingOut(arm, s, .04); }
     }
-    let n = 0; while (n++ < 16 && armsTouch(c)) { LA(c).rotation.z += .05; RA(c).rotation.z -= .05; c.root.updateMatrixWorld(true); }
+    let n = 0; while (n++ < 16 && armsTouch(c)) { swingOut(LA(c), 1, .04); swingOut(RA(c), -1, .04); c.root.updateMatrixWorld(true); }
   }
 
   // ======================= shot helpers =======================
@@ -496,6 +502,144 @@ export function makeLib(E) {
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = fs * .12; g.strokeStyle = '#111'; g.strokeText(text, 256, 168);
     g.shadowColor = color; g.shadowBlur = 30; g.fillStyle = color; g.fillText(text, 256, 168); ch.tx.needsUpdate = true;
   };
+
+  // ======================= whole-body hand animation (Çınar 2026-12-28) =======================
+  // "Don't use the recorded clips (they don't fit one-block R6 limbs); animate it yourself, alive, with the WHOLE body: to pick something up,
+  // walk up, look at it, lean in and step, reach the hand out, grab, straighten up with it." Every action below moves torso, legs, head and
+  // both arms together, with anticipation before and overshoot/settle after, and keeps the feet on the ground (plant).
+  const _wv1 = new THREE.Vector3(), _wv2 = new THREE.Vector3(), _wq1 = new THREE.Quaternion(), _wq2 = new THREE.Quaternion();
+  const cl = u => Math.min(1, Math.max(0, u)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); };
+  const seg = (u, a, b) => sm((u - a) / (b - a));                                   // 0 -> 1 between u = a and u = b
+  const backOut = u => { u = cl(u); const k = 1.6; return 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };   // overshoots then settles
+  const seedOf = c => c._seed ?? (c._seed = hash(c.name.length * 13 + c.name.charCodeAt(0)) * 50);
+  const HAND = s => _wv1.set(s * .5, -1.45, 0);                                       // hand point in an arm's joint frame (s = 1 left, -1 right)
+  const handWorld = (c, side = 'R', out = new THREE.Vector3()) => { c.root.updateMatrixWorld(true); const s = side === 'L' ? 1 : -1;
+    return out.copy(HAND(s)).applyMatrix4((side === 'L' ? LA(c) : RA(c)).matrixWorld); };
+  // aimArm(c, 'L'|'R', worldPoint, k): rotate the arm so the hand points at / reaches toward a point (k blends from the current pose)
+  function aimArm(c, side, P, k = 1) {
+    if (k <= 0) return; const J = side === 'L' ? LA(c) : RA(c), s = side === 'L' ? 1 : -1;
+    c.root.updateMatrixWorld(true); const T = c.J.Torso;
+    _wv2.copy(P); T.worldToLocal(_wv2);
+    if (_wv2.x * s < 1.5) _wv2.x = s * 1.5;              // reach on its own side: the hand goes straight forward to the target, never across the chest
+    if (_wv2.z < .4) _wv2.z = .4;                        // and always somewhat in front of the body
+    _wv2.sub(J.position).normalize();
+    _wq2.setFromUnitVectors(_wv1.set(0, -1, 0), _wv2);   // the arm's centre line runs straight down from the shoulder (x offset stays .5)
+    _wq1.copy(J.quaternion); J.quaternion.copy(_wq1.slerp(_wq2, cl(k)));
+  }
+  // lookAt(c, worldPoint, k): head turns (and the torso a little) to look at a point
+  function lookAt(c, P, k = 1) {
+    if (k <= 0) return; c.root.updateMatrixWorld(true); _wv2.copy(P); c.J.Torso.worldToLocal(_wv2); _wv2.y -= 1.5;
+    const yaw = Math.max(-1.1, Math.min(1.1, Math.atan2(_wv2.x, _wv2.z))), pit = Math.max(-.6, Math.min(.7, -Math.atan2(_wv2.y, Math.hypot(_wv2.x, _wv2.z))));
+    HD(c).rotation.y += yaw * .8 * k; HD(c).rotation.x += pit * k; c.J.Torso.rotation.y += yaw * .2 * k;
+  }
+  // lean(c, fwd, side): bend the upper body (legs stay vertical, feet stay planted — call plantFeet() after all joints are set)
+  function lean(c, fwd = 0, side = 0) { c.J.Torso.rotation.x += fwd; c.J.Torso.rotation.z += side; LL(c).rotation.x -= fwd; RL(c).rotation.x -= fwd; LL(c).rotation.z -= side; RL(c).rotation.z -= side; }
+  // plantFeet(c): move the body so the lowest foot touches the ground and the feet stay under the character (no floating, no sinking)
+  function plantFeet(c, keepXZ = true) {
+    const ground = c.root.position.y;
+    for (let it = 0; it < 2; it++) {
+      c.root.updateMatrixWorld(true); let minY = 1e9, ax = 0, az = 0;
+      for (const L of [LL(c), RL(c)]) for (const [x, z] of [[0, .45], [0, -.45]]) {
+        _wv1.set(L === LL(c) ? .5 * 0 : 0, -2, z).applyMatrix4(L.matrixWorld); minY = Math.min(minY, _wv1.y);
+        c.root.worldToLocal(_wv1); ax += _wv1.x / 4; az += _wv1.z / 4; }
+      c.body.position.y -= (minY - ground) / c.root.scale.y;
+      if (keepXZ) { c.body.position.x -= ax * .9; c.body.position.z -= az * .9; }
+    }
+  }
+  // life(c, t, k): the idle "alive" layer: breathing, weight shift from foot to foot, small head looks, relaxed arms. Use it on everyone
+  // who is not doing something else (instead of a frozen idle). k = energy (.5 calm .. 1.5 nervous).
+  function life(c, t, k = 1) {
+    const ph = t + seedOf(c), br = Math.sin(ph * 1.7), sh = Math.sin(ph * .55);
+    c.J.Torso.rotation.x += br * .018 * k; c.J.Torso.rotation.z += sh * .035 * k; LL(c).rotation.z -= sh * .035 * k; RL(c).rotation.z -= sh * .035 * k;
+    HD(c).rotation.y += (Math.sin(ph * .43) * .14 + Math.sin(ph * 1.13) * .04) * k; HD(c).rotation.x += Math.sin(ph * .71) * .05 * k;
+    LA(c).rotation.z += (.07 + br * .015) * k; RA(c).rotation.z -= (.07 + br * .015) * k; LA(c).rotation.x += Math.sin(ph * .9) * .05 * k; RA(c).rotation.x += Math.sin(ph * .9 + 1) * .05 * k;
+    c.body.position.y += br * .015;
+  }
+  // stride(c, ph, speed): lively walk cycle (arms swing opposite to legs, torso twists against the hips, head bobs, body rises twice per step)
+  function stride(c, ph, sp = 1) {
+    const s = Math.sin(ph), a = .55 + .45 * sp;
+    LL(c).rotation.x = -s * a; RL(c).rotation.x = s * a; LA(c).rotation.x = s * a * .9; RA(c).rotation.x = -s * a * .9; LA(c).rotation.z = .06; RA(c).rotation.z = -.06;
+    c.J.Torso.rotation.y = s * .1 * sp; HD(c).rotation.y = -s * .07 * sp; c.J.Torso.rotation.x = .04 + .1 * (sp - 1);
+    c.body.position.y = Math.abs(Math.cos(ph)) * (.1 + .15 * (sp - 1)) - .05; HD(c).rotation.x = Math.cos(ph * 2) * .03;
+  }
+  // go(c, A, B, u, {run}): travel A -> B over u (eased start/stop), legs follow the distance (no sliding), leans into the start, settles at the end
+  function go(c, A, B, u, { run = false, y = 0, face = true } = {}) {
+    const k = ease(cl(u)), dx = B[0] - A[0], dz = B[1] - A[1], L = Math.hypot(dx, dz);
+    c.root.position.set(A[0] + dx * k, y, A[1] + dz * k); if (face && L > .01) c.root.rotation.y = Math.atan2(dx, dz);
+    if (u >= 1 || L < .01) { const st = u >= 1 ? 0 : 1; return; }
+    const sp = run ? 1.8 : 1, v = Math.sin(cl(u) * PI);                 // speed envelope 0 -> 1 -> 0
+    stride(c, (L * k) / (run ? 7.4 : 5.2) * PI * 2, 1 + (sp - 1) * v);
+    lean(c, (run ? .22 : .06) * v + .08 * Math.sin(cl(u) * PI * 2) * (run ? 1 : .5), 0);
+  }
+  // pickUp(c, item, u, {from, face, low}): the whole action over u = 0..1. item: an Object3D placed in the world (e.g. on a table).
+  //   from = [x,z] where the walk starts (omit if already standing next to it). The hand really reaches the item: the character steps in,
+  //   looks at it, leans (deeper if the item is low), reaches with the right hand while the left arm counterbalances, grabs, straightens up
+  //   with a little overshoot and holds the item against the chest with both hands. Returns the phase name.
+  function pickUp(c, item, u, { from = null, face = 'happy', side = 'R' } = {}) {
+    item.updateMatrixWorld(true); const P = item.getWorldPosition(new THREE.Vector3());
+    const yaw = c.root.rotation.y, stand = from ? null : [c.root.position.x, c.root.position.z];
+    let v = u;
+    if (from) { const dx = P.x - from[0], dz = P.z - from[1], L = Math.hypot(dx, dz), S = [P.x - dx / L * 2.2, P.z - dz / L * 2.2];
+      const w = .38; if (u < w) { go(c, from, S, u / w); return 'walk'; } c.root.position.set(S[0], c.root.position.y, S[1]); c.root.rotation.y = Math.atan2(dx, dz); v = (u - w) / (1 - w); }
+    const low = cl((3.2 - (P.y - c.root.position.y)) / 3);              // 0 = item at chest height .. 1 = on the floor
+    const look = seg(v, 0, .18), reach = seg(v, .15, .45) * (1 - seg(v, .5, .78)), grab = v >= .47, up = backOut((v - .5) / .35) * (v > .5 ? 1 : 0);
+    const ant = Math.sin(cl(v / .16) * PI) * .07;                          // tiny lean back before reaching (anticipation)
+    const R = side === 'R' ? RA(c) : LA(c), O = side === 'R' ? LA(c) : RA(c), sg = side === 'R' ? -1 : 1;
+    // legs: step in with the reaching-side leg, back leg pushes
+    const step = reach * (.35 + .35 * low); (side === 'R' ? RL(c) : LL(c)).rotation.x -= step; (side === 'R' ? LL(c) : RL(c)).rotation.x += step * .6;
+    lean(c, -ant + reach * (.35 + .55 * low), sg * -.05 * reach);
+    c.J.Torso.rotation.y += sg * .18 * reach;
+    O.rotation.x += .3 * reach; O.rotation.z -= sg * .1 * reach;    // counterbalance arm swings a little back
+    plantFeet(c);
+    aimArm(c, side, P, reach);
+    lookAt(c, P, look * (1 - up * .7));
+    // lifting: the reaching arm comes up to "carry" height with a little overshoot, body straightens up
+    if (up > 0) { const hk = cl(up); R.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.35, 0, 0)), hk); lean(c, -.06 * Math.sin(cl((v - .5) / .35) * PI), 0); plantFeet(c); }
+    if (grab) { c._held = item; c.root.updateMatrixWorld(true); palm(c, item, side); }
+    if (v > .46 && face) react(c, v * 3, .47 * 3, face);
+    else if (v > .1 && v <= .46) c.face('neutral');
+    if (v > .8) life(c, v * 6, .6);
+    return grab ? (up >= 1 ? 'holding' : 'lift') : v > .15 ? 'reach' : 'look';
+  }
+  // carry(c, item, side): hold a small item on the palm: that arm forward and a bit down, the other arm relaxed (call after go()/life())
+  function palm(c, item, side = 'R') { const p = handWorld(c, side); p.y += .32; const f = new THREE.Vector3(0, 0, .15).applyQuaternion(c.root.quaternion); p.add(f);
+    if (item.parent && item.parent !== scene) item.parent.worldToLocal(p); item.position.copy(p); }
+  function carry(c, item, side = 'R', k = 1) { const A = side === 'R' ? RA(c) : LA(c); A.rotation.set(-1.35 * k, 0, 0); c.root.updateMatrixWorld(true); palm(c, item, side); }
+  // handOver(a, b, item, u): a holds the item out with both arms and a step toward b, b reaches for it, takes it at u = .5, pulls it to the chest.
+  function handOver(a, b, item, u, { faceA = 'happy', faceB = 'shock' } = {}) {
+    const ext = seg(u, 0, .4) * (1 - seg(u, .6, .9)), take = seg(u, .25, .5), got = u >= .5, hold = backOut((u - .5) / .4) * (u > .5 ? 1 : 0);
+    const mid = a.root.position.clone().lerp(b.root.position, .5); mid.y = a.root.position.y + 2.6;
+    // giver: steps in, leans, holds it out with the right hand; after the hand-off the arm drops back and the body relaxes
+    lean(a, .2 * ext, 0); RL(a).rotation.x -= .3 * ext; LL(a).rotation.x += .15 * ext; LA(a).rotation.x += .3 * ext; plantFeet(a);
+    if (!got) { carry(a, item, 'R', 1 - ext); aimArm(a, 'R', mid, ext); } else { aimArm(a, 'R', mid, ext); life(a, u * 6); }
+    lookAt(a, b.root.position.clone().setY(mid.y + 2), 1);
+    // receiver: reaches out as it comes, takes it, pulls it in with a little surprised lean back
+    lean(b, .15 * take * (1 - cl(hold)) - .1 * Math.sin(cl((u - .5) / .4) * PI), 0); plantFeet(b);
+    if (!got) { aimArm(b, 'R', mid, take); lookAt(b, mid, 1); }
+    else { RA(b).quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.35, 0, 0))); aimArm(b, 'R', mid, 1 - cl(hold)); lookAt(b, mid, 1 - cl(hold) * .8); }
+    b.root.updateMatrixWorld(true); a.root.updateMatrixWorld(true);
+    if (!got) { carry(a, item, 'R', 0); aimArm(a, 'R', mid, Math.max(.6, ext)); a.root.updateMatrixWorld(true); palm(a, item, 'R'); } else palm(b, item, 'R');
+    a.face(faceA); if (got) react(b, u * 3, 1.5, faceB);
+  }
+  // gesture(c, t, energy): talking body: beat gestures with alternating hands, torso turns into the beat, head nods, weight shifts
+  function gesture(c, t, e = 1) {
+    const ph = t + seedOf(c), b1 = Math.max(0, Math.sin(ph * 3.1)), b2 = Math.max(0, Math.sin(ph * 2.3 + 2));
+    RA(c).rotation.x += (-.45 - .55 * b1) * e; RA(c).rotation.z += (-.1 - .3 * b1) * e; LA(c).rotation.x += (-.25 - .45 * b2) * e; LA(c).rotation.z += (.1 + .25 * b2) * e;
+    c.J.Torso.rotation.y += (b1 - b2) * .12 * e; HD(c).rotation.x += (Math.sin(ph * 6.2) * .05 + b1 * .06) * e; lean(c, .05 * e + .03 * b1 * e, 0);
+    life(c, t, .6); plantFeet(c);
+  }
+  // pointAt(c, worldPoint, t, k): point with the whole body: turn toward it, lean, arm straight at it, other hand on the hip, head looks
+  function pointAt(c, P, t, k = 1) {
+    const e = backOut(t / .35) * k; c.root.updateMatrixWorld(true); lookAt(c, P, e); lean(c, .1 * e, 0);
+    LA(c).rotation.set(.2 * e, 0, .6 * e); aimArm(c, 'R', P, e); RA(c).rotation.x += Math.sin(t * 5) * .03; plantFeet(c);
+  }
+  // flinch(c, t, at, from): scared jump back from a point: anticipation crouch, hop back, arms up in front, then shaking
+  function flinch(c, t, at, P) {
+    if (t < at) return; const u = t - at, j = Math.sin(cl(u / .3) * PI), k = backOut(u / .35);
+    lean(c, -.3 * k, 0); LA(c).rotation.set(-1.9 * k, 0, -.35 * k); RA(c).rotation.set(-1.9 * k, 0, .35 * k);
+    LL(c).rotation.x += .25 * k; RL(c).rotation.x -= .2 * k; plantFeet(c); c.body.position.y += j * .6;
+    if (P) lookAt(c, P, 1); const sh = Math.sin(u * 38) * .03 * cl(u / .3); c.J.Torso.rotation.z += sh; react(c, t, at, 'shock');
+  }
   return { sets, hideSets, interior, kitchen, classroom, park, shop, livingRoom, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
-    pose, POSES, cut, cutAt, glide, shotOn, hero, wideMove, chestText, bigHead, walkTo, hop, speak, react, emote, unclip, anim, walkClip, ANIMS };
+    pose, POSES, cut, cutAt, glide, shotOn, hero, wideMove, chestText, bigHead, aimArm, lookAt, lean, plantFeet, life, stride, go, pickUp, carry, palm, handOver, gesture, pointAt, flinch, handWorld, walkTo, hop, speak, react, emote, unclip, anim, walkClip, ANIMS };
 }

@@ -1,0 +1,30 @@
+{
+ "title": "whole-body animation test",
+ "mood": "happy",
+ "lines": [
+  {
+   "shot": "street",
+   "text": "In this town, I walk to Grandma's house every ^Sunday."
+  },
+  {
+   "shot": "pick",
+   "text": "Then I walk up to the table and pick up the ^cake."
+  },
+  {
+   "shot": "carry",
+   "text": "I carry it all the way to ^Grandma."
+  },
+  {
+   "shot": "give",
+   "text": "And I hand it ^over. Happy birthday!"
+  },
+  {
+   "shot": "talk",
+   "text": "She told me a long story about the ^cake she made in nineteen sixty."
+  },
+  {
+   "shot": "spider",
+   "text": "Then a ^spider walked out of it."
+  }
+ ]
+}

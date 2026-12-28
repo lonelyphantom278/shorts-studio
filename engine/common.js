@@ -43,6 +43,13 @@ function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.w
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const loader = new THREE.TextureLoader();
 function tex(url, rep = 1) { const t = loader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; return t; }
+// surf('pavers', rx, ry, tint): textured, relief-mapped surface from tools/make_textures.py (pavers, brick, cobble, planks, siding, shingles, tiles)
+const _surf = {};
+function surf(name, rx = 1, ry = 1, tint = 0xffffff, o = {}) {
+  const key = name + rx + '_' + ry; if (!_surf[key]) { const a = tex(`/assets/tex/${name}_col.jpg`), n = loader.load(`/assets/tex/${name}_nrm.png`);
+    n.wrapS = n.wrapT = THREE.RepeatWrapping; n.anisotropy = 8; for (const t of [a, n]) t.repeat.set(rx, ry); _surf[key] = [a, n]; }
+  const [a, n] = _surf[key]; return new THREE.MeshStandardMaterial({ map: a, normalMap: n, normalScale: new THREE.Vector2(1.2, 1.2), color: tint, roughness: 0.85, ...o });
+}
 const loadImg = url => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = url; });
 
 // ---------------- avatars (real Roblox R6 meshes from the engine) ----------------
@@ -58,6 +65,23 @@ function geo(p) {
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(p.faces.flat()); return g;
 }
 const cv = p => new THREE.Vector3(-p[0], p[1], -p[2]);
+// Hair must never hide the face (Çınar 2026-12-28, the afro/bangs covered the eyes and the smile): any head accessory that reaches above
+// the head (hair, hats) gets a hole where the face is: fragments inside the face box in front of the head are discarded.
+// Glasses, beards and moustaches stay below the head top, so they are kept as they are.
+function clearFace(m, head) {
+  head.geometry.computeBoundingBox(); m.geometry.computeBoundingBox();
+  const hb = head.geometry.boundingBox, ab = m.geometry.boundingBox, w = hb.max.x - hb.min.x, h = hb.max.y - hb.min.y, cz = (hb.min.z + hb.max.z) / 2;
+  if (ab.max.y < hb.max.y - .05 * h) return;   // not hair/hat
+  const fmin = new THREE.Vector3(hb.min.x + .16 * w, hb.min.y + .22 * h, cz), fmax = new THREE.Vector3(hb.max.x - .16 * w, hb.min.y + .80 * h, cz + 50);
+  m.material.onBeforeCompile = sh => {
+    sh.uniforms.fzMin = { value: fmin }; sh.uniforms.fzMax = { value: fmax };
+    sh.vertexShader = 'varying vec3 vObjP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vObjP = position;');
+    sh.fragmentShader = 'uniform vec3 fzMin; uniform vec3 fzMax; varying vec3 vObjP;\n' + sh.fragmentShader.replace('void main() {',
+      'void main() {\n if (all(greaterThan(vObjP, fzMin)) && all(lessThan(vObjP, fzMax))) discard;');
+  };
+  m.material.customProgramCacheKey = () => 'clearFace';
+  m.castShadow = true;
+}
 async function loadAvatar(name) {
   const d = await (await fetch(`/assets/avatars/${name}/avatar.json`)).json();
   const root = new THREE.Group(); scene.add(root);
@@ -85,6 +109,7 @@ async function loadAvatar(name) {
       mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, color: new THREE.Color(...a.tint), alphaTest: 0.3, side: THREE.DoubleSide }); }
     else mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(...a.tint), roughness: 0.6 });
     const m = new THREE.Mesh(geo(a), mat); m.castShadow = true; meshes[a.part].add(m);
+    if (a.part === 'Head') clearFace(m, meshes.Head);
   }
   let cur = null;
   const ch = {
@@ -92,7 +117,7 @@ async function loadAvatar(name) {
     face(k = 'own') {
       if (cur === k) return; cur = k;
       const g = headCanvas.getContext('2d'); g.fillStyle = skinCss; g.fillRect(0, 0, 256, 256);
-      const s = 256 * (window.FACE_SCALE || 1.18), o = (256 - s) / 2; g.drawImage(k === 'own' ? ownFace : faceImgs[k], o, o - 6, s, s); headTex.needsUpdate = true;
+      const s = 256 * (window.FACE_SCALE || 1.0), o = (256 - s) / 2; g.drawImage(k === 'own' ? faceImgs.happy : faceImgs[k], o, o, s, s); headTex.needsUpdate = true;
     },
   };
   ch.face('own');
@@ -147,16 +172,16 @@ asphT.repeat.set(60, 1.5); const road = new THREE.Mesh(new THREE.PlaneGeometry(6
 road.rotation.x = -Math.PI / 2; road.position.y = 0.02; road.receiveShadow = true; street.add(road);
 for (let x = -300; x < 300; x += 10) { const m = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.45), basic(0xe9e1b0)); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.04, 0); street.add(m); }
 concT.repeat.set(120, 1);
-for (const z of [-9.5, 9.5]) { const s = new THREE.Mesh(new THREE.BoxGeometry(600, 0.35, 5), new THREE.MeshStandardMaterial({ map: concT, color: 0xd6d6d6, roughness: 0.85 })); s.position.set(0, 0.17, z); s.receiveShadow = true; street.add(s); }
+for (const z of [-9.5, 9.5]) { const s = new THREE.Mesh(new THREE.BoxGeometry(600, 0.35, 5), surf('pavers', 75, 0.625)); s.position.set(0, 0.17, z); s.receiveShadow = true; street.add(s); }
 const windows = [], lampBulbs = [], doors = {}, lampList = [], truckBulbs = [];
 const houseCols = [0xf1e3c6, 0xbcd4e6, 0xe9c0b4, 0xd2e3bc, 0xf4f4ee, 0xdccbe8, 0xe8d9a8];
 const roofCols = [0x7a3326, 0x34435f, 0x4a4a4e, 0x5d3a52, 0x3e5a3a];
 function house(x, side, i) {
   const h = new THREE.Group(); h.position.set(x, 0, side * 27); h.rotation.y = side > 0 ? Math.PI : 0; street.add(h);
   const w = 16, d = 12, hh = 9;
-  box(w, hh, d, std(houseCols[i % houseCols.length]), 0, hh / 2, 0, h);
+  box(w, hh, d, surf('siding', 2, 1.1, houseCols[i % houseCols.length], { roughness: 0.75 }), 0, hh / 2, 0, h);
   box(w + 0.4, 0.6, d + 0.4, std(0xffffff), 0, 0.3, 0, h);
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.hypot(w, d) / 2 + 0.8, 5.5, 4), std(roofCols[i % roofCols.length], { roughness: 0.8 }));
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.hypot(w, d) / 2 + 0.8, 5.5, 4), surf('shingles', 6, 3, roofCols[i % roofCols.length], { roughness: 0.8 }));
   roof.rotation.y = Math.PI / 4; roof.scale.set(1, 1, d / w); roof.position.y = hh + 2.75; roof.castShadow = true; h.add(roof);
   const door = new THREE.Group(); door.position.set(-2.6, 0.6, d / 2 + 0.05); h.add(door);
   box(2.6, 4.6, 0.3, std(0x6b3f22), 1.3, 2.3, 0, door); box(0.3, 0.3, 0.3, std(0xd8b04a, { metalness: 0.6 }), 2.3, 2.3, 0.25, door);
@@ -165,9 +190,9 @@ function house(x, side, i) {
     const wm = new THREE.Mesh(new THREE.PlaneGeometry(3, 2.4), basic(0xffd27a)); wm.position.set(wx, wy, d / 2 + 0.06); h.add(wm); windows.push(wm);
     box(3.5, 0.3, 0.3, std(0xffffff), wx, wy - 1.3, d / 2 + 0.15, h); box(0.2, 2.4, 0.1, std(0xffffff), wx, wy, d / 2 + 0.1, h);
   }
-  box(4.4, 0.4, 4, std(0xb8b0a0), -1.3, 0.2, d / 2 + 2, h); // porch step
+  box(4.4, 0.4, 4, surf('planks', 1, 1), -1.3, 0.2, d / 2 + 2, h); // porch step
   // path to sidewalk
-  const pth = new THREE.Mesh(new THREE.PlaneGeometry(3, 12), new THREE.MeshStandardMaterial({ map: concT, color: 0xcfcfcf })); pth.rotation.x = -Math.PI / 2; pth.position.set(-1.3, 0.03, d / 2 + 7); h.add(pth);
+  const pth = new THREE.Mesh(new THREE.PlaneGeometry(3, 12), surf('cobble', 0.5, 2)); pth.receiveShadow = true; pth.rotation.x = -Math.PI / 2; pth.position.set(-1.3, 0.03, d / 2 + 7); h.add(pth);
   // hedge + mailbox
   box(5, 2, 1.6, std(0x3f7f35), 5.5, 1, d / 2 + 9.5, h); box(0.3, 3, 0.3, std(0x555555), -4.5, 1.5, d / 2 + 11, h); box(1, 0.8, 1.6, std(0x2d5fa8), -4.5, 3.2, d / 2 + 11, h);
   return h;
@@ -188,7 +213,7 @@ for (let i = 0; i < 18; i++) { const x = -110 + i * 13 + hash(i) * 5, z = (i % 2
 // ---------------- BEDROOM ----------------
 const room = new THREE.Group(); room.position.set(0, 0, 400); scene.add(room);
 {
-  const wallM = std(0x8fa7c9), floorM = std(0x9b6b45, { roughness: 0.8 });
+  const wallM = std(0x8fa7c9), floorM = surf('planks', 4, 3, 0xffffff, { roughness: 0.6 });
   box(30, 0.4, 26, floorM, 0, -0.2, 0, room); box(30, 14, 0.5, wallM, 0, 7, -13, room); box(0.5, 14, 26, wallM, -15, 7, 0, room); box(0.5, 14, 12.5, wallM, 15, 7, -6.75, room); box(0.5, 14, 9, wallM, 15, 7, 8.5, room); box(0.5, 5, 4.5, wallM, 15, 11.5, 1.75, room);
   box(30, 0.5, 26, std(0xe8e4dc), 0, 14, 0, room, false);
   // window on back wall
@@ -269,7 +294,7 @@ function hideAll() {
 }
 // expose everything a story needs
 window.E = { ANIM: {}, THREE, scene, camera, renderer, composer, bloom, sky, skyMat, stars, moon, hemi, sun, setSun, pts, std, basic, box, canvasTex, tex, loadImg,
-  lerp, clamp01, ease, hash, v3, loadAvatar, reset, place, walk, run, idle, sit, bedPose, LA, RA, LL, RL, HD, FACE_NAMES, faceImgs,
+  lerp, clamp01, ease, hash, v3, surf, loadAvatar, reset, place, walk, run, idle, sit, bedPose, LA, RA, LL, RL, HD, FACE_NAMES, faceImgs,
   DAY, GOLDEN, NIGHT, FOG, INSIDE, interiorLight, flicker, street, houses, windows, doors, lampList, lampBulbs, room, curtains, blanket, hall, fdoor, outside, shadowSpot,
   show, cam, camCut, lampsOn, houseX, hideAll, C };
 

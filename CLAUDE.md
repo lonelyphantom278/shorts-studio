@@ -83,6 +83,14 @@ This overrides the older "mostly static shots" wording above. See `stories/ref4-
   Good words go green, bad words red automatically. The `^` is never spoken.
 - Change setting often (a new place every 2–3 lines) and keep characters in many different places, like ref4.
 
+## Faces and surfaces (Çınar 2026-12-28)
+- **Classic Roblox faces only** (`tools/make_faces.py` draws them: two black oval eyes, thin mouth lines). The old wide-open "D" mouth smile is gone and
+  must never come back: `happy` = classic thin smile, `grin` = wide smile with a thin teeth strip, `talk` = small open mouth for lip flaps. Every
+  character's own face is replaced by these. Hair/hats automatically get a hole where the face is (common.js clearFace), so faces are always visible.
+- **No flat grey or plain-colour floors and walls.** Use the relief-mapped surfaces `E.surf(name, repeatX, repeatY, tint)` from `tools/make_textures.py`:
+  pavers (sidewalks, plazas), brick, cobble (garden paths), planks (wood floors, porches, decks), siding (house walls), shingles (roofs), tiles
+  (kitchens, shops, bathrooms). The street already uses them. New sets and story props use them too (scale them so a paver is ~2 studs).
+
 ## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
 
 "Simple animation + great story beats amazing animation + boring story, every time." Before writing any shots.js:
@@ -153,13 +161,17 @@ bedroom (`room`, at z=400, beds, window, curtains), hallway with front door (`ha
   switches at `at` seconds with a body jolt) and usually `lib.emote(c, kind, t - at)` ('!', '?', 'heart', 'anger', 'sweat', 'sparkle', 'note',
   'zzz', 'tears'); whoever is speaking a quoted line uses `lib.speak(c, t, mood)` (mouth flaps). Pair every face with a pose that shows the
   same feeling (scared, cry, facepalm, headHands, cheer, shrug, think, crossed…). No character stands blank while something big happens.
-- **Recorded human motion (Çınar 2026-12-27: hand-made poses look robotic)**: 54 Mixamo motion-capture clips retargeted to R6 live in
-  `assets/anim/` (names in `assets/anim/index.json`; see `stories/motion-test` and `stories/anim-demo`). `lib.anim(c, 'Talking_2', t, {mirror, speed,
-  offset, inPlace, ground, k})` plays one on a character; `lib.walkClip(c, [x0,z0], [x1,z1], u, {clip:'Walking'|'Running'|...})` walks/runs with
-  recorded legs and no foot sliding. Seated clips (`Sitting_Idle`, `Sitting_Talking`, `Cheering_While_Sitting`) put the hips 1.08 above the root:
-  `place(c, x, z, yaw, seatTop - 1.08)` + `{ground:false}`. Give each person a different clip (several Talking/Looking/Waving variants exist).
-  Avoid deep squats (`Picking_Up`): R6 has no knees. New clips: download from Mixamo (FBX, Without Skin, 60 fps), run `tools/anim_convert.py <dir>`
-  (needs `pip install bpy`); never commit the raw FBX (repo is public, Mixamo forbids redistributing them).
+- **Recorded motion clips are RETIRED (Çınar 2026-12-28: they don't fit one-block R6 limbs and looked bad in hundred-tree). Never call
+  `lib.anim` or `lib.walkClip`.** Animate by hand with the whole-body helpers instead (see `stories/act-demo` for every one in use):
+  - `lib.go(c, [x0,z0], [x1,z1], u, {run})`: walk/run that eases in and out, arms swing against the legs, torso twists, body bobs, leans into the start.
+  - `lib.life(c, t, k)`: on EVERY character not doing something else (breathing, weight shift foot to foot, head looks around). Never a frozen idle.
+  - `lib.pickUp(c, item, u, {from, side, face})`: walk up, look at it, lean + step in (deeper if it's low), the hand really goes to the item,
+    grab, straighten up with a small overshoot, item on the palm. `lib.carry(c, item, side)` while walking with it after.
+  - `lib.handOver(a, b, item, u)`: giver steps in and holds it out, receiver reaches, takes it at u=.5, pulls it in (surprised lean back).
+  - `lib.gesture(c, t, e)` + `lib.speak(c, t, mood)` for anyone talking (beat gestures, torso turns, head nods).
+  - `lib.pointAt(c, worldPoint, t)`, `lib.flinch(c, t, at, worldPoint)` (scared jump back), `lib.lookAt(c, P, k)`, `lib.aimArm(c, 'L'|'R', P, k)`,
+    `lib.lean(c, fwd, side)` + `lib.plantFeet(c)` (feet stay on the ground) to build new actions the same way.
+  Pick the hand that faces the camera (`side`) so the reach is visible, and frame the WHOLE action (body + hand + item) in a medium shot.
 - **No arm inside a body**: `lib.unclip` runs on every visible character before each frame and swings arms out of heads/torsos and apart.
   It also pulls arms back out of OTHER nearby characters (2026-12-27), but still keep a small gap between people.
 - Shots: `lib.cut(t, D, f0, f1, f2)` / `lib.cutAt(t, D, [.4, .7], …)` for 2–3 shots per line (each fi gets local t, D), `lib.glide(t, D, from, to, target, fov)`,

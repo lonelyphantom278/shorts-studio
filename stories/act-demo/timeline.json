@@ -1,0 +1,38 @@
+[
+ {
+  "shot": "street",
+  "start": 0.0,
+  "end": 2.88,
+  "text": "In this town, I walk to Grandma's house every ^Sunday."
+ },
+ {
+  "shot": "pick",
+  "start": 2.88,
+  "end": 5.25,
+  "text": "Then I walk up to the table and pick up the ^cake."
+ },
+ {
+  "shot": "carry",
+  "start": 5.25,
+  "end": 7.0,
+  "text": "I carry it all the way to ^Grandma."
+ },
+ {
+  "shot": "give",
+  "start": 7.0,
+  "end": 9.0,
+  "text": "And I hand it ^over. Happy birthday!"
+ },
+ {
+  "shot": "talk",
+  "start": 9.0,
+  "end": 12.65,
+  "text": "She told me a long story about the ^cake she made in nineteen sixty."
+ },
+ {
+  "shot": "spider",
+  "start": 12.65,
+  "end": 14.47,
+  "text": "Then a ^spider walked out of it."
+ }
+]
