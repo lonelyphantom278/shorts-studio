@@ -121,3 +121,21 @@ T = N / 8; rects = [(i * T + 3, j * T + 3, T - 6, T - 6) for i in range(8) for j
 tints = [np.array([238, 236, 228]) * rng.uniform(.96, 1.02) for _ in rects]
 col, h = pieces(rects, tints, (150, 146, 138), noise(20, 3, 12) * .3 + .7, bev=4)
 save('tiles', col, h, 4)
+
+# sky clouds: wide panorama (wraps around x), white puffy cumulus with soft shaded undersides, alpha = cloud density
+CW, CH = 2048, 512
+def cnoise(sx, sy, octaves, seed):
+    r = np.random.default_rng(seed); out = np.zeros((CH, CW), np.float32); amp = 1.0; tot = 0
+    for o in range(octaves):
+        gx, gy = int(sx * 2 ** o), max(2, int(sy * 2 ** o)); base = r.random((gy, gx)).astype(np.float32)
+        big = cv2.resize(np.tile(base, (1, 3)), (CW * 3, CH), interpolation=cv2.INTER_CUBIC)[:, CW:2 * CW]
+        out += big * amp; tot += amp; amp *= .5
+    return out / tot
+n = cnoise(14, 4, 6, 21) * .75 + cnoise(40, 10, 3, 22) * .25
+yy2 = np.linspace(0, 1, CH)[:, None]
+band = np.exp(-((yy2 - .62) / .22) ** 2) * .9 + np.exp(-((yy2 - .35) / .12) ** 2) * .35     # more clouds low on the horizon
+dens = np.clip((n - .56 + .28 * band) * 2.6, 0, 1) ** 1.3 * np.clip((1 - yy2) * 6, 0, 1) * np.clip(yy2 * 8, 0, 1)
+dens = cv2.GaussianBlur(dens, (0, 0), 1.2)
+occl = cv2.GaussianBlur(np.roll(dens, 14, 0), (0, 0), 8); shade = np.clip(1.04 - .42 * occl, .6, 1.04)   # lit tops, darker bellies
+rgb = np.dstack([shade * 255] * 3); rgba = np.dstack([rgb, dens * 255]).clip(0, 255).astype(np.uint8)
+cv2.imwrite(os.path.join(OUT, 'clouds.png'), cv2.cvtColor(rgba, cv2.COLOR_RGBA2BGRA)); print('clouds')

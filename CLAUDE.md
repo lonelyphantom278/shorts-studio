@@ -70,7 +70,7 @@ if a lesson conflicts with an older rule above, the lesson wins. Do not delete l
 
 
 ## Camera + caption look: copy ref4 (Çınar 2026-12-27: "KAMERA AÇISI, STILL HERŞEY AYNI OLACAK" — the popular channels' look; analytics/references.md ref4)
-This overrides the older "mostly static shots" wording above. See `stories/ref4-test` for every piece in use.
+This overrides the older "mostly static shots" wording above. (2026-12-28: use lib.fast + lib.angle below; hero is what 'low'/'face' use.) See `stories/ref4-test` for every piece in use.
 - **Character shots use `lib.hero(t, D, c, {dist, move, yaw, roll})`**: camera 4–5 studs from the chest, slightly low, wide lens (fov 70),
   head + torso fill the frame. `move`: 'in' (default, fast push-in), 'out' (reveal), 'orbit', 'rise'; `roll: ±.1` on shocks. **No static shots.**
 - Every line has 2–3 shots (`lib.cut`), each a different character/angle/move; on every big beat a push-in to a HUGE face (dist ~3.8).
@@ -82,6 +82,17 @@ This overrides the older "mostly static shots" wording above. See `stories/ref4-
   In script.json mark 1–2 key words per sentence with `^` (`everyone is ^born with a glowing ^number`); `^r:word` / `^g:word` forces red/green.
   Good words go green, bad words red automatically. The `^` is never spoken.
 - Change setting often (a new place every 2–3 lines) and keep characters in many different places, like ref4.
+
+## Pro look: fast cuts, hit-video angles, a real world behind (Çınar 2026-12-28: "no background, graphics bad, no fast cuts, robotic walk-stop-take-give")
+- **Cut every ~1 s**: every line uses `lib.fast(t, D, ...shots)` with 3–4 different angles (it splits the line into ~1 s pieces). Never one shot per line.
+- **Angles** `lib.angle(t, D, c, kind, o)`: `low` (main: knee-height wide lens looking up), `face` (huge face push-in for every reaction), `wide`
+  (body + town behind), `high` (from above), `side` (profile for walks/reaches), `ots` ({from: b} over b's shoulder), `pov` ({at}), `dutch` (shock),
+  `hand` ({at}: close on the object/hand). Mix them; the same angle twice in a row is wasted. All of them clear characters out of the lens.
+- **One continuous action across lines**: write the scene as `act(g)` of story time `E.now(t)` (see stories/act-demo) so movement never stops and
+  restarts at a line boundary; actions overlap (the hand goes out during the last steps, the giver keeps walking into the hand-off, the receiver steps in).
+- **A world behind every shot**: outdoor sets get `lib.backdrop(group, {...})` (town of buildings, trees, hills; the street and park have one built in),
+  the sky has clouds, depth of field blurs the background (window.DOF = 0 for a shot that must be sharp), a fill light from the camera keeps faces bright.
+  Interiors: furnish the walls you see (shelves, pictures, windows with the town outside).
 
 ## Faces and surfaces (Çınar 2026-12-28)
 - **Classic Roblox faces only** (`tools/make_faces.py` draws them: two black oval eyes, thin mouth lines). The old wide-open "D" mouth smile is gone and

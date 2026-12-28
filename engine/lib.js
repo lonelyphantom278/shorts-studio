@@ -24,9 +24,9 @@ export function makeLib(E) {
       c.fillRect((hash(i + 7) * W) | 0, i * 32, 2, 32); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
   const stripes = (a, b, n = 10) => { const t = canvasTex(256, 256, (c, W, H) => { for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? a : b; c.fillRect(i * W / n, 0, W / n, H); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
   function newSet(name, x, z) { const g = new THREE.Group(); g.position.set(x, 0, z); g.visible = false; scene.add(g); const S = { name, g, x, z, spots: {},
-    show() { g.visible = true; street.visible = false; room.visible = false; E.sky.position.set(x, 0, z); return S; },
+    show() { g.visible = true; street.visible = false; room.visible = false; E.sky.position.set(x, 0, z); E.clouds.position.set(x, 150, z); return S; },
     w(lx, ly, lz) { return [x + lx, ly, z + lz]; } }; sets.push(S); return S; }
-  function hideSets() { sets.forEach(S => S.g.visible = false); E.sky.position.set(0, 0, 0); Object.values(E.C).forEach(c => { if (c._emo) c._emo.forEach(m => m.visible = false); }); }
+  function hideSets() { sets.forEach(S => S.g.visible = false); E.sky.position.set(0, 0, 0); E.clouds.position.set(0, 150, 0); Object.values(E.C).forEach(c => { if (c._emo) c._emo.forEach(m => m.visible = false); }); }
   // bright, warm, colourful interior light around a set-local point
   function interior(S, { warm = 1, at = [0, 0, 0], I = 1 } = {}) {
     street.visible = false; scene.fog = null; skyMat.uniforms.top.value.set(0x8ec8ff); skyMat.uniforms.bot.value.set(0xe8f4ff); stars.visible = moon.visible = false;
@@ -138,6 +138,7 @@ export function makeLib(E) {
   function park(x = 3800, z = 0) {
     const S = newSet('park', x, z), g = S.g;
     const gt = E.tex('/assets/tex/grass_col.jpg', 40); plane(g, 220, 220, new THREE.MeshStandardMaterial({ map: gt, color: 0xa8e078, roughness: .95 }), [0, .01, 0], [-PI / 2, 0, 0]);
+    backdrop(g, { r0: 62, r1: 120, n: 44, seed: 3 });
     const path = new THREE.Mesh(new THREE.RingGeometry(14, 18, 48, 1, 0, PI * 1.4), E.surf('cobble', .12, .12, 0xfff0dc)); path.rotation.x = -PI / 2; path.position.set(0, .03, 0); path.receiveShadow = true; g.add(path);
     const pond = new THREE.Mesh(new THREE.CircleGeometry(7, 40), std(0x4aa8e0, { roughness: .15, metalness: .2 })); pond.rotation.x = -PI / 2; pond.position.set(-8, .04, -8); g.add(pond);
     for (let i = 0; i < 18; i++) { const a = i / 18 * PI * 2, r = 34 + hash(i) * 14; tree(g, [Math.cos(a) * r, 0, Math.sin(a) * r - 6], 1 + hash(i + 3) * .5, i); }
@@ -479,12 +480,17 @@ export function makeLib(E) {
     E.camera.fov = fov; E.camera.updateProjectionMatrix();
     cam([p.x + Math.sin(ang) * d + sx, p.y + hh, p.z + Math.cos(ang) * d + sz], [p.x + sx * .25, p.y + look, p.z + sz * .25]);
     if (roll) E.camera.rotateZ(roll * (move === 'still' ? 1 : (1 - .4 * k)));
-    for (const o of Object.values(E.C)) { if (o === c || !o.root.visible) continue; const q = o.root.position;
+    clearLens(c);
+  };
+  // clearLens(c, keep): hide every other character the camera is inside of, or who stands between the lens and c
+  function clearLens(c, keep = null) {
+    const p = c.root.position;
+    for (const o of Object.values(E.C)) { if (o === c || o === keep || !o.root.visible) continue; const q = o.root.position;
       const dx = E.camera.position.x - q.x, dz = E.camera.position.z - q.z; if (dx * dx + dz * dz < 3.2 * 3.2) { o.root.visible = false; continue; }
       // also anyone standing between the lens and the hero (would block the shot with a giant arm/torso)
       const cx = E.camera.position.x, cz = E.camera.position.z, tx = p.x - cx, tz = p.z - cz, L2 = tx * tx + tz * tz, u = ((q.x - cx) * tx + (q.z - cz) * tz) / L2;
       if (u > 0 && u < 1) { const ex = cx + tx * u - q.x, ez = cz + tz * u - q.z; if (ex * ex + ez * ez < 2.6 * 2.6) o.root.visible = false; } }
-  };
+  }
   // wideMove(t, D, from, to, target, fov): any camera move with the same punchy ease-out (for places / several characters)
   const wideMove = (t, D, a, b, target, fov = 62) => { E.camera.fov = fov; E.camera.updateProjectionMatrix(); cam(v3(a, b, easeOut(t / D)), target); };
   // bigHead(c, 1.3): cartoon proportions like the popular videos (bigger head + face, grows up from the neck). Call once in setup.
@@ -502,6 +508,74 @@ export function makeLib(E) {
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = fs * .12; g.strokeStyle = '#111'; g.strokeText(text, 256, 168);
     g.shadowColor = color; g.shadowBlur = 30; g.fillStyle = color; g.fillText(text, 256, 168); ch.tx.needsUpdate = true;
   };
+
+
+
+  // ======================= pro camera language from the hit videos (Çınar 2026-12-28: "fast cuts, angles like the video that blew up") =======================
+  // fast(t, D, ...shots): the line is cut into pieces of ~1 s (at least one per shot given); shots are used in order and repeat if the line is long.
+  const fast = (t, D, ...fs) => { const n = Math.max(fs.length, Math.round(D / 1.0)), i = Math.min(n - 1, Math.floor(t / D * n)); fs[i % fs.length](t - i * D / n, D / n, i); };
+  // angle(t, D, c, kind, o): ready-made angles. Every one moves (no static frame).
+  //  low   : low wide-angle hero, camera at knee height looking up at the chest, pushes in (the hit videos' main angle)
+  //  face  : huge face filling the frame, fast push in (for reactions)
+  //  wide  : full body + the place behind, low, pulls back (shows where we are)
+  //  high  : from above and in front, looking down on the character (small, lonely, or to show what's on a table)
+  //  side  : profile, follows a walk or a reach (o.dir = 1 / -1 picks the side)
+  //  ots   : over the shoulder of o.from (blurred in the foreground) onto c — for any two people facing each other
+  //  pov   : from c's eyes onto o.at (a world point) — what the character sees
+  //  dutch : tilted low angle for shock / something is wrong
+  //  hand  : close on an object or hand at o.at (world point), slight orbit
+  const _ca = new THREE.Vector3(), _cb = new THREE.Vector3();
+  function angle(t, D, c, kind = 'low', o = {}) {
+    const p = c.root.position, yaw = c.root.rotation.y + (o.yaw || 0), k = 1 - Math.pow(1 - Math.min(1, Math.max(0, t / D)), 2);
+    const fx = Math.sin(yaw), fz = Math.cos(yaw), sx = Math.cos(yaw), sz = -Math.sin(yaw);   // forward, side (character's left)
+    const at = (d, side, h, lh, fov) => { E.camera.fov = fov; E.camera.updateProjectionMatrix(); cam([p.x + fx * d + sx * side, p.y + h, p.z + fz * d + sz * side], [p.x + sx * side * .2, p.y + lh, p.z + sz * side * .2]); };
+    if (kind === 'low') return hero(t, D, c, { dist: o.dist ?? 4.8, amt: 2.2, h: 1.9, look: 4.4, fov: 74, yaw: o.yaw || 0, move: o.move || 'in', side: o.side || 0 });
+    if (kind === 'face') return hero(t, D, c, { dist: (o.dist ?? 3.5), amt: 1.6, h: 4.6, look: 4.5, fov: 55, yaw: o.yaw || 0, move: 'in' });
+    if (kind === 'dutch') return hero(t, D, c, { dist: 4.2, amt: 1.8, h: 2.4, look: 4.4, fov: 72, yaw: o.yaw || .35, roll: o.roll || .16 });
+    if (kind === 'wide') { window.DOF = .5; return hero(t, D, c, { dist: (o.dist ?? 11) , amt: -2.5, h: 1.6, look: 3.6, fov: 70, yaw: o.yaw || .25, move: 'in' }); }
+    if (kind === 'high') { at(5.5 - 1.2 * k, 0, 10.5 - 1.5 * k, 2.6, 62); return clearLens(c); }
+    if (kind === 'side') { const s = (o.dir || 1) * (6.5 - .8 * k); E.camera.fov = 60; E.camera.updateProjectionMatrix();
+      cam([p.x + sx * s + fx * (1.2 + k), p.y + 3.6, p.z + sz * s + fz * (1.2 + k)], [p.x + fx * .8, p.y + 3, p.z + fz * .8]); return clearLens(c); }
+    if (kind === 'ots') { const b = o.from.root.position; _ca.set(p.x - b.x, 0, p.z - b.z).normalize(); _cb.set(-_ca.z, 0, _ca.x);
+      const ss = o.shoulder ?? 2.1; E.camera.fov = 58; E.camera.updateProjectionMatrix();
+      cam([b.x - _ca.x * (3.0 - .5 * k) + _cb.x * ss, b.y + 5.0, b.z - _ca.z * (3.0 - .5 * k) + _cb.z * ss], [p.x, p.y + 4.1, p.z]); return clearLens(c, o.from); }
+    if (kind === 'pov') { HD(c).updateMatrixWorld(true); const e = new THREE.Vector3(0, 1.6, .7); HD(c).localToWorld(e); E.camera.fov = 62; E.camera.updateProjectionMatrix(); c.root.visible = false;
+      return cam([e.x, e.y, e.z], [o.at.x, o.at.y, o.at.z]); }
+    if (kind === 'hand') { const P = o.at, a = yaw + .6 + k * .3, d = 3.2 - .6 * k; E.camera.fov = 55; E.camera.updateProjectionMatrix();
+      cam([P.x + Math.sin(a) * d, P.y + 1.4, P.z + Math.cos(a) * d], [P.x, P.y, P.z]); return clearLens(c); }
+    throw new Error('unknown angle ' + kind);
+  }
+
+  // ======================= backdrop: a town around every outdoor place (Çınar 2026-12-28: "there is no background") =======================
+  // backdrop(group, {cx, cz, r0, r1, n, seed, tall}): ring of buildings (apartment blocks, shops, towers with lit window grids), trees and
+  // hills between radius r0 and r1 around (cx, cz) in the group's space. With depth of field it reads as a real town behind the characters.
+  const facadeTex = {};
+  function facade(kind) { return facadeTex[kind] || (facadeTex[kind] = canvasTex(256, 512, (g, W, H) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); const cols = kind === 'tower' ? 6 : 4, rows = kind === 'tower' ? 16 : 8, mw = W / cols, mh = H / rows;
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const lit = hash(i * 7 + j * 13 + (kind === 'tower' ? 3 : 0)) > .78;
+      g.fillStyle = '#6d7a86'; g.fillRect(i * mw + mw * .16, j * mh + mh * .18, mw * .68, mh * .6);
+      g.fillStyle = lit ? '#ffe8b0' : (hash(i + j * 3.3) > .5 ? '#9fc4e0' : '#86aac8'); g.fillRect(i * mw + mw * .2, j * mh + mh * .22, mw * .6, mh * .52);
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(i * mw + mw * .2, j * mh + mh * .22, mw * .6, mh * .08); }
+    g.fillStyle = 'rgba(0,0,0,.08)'; for (let j = 0; j < rows; j++) g.fillRect(0, j * mh, W, 3); })); }
+  const BCOL = [0xf2e6d0, 0xd9c2a8, 0xbcd0e0, 0xe8c4b8, 0xcfe0c8, 0xf4f0e8, 0xc8b8d8, 0xe0d0a0, 0x9fb4c8];
+  function backdrop(g, { cx = 0, cz = 0, r0 = 70, r1 = 140, n = 46, seed = 1, tall = 1, arc = [0, PI * 2] } = {}) {
+    const grp = new THREE.Group(); grp.position.set(cx, 0, cz); g.add(grp);
+    for (let i = 0; i < n; i++) {
+      const a = arc[0] + (arc[1] - arc[0]) * (i + hash(i * 3 + seed) * .6) / n, r = r0 + hash(i * 5 + seed * 7) * (r1 - r0);
+      const kind = hash(i * 11 + seed) > .62 ? 'tower' : 'block', w = 12 + hash(i * 2 + seed) * 14, d = 10 + hash(i * 9 + seed) * 10;
+      const h = (kind === 'tower' ? 34 + hash(i * 4 + seed) * 50 : 12 + hash(i * 6 + seed) * 16) * tall;
+      const t = facade(kind).clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(w / 10)), Math.max(1, Math.round(h / (kind === 'tower' ? 26 : 13))));
+      const m = new THREE.MeshStandardMaterial({ map: t, color: BCOL[(i + seed) % BCOL.length], roughness: .8 });
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [m, m, std(0x8a8a8a), m, m, m]); b.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r); b.rotation.y = -a + PI / 2;
+      b.castShadow = false; b.receiveShadow = true; grp.add(b);
+      if (kind === 'block') { const roof = box(w + .6, .8, d + .6, std(0x5a5f6a), 0, h / 2 + .4, 0, b, false); }
+      if (hash(i * 13 + seed) > .4) tree(grp, [Math.cos(a + .04) * (r - 12), 0, Math.sin(a + .04) * (r - 12)], 1.4 + hash(i) * .8, i + seed * 50);
+    }
+    // soft green hills far away so the horizon is never empty
+    for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 + seed, r = r1 + 60; const hill = new THREE.Mesh(new THREE.SphereGeometry(60 + hash(i + 2) * 40, 20, 10), std(0x7fae6a, { roughness: 1 }));
+      hill.scale.y = .35; hill.position.set(Math.cos(a) * r, -8, Math.sin(a) * r); grp.add(hill); }
+    return grp;
+  }
 
   // ======================= whole-body hand animation (Çınar 2026-12-28) =======================
   // "Don't use the recorded clips (they don't fit one-block R6 limbs); animate it yourself, alive, with the WHOLE body: to pick something up,
@@ -579,8 +653,10 @@ export function makeLib(E) {
     item.updateMatrixWorld(true); const P = item.getWorldPosition(new THREE.Vector3());
     const yaw = c.root.rotation.y, stand = from ? null : [c.root.position.x, c.root.position.z];
     let v = u;
-    if (from) { const dx = P.x - from[0], dz = P.z - from[1], L = Math.hypot(dx, dz), S = [P.x - dx / L * 2.2, P.z - dz / L * 2.2];
-      const w = .38; if (u < w) { go(c, from, S, u / w); return 'walk'; } c.root.position.set(S[0], c.root.position.y, S[1]); c.root.rotation.y = Math.atan2(dx, dz); v = (u - w) / (1 - w); }
+    if (from) { // the walk and the reach overlap: eyes find the item while walking, the hand starts going out during the last steps
+      const dx = P.x - from[0], dz = P.z - from[1], L = Math.hypot(dx, dz), S = [P.x - dx / L * 2.2, P.z - dz / L * 2.2];
+      const w = .46, o = .3; if (u < w) go(c, from, S, u / w); else { c.root.position.set(S[0], c.root.position.y, S[1]); c.root.rotation.y = Math.atan2(dx, dz); }
+      if (u < o) { lookAt(c, P, seg(u, .1, o) * .7); return 'walk'; } v = (u - o) / (1 - o); }
     const low = cl((3.2 - (P.y - c.root.position.y)) / 3);              // 0 = item at chest height .. 1 = on the floor
     const look = seg(v, 0, .18), reach = seg(v, .15, .45) * (1 - seg(v, .5, .78)), grab = v >= .47, up = backOut((v - .5) / .35) * (v > .5 ? 1 : 0);
     const ant = Math.sin(cl(v / .16) * PI) * .07;                          // tiny lean back before reaching (anticipation)
@@ -640,6 +716,8 @@ export function makeLib(E) {
     LL(c).rotation.x += .25 * k; RL(c).rotation.x -= .2 * k; plantFeet(c); c.body.position.y += j * .6;
     if (P) lookAt(c, P, 1); const sh = Math.sin(u * 38) * .03 * cl(u / .3); c.J.Torso.rotation.z += sh; react(c, t, at, 'shock');
   }
+  // the street gets a town behind its houses on both sides (never across the road)
+  backdrop(street, { r0: 70, r1: 150, n: 30, seed: 7, arc: [.45, PI - .45] }); backdrop(street, { r0: 70, r1: 150, n: 30, seed: 9, arc: [PI + .45, PI * 2 - .45] });
   return { sets, hideSets, interior, kitchen, classroom, park, shop, livingRoom, furnishBedroom, decorateStreet, car, duck, sign, tree, bush, fence, plant, txt, ball, cyl,
-    pose, POSES, cut, cutAt, glide, shotOn, hero, wideMove, chestText, bigHead, aimArm, lookAt, lean, plantFeet, life, stride, go, pickUp, carry, palm, handOver, gesture, pointAt, flinch, handWorld, walkTo, hop, speak, react, emote, unclip, anim, walkClip, ANIMS };
+    pose, POSES, cut, cutAt, glide, shotOn, hero, wideMove, chestText, bigHead, fast, angle, clearLens, backdrop, aimArm, lookAt, lean, plantFeet, life, stride, go, pickUp, carry, palm, handOver, gesture, pointAt, flinch, handWorld, walkTo, hop, speak, react, emote, unclip, anim, walkClip, ANIMS };
 }

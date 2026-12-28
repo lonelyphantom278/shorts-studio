@@ -207,7 +207,9 @@ async def render(slug, stills=None):
         if stills is not None:
             names = stills or [L['shot'] for L in lines]
             tiles = []
+            order = [L['shot'] for L in lines]
             for n in names:
+                await pg.evaluate(f'window.T0 = {order.index(n) * 3.0 if n in order else 0}')   # stills: every line counts as 3 s
                 for k in (0.05, 0.3, 0.55, 0.8, 0.97):   # 5 per shot: limbs through walls hide between samples
                     f = await grab(pg, n, k * 3.0, 3.0)
                     cv2.putText(f, f'{n} {k:.2f}', (12, 40), cv2.FONT_HERSHEY_SIMPLEX, 1.1, (0, 255, 255), 3)
@@ -226,6 +228,7 @@ async def render(slug, stills=None):
             lead = 0.0 if li == 0 else 0.03; tail = 0.1 if li < len(lines) - 1 else 0.4   # tiny breath only: audio never goes silent
             D = lead + len(a) / SR + tail; N = int(round(D * FPS)); D = N / FPS
             seg = np.zeros(int(round(D * SR)), np.float32); st = int(lead * SR); seg[st:st + len(a)] = a[:len(seg) - st]; audio.append(seg)
+            await pg.evaluate(f'window.T0 = {t_acc}')   # story time at the start of this line: shots can run one continuous action (E.now(t))
             for i in range(N):
                 t = i / FPS; f = grade(await grab(pg, L['shot'], t, D))
                 if L['shot'] in gl and rng.random() < 0.07: f = glitch(f)
