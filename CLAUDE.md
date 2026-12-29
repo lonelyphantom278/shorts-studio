@@ -207,6 +207,9 @@ Add story-only sets inside your story's `setup()` (e.g. at x=1000 so they never 
 
 ## Publishing (Metricool connector, brand blogId 9119509, YouTube channel connected)
 
+(2026-12-29: Çınar moved to a NEW channel only for these stories (Metricool youtubeData UCcL_GzJ8ioBaa2FqqEIOGCg); the old edit channel is retired.
+The first post there was a re-upload of noon-freeze. Old slugs already used on the new channel: noon-freeze.)
+
 0. **Final review before publishing** (Çınar, 2026-12-24: videos now go out PUBLIC with no human check, so this is the only check):
    watch the WHOLE final mp4 once more from the start: a contact sheet at 4 fps (`fps=4,scale=144:256,tile=12x10`, several sheets if needed)
    Read in full, plus the first 3 s at full size; listen-check with `silencedetect=noise=-35dB:d=0.4` (no gaps) and check that the
