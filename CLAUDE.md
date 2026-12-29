@@ -207,7 +207,7 @@ Add story-only sets inside your story's `setup()` (e.g. at x=1000 so they never 
 
 ## Publishing (Metricool connector, brand blogId 9119509, YouTube channel connected)
 
-(2026-12-29: Çınar moved to a NEW channel only for these stories (Metricool youtubeData UCcL_GzJ8ioBaa2FqqEIOGCg); the old edit channel is retired.
+(2026-12-29: Çınar moved to a NEW channel only for these stories (Metricool youtubeData UCDFd3bL-jyD0GRKFJhNCjUA); the old edit channel is retired.
 The first post there was a re-upload of noon-freeze. Old slugs already used on the new channel: noon-freeze.)
 
 0. **Final review before publishing** (Çınar, 2026-12-24: videos now go out PUBLIC with no human check, so this is the only check):
