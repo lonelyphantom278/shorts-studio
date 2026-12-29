@@ -102,6 +102,20 @@ This overrides the older "mostly static shots" wording above. (2026-12-28: use l
   pavers (sidewalks, plazas), brick, cobble (garden paths), planks (wood floors, porches, decks), siding (house walls), shingles (roofs), tiles
   (kitchens, shops, bathrooms). The street already uses them. New sets and story props use them too (scale them so a paver is ~2 studs).
 
+## Why stone-dad still failed (Çınar 2026-12-29: "çok kötü, bir şey eksik") — HARD RULES, they override the rules above
+Compared frame by frame with the 2.5M-view ref4:
+1. **The rule must be SEEN in every scene, not just said.** ref4 shows a giant glowing "95%" on the chest in frame 0 and a number on someone in almost
+   every shot. stone-dad's "turning to stone" was grey trousers that looked like normal trousers. Make the premise a big, glowing, unmistakable visual
+   ON the characters (`lib.chestText`, a number/meter above the head, a glow, a crack line that climbs with a hard edge and a stone texture) and let it
+   CHANGE on screen at every escalation (95% → 12% → -1,000,000, flash + face push-in + sound).
+2. **One rule, one family, one escalating line. 11–13 lines, 45–55 s, at most 3 named characters.** No side gags (pigeon hotel, tutu dog, whoopee
+   cushion, statue). Every line either raises the stakes or is the twist. Stakes are a loved one's life or something that can't be undone.
+3. **The twist must be understandable in one sentence AND shown in one image** (ref4: "the luck was taken from your mother" + mom on the floor).
+   If the twist needs two lines of explanation ("those weren't my ugly grey pants… mine is just paint"), it is too complicated: pick another.
+4. **Faces shout the emotion**: v2 faces (tools/make_faces.py) have brows, white shocked eyes, teeth grins: happy grin laugh talk neutral blank shock
+   scared worried sad cry angry smug sus focus love. Change the face on every beat; reaction shots use `lib.angle(...'face')` with shock/scared/cry/laugh.
+5. **Mood light per scene**, not one flat bright light: `GOLDEN()` happy, `SUNSET()` dramatic turn, `NIGHT()` fear/the twist. Shadows are allowed.
+
 ## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
 
 "Simple animation + great story beats amazing animation + boring story, every time." Before writing any shots.js:

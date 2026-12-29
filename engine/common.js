@@ -32,7 +32,7 @@ const bokeh = new BokehPass(scene, camera, { focus: 8, aperture: 0.0016, maxblur
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.55, 0.45, 0.88); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 // colour grade: a bit more saturation and contrast, warm highlights, soft vignette (the "Roblox YouTube" look)
-const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.14 }, con: { value: 1.07 }, vig: { value: .32 } },
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.18 }, con: { value: 1.13 }, vig: { value: .38 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
   fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, con, vig; varying vec2 vUv;
     void main(){ vec4 c = texture2D(tDiffuse, vUv); float l = dot(c.rgb, vec3(.299,.587,.114));
@@ -66,7 +66,7 @@ function surf(name, rx = 1, ry = 1, tint = 0xffffff, o = {}) {
 const loadImg = url => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = url; });
 
 // ---------------- avatars (real Roblox R6 meshes from the engine) ----------------
-const FACE_NAMES = ['angry', 'blank', 'cry', 'grin', 'happy', 'neutral', 'sad', 'shock', 'smug', 'sus', 'talk', 'worried'];
+const FACE_NAMES = ['angry', 'blank', 'cry', 'grin', 'happy', 'neutral', 'sad', 'shock', 'smug', 'sus', 'talk', 'worried', 'laugh', 'scared', 'focus', 'love'];
 const faceImgs = {};
 function geo(p) {
   const n = p.verts.length, pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
@@ -173,7 +173,7 @@ function setSun(col, I, at, off = [30, 60, 35], span = 45) { sun.color.set(col);
   sun.position.set(at[0] + off[0], at[1] + off[1], at[2] + off[2]); const c = sun.shadow.camera; c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.far = 300; c.updateProjectionMatrix(); }
 const pts = Array.from({ length: 5 }, () => { const p = new THREE.PointLight(0xffffff, 0, 30, 1.6); scene.add(p); return p; });
 function DAY() { clouds.visible = true; clouds.material.color.set(0xffffff); clouds.material.opacity = 1; skyMat.uniforms.top.value.set(0x5aa8f0); skyMat.uniforms.bot.value.set(0xcfe8ff); stars.visible = moon.visible = false;
-  hemi.color.set(0xdfeeff); hemi.groundColor.set(0x8a7a5a); hemi.intensity = 1.15; setSun(0xfff4e0, 2.6, [0, 0, 0]); scene.fog = new THREE.Fog(0xcfe8ff, 140, 520);
+  hemi.color.set(0xdfeeff); hemi.groundColor.set(0x6a5a40); hemi.intensity = 0.8; setSun(0xfff0d8, 3.1, [0, 0, 0]); scene.fog = new THREE.Fog(0xcfe8ff, 140, 520);
   renderer.toneMappingExposure = 1.0; bloom.strength = 0.25; windows.forEach(w => w.material.color.set(0x8fb6d6)); lampBulbs.forEach(b => b.material.color.set(0xbbbbaa)); }
 function NIGHT() { clouds.visible = true; clouds.material.color.set(0x2a3560); clouds.material.opacity = .55; skyMat.uniforms.top.value.set(0x03061a); skyMat.uniforms.bot.value.set(0x14204a); stars.visible = moon.visible = true;
   hemi.color.set(0x6f86d6); hemi.groundColor.set(0x141a30); hemi.intensity = 0.55; setSun(0x9cb2ff, 0.9, [0, 0, 0], [-40, 70, -30]); scene.fog = new THREE.Fog(0x0c1430, 60, 330);
@@ -291,6 +291,10 @@ function INSIDE() { clouds.visible = false; street.visible = false; scene.fog = 
   pts[0].color.set(0xffd59a); pts[0].intensity = 90; pts[0].distance = 30; pts[0].position.set(-9.5, 5.5, 600 - 6);
   pts[1].color.set(0xffe8c8); pts[1].intensity = 50; pts[1].distance = 30; pts[1].position.set(4, 13, 600 + 4); }
 
+// SUNSET: low orange sun from the side, purple-pink sky, long shadows, faces lit warm on one side (dramatic scenes)
+function SUNSET() { DAY(); clouds.material.color.set(0xffa070); skyMat.uniforms.top.value.set(0x4a3a8a); skyMat.uniforms.bot.value.set(0xff8a4a);
+  hemi.color.set(0xb89ad8); hemi.groundColor.set(0x5a3a30); hemi.intensity = 0.55; setSun(0xff9a50, 3.6, [0, 0, 0], [-80, 18, 30]);
+  scene.fog = new THREE.Fog(0xe88a6a, 80, 400); renderer.toneMappingExposure = 1.08; bloom.strength = 0.7; }
 function GOLDEN() { DAY(); clouds.material.color.set(0xffd8b0); skyMat.uniforms.top.value.set(0x7fb4ec); skyMat.uniforms.bot.value.set(0xffc27a);
   hemi.color.set(0xffe2c4); hemi.groundColor.set(0x8a6a4a); hemi.intensity = 1.25; setSun(0xffc27a, 3.0, [0, 0, 0], [-60, 28, 40]);
   scene.fog = new THREE.Fog(0xffd3a0, 90, 420); renderer.toneMappingExposure = 1.12; bloom.strength = 0.55; }
@@ -313,7 +317,7 @@ function hideAll() {
 // expose everything a story needs
 window.E = { ANIM: {}, THREE, scene, camera, renderer, composer, bloom, sky, skyMat, stars, moon, hemi, sun, setSun, pts, std, basic, box, canvasTex, tex, loadImg,
   lerp, clamp01, ease, hash, v3, surf, loadAvatar, reset, place, walk, run, idle, sit, bedPose, LA, RA, LL, RL, HD, FACE_NAMES, faceImgs,
-  DAY, GOLDEN, NIGHT, FOG, clouds, INSIDE, interiorLight, flicker, street, houses, windows, doors, lampList, lampBulbs, room, curtains, blanket, hall, fdoor, outside, shadowSpot,
+  DAY, GOLDEN, SUNSET, NIGHT, FOG, clouds, INSIDE, interiorLight, flicker, street, houses, windows, doors, lampList, lampBulbs, room, curtains, blanket, hall, fdoor, outside, shadowSpot,
   show, cam, camCut, lampsOn, houseX, hideAll, C, now: t => (window.T0 || 0) + t };
 
 (async () => {
@@ -331,7 +335,7 @@ window.E = { ANIM: {}, THREE, scene, camera, renderer, composer, bloom, sky, sky
   const S = mod.shots(E);
   window.SHOTS = Object.keys(S);
   window.draw = (name, t, D) => { hideAll(); window.DOF = 1; window.FILL = undefined; S[name](t, D); Object.values(C).forEach(c => E.lib.unclip(c));
-    fill.intensity = window.FILL ?? (sun.intensity > 0.5 ? 0.9 : 0.35); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(10)); fill.target.updateMatrixWorld();
+    fill.intensity = window.FILL ?? (sun.intensity > 0.5 ? 0.55 : 0.3); fill.position.copy(camera.position).add(new THREE.Vector3(0, 4, 0)); fill.target.position.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(10)); fill.target.updateMatrixWorld();
     const dof = window.DOF ?? 1; bokeh.enabled = dof > 0; bokeh.uniforms.focus.value = FOCUS; bokeh.uniforms.aperture.value = .0016 * dof * 8 / Math.max(3, FOCUS); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.9); };
   await new Promise(r => setTimeout(r, 1500));
   window.ready = true;
