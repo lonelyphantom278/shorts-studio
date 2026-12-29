@@ -1,0 +1,23 @@
+{
+ "title": "In this town... if you don't laugh for 100 days, you turn to stone",
+ "mood": "happy",
+ "ambient": "amb_morning",
+ "lines": [
+  {"shot": "hook", "text": "In this town, if you don't ^laugh for a hundred days, you turn to ^r:stone. My dad hasn't laughed in ^ninety-seven."},
+  {"shot": "walk", "text": "His legs were already ^grey. He still walked to ^work like nothing was wrong."},
+  {"shot": "statue", "text": "In the park there's Mister ^Grumble. He hasn't laughed since ^1987. ^Pigeons live on him now."},
+  {"shot": "plan", "text": "I was ^not letting Dad become a ^pigeon ^hotel. So I made a ^plan."},
+  {"shot": "jokes", "text": "My best friend ^Omar read him his uncle's ^joke ^book. All four ^hundred pages."},
+  {"shot": "belt", "text": "Dad said, ^hmm. By dinner, he was stone up to his ^r:belt."},
+  {"shot": "noodle", "text": "Our dog ^Noodle danced in a ^tutu. Dad gave him a ^treat. No ^r:laugh."},
+  {"shot": "diner", "text": "At Mrs. Fig's diner, I put a ^whoopee ^cushion on his chair. The whole diner ^laughed. Except ^r:Dad."},
+  {"shot": "day99", "text": "Day ^r:ninety-nine. He was grey up to his ^r:chin."},
+  {"shot": "dress", "text": "Don't laugh, it was the only plan left. I dressed up as ^Dad. Tie, coffee, marker ^mustache."},
+  {"shot": "pond", "text": "I tripped on the ^tie, and fell right into the ^pond."},
+  {"shot": "laugh", "text": "And I ^g:laughed. For the first time since we ^moved here."},
+  {"shot": "crack", "text": "Then something ^cracked. On ^me. Those weren't my ugly grey ^pants."},
+  {"shot": "paint", "parts": [{"v": "m", "t": "Kiddo, mine is just ^paint. Yours was ^r:real."}]},
+  {"shot": "reveal", "text": "He'd painted himself grey every ^morning, so I'd spend ninety-nine days trying to make someone ^g:laugh."},
+  {"shot": "last", "text": "Now we laugh every ^morning. Just in ^case. Because in this town..."}
+ ]
+}
