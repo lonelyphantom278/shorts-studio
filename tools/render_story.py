@@ -224,11 +224,21 @@ async def render(slug, stills=None):
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', tmpv], stdin=subprocess.PIPE)
         audio = []; gl = set(cfg.get('glitch', [])); timeline = []; t_acc = 0.0
+        only = [x for x in os.environ.get('ONLY', '').split(',') if x]   # ONLY=shotA,shotB: re-render just these lines, copy the rest from the last render
+        prev = None
+        if only:
+            import shutil; pv = os.path.join(work, 'video_prev.mp4'); shutil.copy(tmpv, pv) if not os.path.exists(pv) else None; prev = cv2.VideoCapture(pv)
         for li, (L, (a, caps)) in enumerate(zip(lines, voice)):
             lead = 0.0 if li == 0 else 0.03; tail = 0.1 if li < len(lines) - 1 else 0.4   # tiny breath only: audio never goes silent
             D = lead + len(a) / SR + tail; N = int(round(D * FPS)); D = N / FPS
             seg = np.zeros(int(round(D * SR)), np.float32); st = int(lead * SR); seg[st:st + len(a)] = a[:len(seg) - st]; audio.append(seg)
             await pg.evaluate(f'window.T0 = {t_acc}')   # story time at the start of this line: shots can run one continuous action (E.now(t))
+            if prev is not None and L['shot'] not in only:
+                for i in range(N): ok, f = prev.read(); assert ok, 'previous render too short'; ff.stdin.write(f.tobytes())
+                timeline.append({'shot': L['shot'], 'start': round(t_acc, 2), 'end': round(t_acc + D, 2), 'text': L.get('text') or ' '.join(p['t'] for p in L['parts'])}); t_acc += D
+                print(f'{li:2d} {L["shot"]:<14} {D:5.2f}s (copied)', flush=True); continue
+            if prev is not None:
+                for i in range(N): prev.read()
             for i in range(N):
                 t = i / FPS; f = grade(await grab(pg, L['shot'], t, D))
                 if L['shot'] in gl and rng.random() < 0.07: f = glitch(f)

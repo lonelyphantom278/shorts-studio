@@ -167,7 +167,7 @@ export function shots(E) {
     // 1 ---- frame 0: kitchen; Dad grey from the feet up, holding his coffee; Zoe with a rubber chicken; fridge board DAD: NO LAUGH 97 DAYS
     hook(t, D) { KITCHEN(); show(dad, kid); stone('dad', 1); stone('kid', 1);
       place(dad, KX(7.2), -3.2, -.45); life(dad, t, .6); carry(dad, mug, 'R'); dad.face('blank');
-      place(kid, KX(4.3), -.9, 0); faceTo(kid, KX(7.2), -3.2); kid.root.rotation.y -= .5; life(kid, t, 1.1); carry(kid, chicken, 'L'); kid.face('worried'); lookAt(kid, head(dad), .6);
+      place(kid, KX(4.3), -.9, .45); life(kid, t, 1.1); carry(kid, chicken, 'L'); kid.face('worried'); lookAt(kid, head(dad), .35);
       fast(t, D,
         (u, d) => { window.DOF = .25; wideMove(u, d, [KX(5.4), 4.3, 7.8], [KX(5.6), 4.2, 6.3], [KX(6.4), 3.6, -2.8], 70); },
         (u, d) => angle(u, d, dad, 'low', { yaw: .25 }),
@@ -227,7 +227,7 @@ export function shots(E) {
       const dp = [LX(-10.6), 0, 5.6]; const giving = k > .55;
       DOG(dp, -PI / 2, t, { dance: giving ? Math.max(0, 1 - (k - .55) * 6) : 1, wag: 1 });
       if (giving) { const tp = V(dp[0] - 1.4, 2.6, dp[2] + .3); aimArm(dad, 'R', tp, ease((k - .55) * 5)); dad.root.updateMatrixWorld(true); treat.visible = true; const h = lib.handWorld(dad, 'R'); treat.position.copy(h); treat.position.y += .15; }
-      place(kid, LX(-8.4), 9.6, -2.2); life(kid, t, 1.2); kid.face(giving ? 'angry' : 'worried'); if (k > .75) pose(kid, 'headHands', t, ease((k - .75) * 6));
+      place(kid, LX(-5.4), 11.2, -2.0); life(kid, t, 1.2); kid.face(giving ? 'angry' : 'worried'); if (k > .75) pose(kid, 'headHands', t, ease((k - .75) * 6));
       fast(t, D,
         (u, d) => { window.DOF = .3; wideMove(u, d, [LX(-9.5), 4.2, 15.5], [LX(-10.2), 4.0, 13], [LX(-12.4), 2.8, 5.8], 64); },
         (u, d) => { window.DOF = .5; wideMove(u, d, [dp[0] + 3.6, 2.4, dp[2] + 3.6], [dp[0] + 2.6, 2.6, dp[2] + 2.6], [dp[0], 2.4, dp[2]], 60); },
@@ -240,7 +240,7 @@ export function shots(E) {
       dad.face(pf ? 'blank' : 'neutral');
       cushion.visible = true; cushion.position.set(ch[0], 2.2, ch[2]); cushion.rotation.y = cy; cushion.scale.set(1, pf ? .35 : 1, 1);
       if (pf && k < .55) { pfft.visible = true; const s = Math.min(1, (k - .32) * 12); pfft.position.set(ch[0] + 1.2, 4.6 + (k - .32) * 3, ch[2] + 1.2); pfft.scale.set(3.4 * s, 1.33 * s, 1); }
-      place(omar, SX(3.0), 5.6, -.6); place(guest, SX(-6.0), 9.8, 2.6); place(fig, SX(12), 3.4, -PI / 2 - .2); place(kid, SX(3.4), 2.6, -1.4);
+      place(omar, SX(6.0), 7.0, -.4); place(guest, SX(-6.0), 9.8, 2.6); place(fig, SX(12), 3.4, -PI / 2 - .2); place(kid, SX(3.4), 2.6, -1.4);
       for (const c of [omar, guest, fig]) { if (pf) LAUGH(c, t + hash(c.name.length) * 3, 1, k < .92); else { life(c, t); c.face('happy'); } }
       if (pf) { LAUGH(kid, t, .5, false); kid.face('smug'); } else { life(kid, t); kid.face('sus'); }
       duck.visible = true; scene.add(duck); duck.scale.setScalar(.32); duck.position.set(SX(9.15), 4.1, 3.25); duck.rotation.set(0, -.9, 0);
