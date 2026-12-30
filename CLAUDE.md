@@ -108,7 +108,7 @@ Compared frame by frame with the 2.5M-view ref4:
    every shot. stone-dad's "turning to stone" was grey trousers that looked like normal trousers. Make the premise a big, glowing, unmistakable visual
    ON the characters (`lib.chestText`, a number/meter above the head, a glow, a crack line that climbs with a hard edge and a stone texture) and let it
    CHANGE on screen at every escalation (95% → 12% → -1,000,000, flash + face push-in + sound).
-2. **One rule, one family, one escalating line. 11–13 lines, 45–55 s, at most 3 named characters.** No side gags (pigeon hotel, tutu dog, whoopee
+2. **One rule, one family, one escalating line. 11–13 lines, as long as the story needs, at most 3 named characters.** No side gags (pigeon hotel, tutu dog, whoopee
    cushion, statue). Every line either raises the stakes or is the twist. Stakes are a loved one's life or something that can't be undone.
 3. **The twist must be understandable in one sentence AND shown in one image** (ref4: "the luck was taken from your mother" + mom on the floor).
    If the twist needs two lines of explanation ("those weren't my ugly grey pants… mine is just paint"), it is too complicated: pick another.
@@ -124,6 +124,21 @@ Compared frame by frame with the 2.5M-view ref4:
   speed raised to 1.15), median shot 1.4–2.6 s, the hero readable within 1.5 s, 2+ people in 25–60% of shots, townspeople in the background,
   a lively first-person kid narrator. The biggest hooks are emotional ("the day before you die, your shadow disappears" 7.8M,
   "when someone dies they get one more visit" 16M).
+
+## The first second decides (Çınar 2026-12-30, ref5: a study of 3,098 Shorts from 47 channels — HARD RULES, override everything above)
+- **77% of the difference in views = the IDEA + the FIRST SECOND.** Posting time, day of week, length, posting more, breaks: no effect;
+  hashtags in the title: +5% (keep them). Same channel, same characters, same animation: 279 views vs 1.5M views — only the idea differed.
+- **The 1,000-view wall** (9.3% of all Shorts die at ~1,000 views): a new Short goes to a small group first; if they swipe, it stops there.
+  If our Shorts keep dying at ~1K, it is the first second and the idea, not bad luck.
+- **Cold open = a question mark in the viewer's head.** Frame 1 must make someone with the SOUND OFF ask "what's going on? why is that strange?"
+  before a single word: put the **craziest moment of the story** in the first second (script.json `"cold": {"shot": "<climax shot>", "t": .., "D": ..,
+  "len": 1.2–1.5}` → render_story shows that shot under the opening line), explain later. Not a calm setup image, not the place, not a face.
+- **Length = as long as the story needs and not one second longer** (35–60 s gave no advantage; padding only loses viewers). Replaces the 45–55 s rule.
+- **Keep the format, change the idea**: ours is "a town/world with one strange rule". Never change the format; every video is a NEW idea in it.
+- **Hits come in streaks**: after a Short does 3x+ the channel's normal (median of the last 20), make the next 5 exactly like it (same format, same
+  kind of idea, new twist). After a row of flops, change the KIND of idea, not the format.
+- **Don't judge too early**: 14 of 24 channels got their first 100K Short by Short #7; only 3 needed more than 30. After 20–30 Shorts with no real
+  hit on the new channel, change the kind of idea.
 
 ## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
 

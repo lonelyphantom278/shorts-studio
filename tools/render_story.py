@@ -239,8 +239,14 @@ async def render(slug, stills=None):
                 print(f'{li:2d} {L["shot"]:<14} {D:5.2f}s (copied)', flush=True); continue
             if prev is not None:
                 for i in range(N): prev.read()
+            cold = cfg.get('cold') if li == 0 else None   # cold open: the craziest moment of the story fills the first second, then the hook line's own shots
             for i in range(N):
-                t = i / FPS; f = grade(await grab(pg, L['shot'], t, D))
+                t = i / FPS
+                if cold and t < cold.get('len', 1.2):
+                    await pg.evaluate(f'window.T0 = {cold.get("T0", 0)}')
+                    f = grade(await grab(pg, cold['shot'], cold.get('t', 0) + t, cold.get('D', 2.0)))
+                    if t + 1 / FPS >= cold.get('len', 1.2): await pg.evaluate(f'window.T0 = {t_acc}')
+                else: f = grade(await grab(pg, L['shot'], t, D))
                 if L['shot'] in gl and rng.random() < 0.07: f = glitch(f)
                 ct = t - lead
                 for ci, (a0, a1, g, k, col) in enumerate(caps):

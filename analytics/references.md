@@ -79,3 +79,10 @@ Story: everyone has a glowing luck % on the chest; Kai wakes up with 1000%, best
 - Warm golden-hour / sunset light, glow halos, bloom; night graveyard is the only dark scene.
 - Captions: 2 lines at ~70% height: small white lowercase words on top, the KEY word below in UPPERCASE and coloured by meaning (green good, red bad, blue/yellow/orange/purple otherwise); the group appears at once.
 - Settings change almost every line (bedroom, street, dealership, kitchen, graveyard, roller coaster).
+
+## ref5 — "I studied 3,098 Shorts from 47 channels" (sent by Çınar 2026-12-30, 8:45 landscape explainer; not committed)
+Idea + first second explain 77% of the view difference. Winning channels keep ONE format and bring a new idea every time ("a town with one strange
+rule" is named as a winning format). The 1K wall: first-second swipes kill a Short in the test group. First frame, sound off: "what's going on, why is
+it strange?" — show the craziest moment first, explain later. No effect: posting time, weekday, length (35-60 s myth), posting more, breaks.
+Hashtags in title +5%. Hits come in streaks (next 5 after a 5x hit: 38% hit chance vs 19%); after a flop 10%. Don't judge an idea before ~30 Shorts.
+Recipe = format + first second + kind of idea.

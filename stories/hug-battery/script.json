@@ -6,19 +6,76 @@
  "music_vol": 0.85,
  "ambient": "amb_night",
  "lines": [
-  {"shot": "hook", "text": "In this world, everyone has a ^battery on their chest. ^g:Hugs charge it. If it hits ^r:zero, you ^r:fade away."},
-  {"shot": "mine", "text": "Mine has always been at ^g:one ^g:hundred percent. Every single ^morning."},
-  {"shot": "moms", "text": "But this morning, I saw ^Mom's. ^r:Four ^r:percent."},
-  {"shot": "old", "parts": [{"t": "She just smiled.", "v": "n"}, {"t": "It's just an old battery, sweetie. Eat your pancakes.", "v": "f"}]},
-  {"shot": "plan", "text": "So I made a ^plan. Operation ^g:Hug ^g:Mom."},
-  {"shot": "hugs", "text": "I hugged her before ^school. After ^school. During her ^r:phone ^r:call."},
-  {"shot": "theo", "text": "I made my best friend ^Theo hug her too. He ^r:hated it."},
-  {"shot": "drop", "text": "Her battery went up to ^g:five. Then it dropped back to ^r:four."},
-  {"shot": "door", "text": "That night I couldn't ^sleep. At ^midnight, my door ^creaked open."},
-  {"shot": "knelt", "text": "It was ^Mom. She knelt by my bed, and ^hugged me."},
-  {"shot": "flow", "text": "Her battery went ^r:down. Mine went ^g:up."},
-  {"shot": "hers", "text": "Every night of my life, she'd been giving me ^hers."},
-  {"shot": "back", "text": "So I sat up, and I hugged her ^g:back. And I didn't let ^g:go."},
-  {"shot": "last", "text": "Now we charge each other every ^night. Because in this ^world..."}
- ]
+  {
+   "shot": "hook",
+   "text": "In this world, everyone has a ^battery on their chest. ^g:Hugs charge it. If it hits ^r:zero, you ^r:fade away."
+  },
+  {
+   "shot": "mine",
+   "text": "Mine has always been at ^g:one ^g:hundred percent. Every single ^morning."
+  },
+  {
+   "shot": "moms",
+   "text": "But this morning, I saw ^Mom's. ^r:Four ^r:percent."
+  },
+  {
+   "shot": "old",
+   "parts": [
+    {
+     "t": "She just smiled.",
+     "v": "n"
+    },
+    {
+     "t": "It's just an old battery, sweetie. Eat your pancakes.",
+     "v": "f"
+    }
+   ]
+  },
+  {
+   "shot": "plan",
+   "text": "So I made a ^plan. Operation ^g:Hug ^g:Mom."
+  },
+  {
+   "shot": "hugs",
+   "text": "I hugged her before ^school. After ^school. During her ^r:phone ^r:call."
+  },
+  {
+   "shot": "theo",
+   "text": "I made my best friend ^Theo hug her too. He ^r:hated it."
+  },
+  {
+   "shot": "drop",
+   "text": "Her battery went up to ^g:five. Then it dropped back to ^r:four."
+  },
+  {
+   "shot": "door",
+   "text": "That night I couldn't ^sleep. At ^midnight, my door ^creaked open."
+  },
+  {
+   "shot": "knelt",
+   "text": "It was ^Mom. She knelt by my bed, and ^hugged me."
+  },
+  {
+   "shot": "flow",
+   "text": "Her battery went ^r:down. Mine went ^g:up."
+  },
+  {
+   "shot": "hers",
+   "text": "Every night of my life, she'd been giving me ^hers."
+  },
+  {
+   "shot": "back",
+   "text": "So I sat up, and I hugged her ^g:back. And I didn't let ^g:go."
+  },
+  {
+   "shot": "last",
+   "text": "Now we charge each other every ^night. Because in this ^world..."
+  }
+ ],
+ "cold": {
+  "shot": "flow",
+  "t": 0.05,
+  "D": 1.83,
+  "len": 1.3
+ }
 }
