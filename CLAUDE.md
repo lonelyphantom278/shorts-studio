@@ -144,6 +144,9 @@ Compared frame by frame with the 2.5M-view ref4:
 - The rule changes the WHOLE WORLD, not one household gadget: the sky, the sun, the sea, time, memory, death, the stars ("every year the world goes
   dark for a day", "every lie darkens the sky", "the ocean disappears for one hour a year"). It must sound like a myth people would argue about.
 - It must be LOGICAL: the rule has clear limits, the story obeys them, and the twist follows from the rule (on rewatch every clue was there).
+- **The twist answers the opening mystery** (Çınar 2026-12-30: "the world goes dark BECAUSE…"): open on a rule nobody can explain ("once a year the
+  sun doesn't rise — nobody knows why"), and the twist reveals WHY the rule exists, and that the reason is someone in the kid's family.
+  Plant 2–3 clues early that make sense on rewatch (Mom is always warm, always tired, never home at noon).
 - The world-rule still lands on ONE family member at risk (that is the emotion), and the first second shows the rule at its strangest
   (a black sky at noon, a dry sea floor full of boats, a whole town holding lanterns).
 
