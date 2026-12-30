@@ -231,7 +231,11 @@ async def render(slug, stills=None):
         for li, (L, (a, caps)) in enumerate(zip(lines, voice)):
             lead = 0.0 if li == 0 else 0.03; tail = 0.1 if li < len(lines) - 1 else 0.4   # tiny breath only: audio never goes silent
             D = lead + len(a) / SR + tail; N = int(round(D * FPS)); D = N / FPS
-            seg = np.zeros(int(round(D * SR)), np.float32); st = int(lead * SR); seg[st:st + len(a)] = a[:len(seg) - st]; audio.append(seg)
+            seg = np.zeros(int(round(D * SR)), np.float32); st = int(lead * SR); seg[st:st + len(a)] = a[:len(seg) - st]
+            for fx in L.get('sfx', []):   # sound effects on this line: [{"name": "knock_3", "at": 0.4, "vol": 0.9}] from assets/sfx
+                r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(ROOT, 'assets/sfx', fx['name'] + '.wav'), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)
+                w = np.frombuffer(r.stdout, np.float32) * fx.get('vol', 0.8); p0 = int(fx.get('at', 0) * SR); w = w[:max(0, len(seg) - p0)]; seg[p0:p0 + len(w)] += w
+            audio.append(seg)
             await pg.evaluate(f'window.T0 = {t_acc}')   # story time at the start of this line: shots can run one continuous action (E.now(t))
             if prev is not None and L['shot'] not in only:
                 for i in range(N): ok, f = prev.read(); assert ok, 'previous render too short'; ff.stdin.write(f.tobytes())

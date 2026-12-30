@@ -209,5 +209,17 @@
   "ending": "funny guilt twist: 99 of Dad's secrets were Kai's (Dad never told Mom); Kai confesses everything, grounded till 30, Dad stays; Dad's last secret = the duck",
   "mood": "funny / cheeky with panic",
   "music": "dreamcore"
+ },
+ {
+  "slug": "knock-3am",
+  "date": "2026-12-30",
+  "main": "kai (boy) + his future self",
+  "setting": "rainy street at night, front hall, porch, sunny street",
+  "time": "3 AM night",
+  "premise": "every night at 3 AM everyone hears one knock; never open it",
+  "opening": "In this world",
+  "ending": "paradox twist: the knocker is you from tomorrow; loops to 'open it'",
+  "mood": "eerie -> mind-blown",
+  "music": "dreamcore"
  }
 ]
