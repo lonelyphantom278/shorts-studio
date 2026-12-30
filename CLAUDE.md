@@ -144,10 +144,13 @@ Compared frame by frame with the 2.5M-view ref4:
 - The rule changes the WHOLE WORLD, not one household gadget: the sky, the sun, the sea, time, memory, death, the stars ("every year the world goes
   dark for a day", "every lie darkens the sky", "the ocean disappears for one hour a year"). It must sound like a myth people would argue about.
 - It must be LOGICAL: the rule has clear limits, the story obeys them, and the twist follows from the rule (on rewatch every clue was there).
-- **The twist answers the opening mystery** (Çınar 2026-12-30: "the world goes dark BECAUSE…"): open on a rule nobody can explain ("once a year the
-  sun doesn't rise — nobody knows why"), and the twist reveals WHY the rule exists, and that the reason is someone in the kid's family.
-  Plant 2–3 clues early that make sense on rewatch (Mom is always warm, always tired, never home at noon).
-- The world-rule still lands on ONE family member at risk (that is the emotion), and the first second shows the rule at its strangest
+- **The twist answers the opening mystery — and it is NOT a family/sentimental reveal** (Çınar 2026-12-30: "no twists from inside the family,
+  'so grandpa can say goodnight' is silly; make it creative: a monster or a paradox"). Open on a rule nobody can explain, and the twist REVERSES what
+  everyone believed about the world: the thing we feared was protecting us and the safe thing was killing us (Çınar's example: a black zone closes in
+  on the town and kills whoever enters — twist: the light zone in the middle is what kills, the black was trying to protect us); a paradox (the knock
+  at 3 AM is you from tomorrow); a monster whose real purpose was the opposite of what we thought. Plant 2–3 clues early that make sense on rewatch
+  (the plants inside town are dying, the animals run INTO the dark). Family members can be in the story, but they are not the answer.
+- Someone the kid loves can still be at risk (that is the emotion), and the first second shows the rule at its strangest
   (a black sky at noon, a dry sea floor full of boats, a whole town holding lanterns).
 
 ## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
