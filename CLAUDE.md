@@ -140,6 +140,13 @@ Compared frame by frame with the 2.5M-view ref4:
 - **Don't judge too early**: 14 of 24 channels got their first 100K Short by Short #7; only 3 needed more than 30. After 20–30 Shorts with no real
   hit on the new channel, change the kind of idea.
 
+## Premise size (Çınar 2026-12-30: "logical and truly intriguing, like: in this world, every year the whole world goes dark")
+- The rule changes the WHOLE WORLD, not one household gadget: the sky, the sun, the sea, time, memory, death, the stars ("every year the world goes
+  dark for a day", "every lie darkens the sky", "the ocean disappears for one hour a year"). It must sound like a myth people would argue about.
+- It must be LOGICAL: the rule has clear limits, the story obeys them, and the twist follows from the rule (on rewatch every clue was there).
+- The world-rule still lands on ONE family member at risk (that is the emotion), and the first second shows the rule at its strangest
+  (a black sky at noon, a dry sea floor full of boats, a whole town holding lanterns).
+
 ## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
 
 "Simple animation + great story beats amazing animation + boring story, every time." Before writing any shots.js:
