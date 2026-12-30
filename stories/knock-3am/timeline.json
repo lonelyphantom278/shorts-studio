@@ -1,0 +1,86 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 4.38,
+  "text": "In this world, every night at ^r:3 ^r:AM, everyone hears one ^knock on their door."
+ },
+ {
+  "shot": "every",
+  "start": 4.38,
+  "end": 7.6,
+  "text": "Just ^one. Every house. Every night. Nobody knows ^who's knocking."
+ },
+ {
+  "shot": "never",
+  "start": 7.6,
+  "end": 9.23,
+  "text": "The rule is simple. ^r:Never open it."
+ },
+ {
+  "shot": "henley",
+  "start": 9.23,
+  "end": 14.32,
+  "text": "The only man who did, Mr. ^Henley, moved away the next morning. He never told anyone ^why."
+ },
+ {
+  "shot": "prints",
+  "start": 14.32,
+  "end": 18.35,
+  "text": "And every morning, there are ^wet footprints on every porch. Ours are ^r:my size."
+ },
+ {
+  "shot": "nonstop",
+  "start": 18.35,
+  "end": 19.88,
+  "text": "Last night, the knock didn't ^stop."
+ },
+ {
+  "shot": "voice",
+  "start": 19.88,
+  "end": 22.22,
+  "text": "Then someone whispered my name. In ^r:my own voice."
+ },
+ {
+  "shot": "peep",
+  "start": 22.22,
+  "end": 23.42,
+  "text": "I looked through the ^peephole."
+ },
+ {
+  "shot": "me",
+  "start": 23.42,
+  "end": 25.8,
+  "text": "It was ^r:me. Same pajamas. Soaking ^wet. ^Crying."
+ },
+ {
+  "shot": "lake",
+  "start": 25.8,
+  "end": 27.92,
+  "text": "He said: Tomorrow, don't go near the lake!"
+ },
+ {
+  "shot": "gone",
+  "start": 27.92,
+  "end": 30.43,
+  "text": "Then the clock hit ^3:01, and he was ^r:gone."
+ },
+ {
+  "shot": "twist",
+  "start": 30.43,
+  "end": 34.48,
+  "text": "The knock was never a ^monster. It's ^g:you, from ^g:tomorrow, trying to ^g:save yourself."
+ },
+ {
+  "shot": "nobody",
+  "start": 34.48,
+  "end": 38.62,
+  "text": "Everyone gets warned, every single night. And ^r:nobody ever opens the door."
+ },
+ {
+  "shot": "last",
+  "start": 38.62,
+  "end": 41.87,
+  "text": "So tonight, when you hear it... ^g:open it. Because in this ^world..."
+ }
+]
