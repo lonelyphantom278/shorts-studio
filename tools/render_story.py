@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS, SR = 720, 1280, 60, 24000   # Çınar 2026-12-25: final videos never below 60 fps
-VOICES = {'n': ('am_puck', 1.0, 2.5),   # narrator: same young voice, 2.5 semitones higher and calmer (Çınar: old one sounded too deep)
+VOICES = {'n': ('am_puck', 1.15, 3.5),   # narrator: same young voice, 2.5 semitones higher and calmer (Çınar: old one sounded too deep)
           'f': ('af_heart', 1.08), 'fw': ('af_heart', 0.98), 'm': ('am_michael', 1.0), 'm2': ('bm_george', 0.95), 'k': ('af_sky', 1.1)}   # m2: second man (a stranger, e.g. an inspector)
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 PORT = int(os.environ.get('PORT', '8765'))
@@ -256,7 +256,13 @@ async def render(slug, stills=None):
     json.dump(timeline, open(os.path.join(sdir, 'timeline.json'), 'w'), indent=1)   # which line plays when (used by the retention review)
     vo = np.concatenate(audio); sf.write(os.path.join(work, 'voice.wav'), vo, SR); dur = len(vo) / SR
     music = os.path.join(work, 'music.wav')
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools/music.py'), cfg.get('mood', 'horror'), f'{dur:.3f}', music, str(abs(hash(slug)) % 1000)], check=True)
+    track = cfg.get('music')   # a real track from assets/music/<name>.m4a (credit it in the YouTube description, see assets/music/CREDITS.md)
+    if track:
+        st = float(cfg.get('music_start', 0)); fo = max(0.0, dur - 1.8)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{st}', '-i', os.path.join(ROOT, 'assets/music', track + '.m4a'), '-t', f'{dur:.3f}',
+                        '-af', f'afade=t=in:d=0.3,afade=t=out:st={fo:.2f}:d=1.8,volume={cfg.get("music_vol", 0.9)}', '-ar', '24000', music], check=True)
+    else:
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools/music.py'), cfg.get('mood', 'horror'), f'{dur:.3f}', music, str(abs(hash(slug)) % 1000)], check=True)
     amb = os.path.join(ROOT, 'assets/sfx', cfg.get('ambient', 'amb_night') + '.wav')
     os.makedirs(os.path.join(ROOT, 'videos'), exist_ok=True); out = os.path.join(ROOT, 'videos', f'{slug}.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmpv, '-i', os.path.join(work, 'voice.wav'), '-i', music, '-stream_loop', '-1', '-i', amb,

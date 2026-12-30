@@ -44,7 +44,7 @@ if a lesson conflicts with an older rule above, the lesson wins. Do not delete l
 - (2026-12-21, from Çınar's earlier analytics) 40% swiped in the first second when the video opened on an establishing shot → frame 0 shows the threat itself.
 - (2026-12-21, from Çınar's earlier analytics) 67 s video kept only 33 s average → stay 25–40 s. (retired 2026-12-23: Çınar found the 28 s videos rushed and too fast; popular format runs ~75 s → 45–60 s)
 - (2026-12-23, Çınar's review of noon-freeze vs popular videos) story developed too fast, voice too deep, hands/arms went through objects, opening was
-  an unreadable extreme close-up → 45–60 s, one calm shot per line, narrator voice `am_puck` 1.0 + 2.5 semitones (set in render_story.py),
+  an unreadable extreme close-up → 45–60 s, one calm shot per line, narrator voice `am_puck` 1.15 + 3.5 semitones = a 12-13 year old boy, chosen by Çınar 2026-12-30 (set in render_story.py),
   medium/wide opening that shows threat + place + hero, and check for limbs/props clipping into anything (see Pipeline).
 - (2026-12-21, from Çınar's earlier analytics) black box with two eyes as monster: 25% stayed → detailed, well-built monsters only.
 - (2026-12-24, Studio "stayed to watch", 5 of our Shorts, analytics/studio/) the first frame decides the swipe: wide/medium openings with monster +
@@ -115,6 +115,15 @@ Compared frame by frame with the 2.5M-view ref4:
 4. **Faces shout the emotion**: v2 faces (tools/make_faces.py) have brows, white shocked eyes, teeth grins: happy grin laugh talk neutral blank shock
    scared worried sad cry angry smug sus focus love. Change the face on every beat; reaction shots use `lib.angle(...'face')` with shock/scared/cry/laugh.
 5. **Mood light per scene**, not one flat bright light: `GOLDEN()` happy, `SUNSET()` dramatic turn, `NIGHT()` fear/the twist. Shadows are allowed.
+
+## Music + research facts (2026-12-29)
+- **Music: every Short uses the trend track "dreamcore"** (`"music": "dreamcore"` in script.json; `music_start` picks the second of the track to start
+  from, `music_vol` its level). It is NOT our music: the YouTube post text (description) of every video that uses it MUST end with
+  `🎵 Music: dreamcore – Crossing Bridges (Forest Kids Collective) | "In this town" dreamcore` (assets/music/CREDITS.md).
+- From a study of 12 hits vs 5 flops (fliki.ai, Dec 2026): narration 3.5–4.7 words per second with no pause over 0.8 s (ours was 3.4 → narrator
+  speed raised to 1.15), median shot 1.4–2.6 s, the hero readable within 1.5 s, 2+ people in 25–60% of shots, townspeople in the background,
+  a lively first-person kid narrator. The biggest hooks are emotional ("the day before you die, your shadow disappears" 7.8M,
+  "when someone dies they get one more visit" 16M).
 
 ## Story first (Çınar, 2026-12-24 — the story decides everything, write it before any code)
 
@@ -242,5 +251,5 @@ Publish like a Short but as a normal video: commit + push, check both raw URLs r
 to set the thumbnail by hand), date now + 5 min, Europe/Istanbul. Tell Çınar it is scheduled as public, with the title.
 
 ## Do not
-- Do not commit the voice models (tools/models), work/ files, or any music you did not make (tools/music.py makes royalty-free music).
+- Do not commit the voice models (tools/models), work/ files, or any music you did not make (tools/music.py makes royalty-free music) — the one exception is assets/music/dreamcore.m4a, which Çınar asked for (always credited).
 - Do not copy characters/monsters from other games or films (Doors, FNAF, Siren Head, etc.).
