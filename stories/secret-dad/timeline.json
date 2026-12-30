@@ -1,0 +1,80 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 4.7,
+  "text": "In this town, the number on your chest shows how many ^secrets you keep. At a ^r:hundred, you ^r:vanish."
+ },
+ {
+  "shot": "mine",
+  "start": 4.7,
+  "end": 8.05,
+  "text": "Mine has always been ^g:zero. Because I tell my ^Dad everything."
+ },
+ {
+  "shot": "fade",
+  "start": 8.05,
+  "end": 10.98,
+  "text": "But today, Dad hit ^r:ninety-nine. And he was starting to ^r:fade."
+ },
+ {
+  "shot": "laugh",
+  "start": 10.98,
+  "end": 14.9,
+  "text": "He just laughed. It's fine, buddy. Dads have a lot of secrets."
+ },
+ {
+  "shot": "plan",
+  "start": 14.9,
+  "end": 19.15,
+  "text": "So I made a ^plan. Operation ^g:Spill ^g:It. Every secret out of him before ^bedtime."
+ },
+ {
+  "shot": "candy",
+  "start": 19.15,
+  "end": 21.98,
+  "text": "He confessed he ate my Halloween ^candy. ^g:Ninety-eight."
+ },
+ {
+  "shot": "cat",
+  "start": 21.98,
+  "end": 24.28,
+  "text": "That he's ^scared of the neighbour's ^cat. ^g:Ninety-seven."
+ },
+ {
+  "shot": "back",
+  "start": 24.28,
+  "end": 26.68,
+  "text": "But every time it went ^down, it went right back ^r:up."
+ },
+ {
+  "shot": "vase",
+  "start": 26.68,
+  "end": 31.3,
+  "text": "Then I broke Mom's favourite ^vase. I ran and told Dad, like ^always. One ^r:hundred."
+ },
+ {
+  "shot": "mine2",
+  "start": 31.3,
+  "end": 36.6,
+  "text": "That's when I got it. Every secret I ever told him, he kept from ^Mom. Ninety-nine of them were ^r:mine."
+ },
+ {
+  "shot": "tell",
+  "start": 36.6,
+  "end": 40.83,
+  "text": "So I told Mom ^everything. The ^vase. The frog in the ^bathtub. The dog's ^haircut."
+ },
+ {
+  "shot": "one",
+  "start": 40.83,
+  "end": 44.37,
+  "text": "Dad dropped to ^g:one. I'm grounded till I'm ^r:thirty. But Dad is still ^g:here."
+ },
+ {
+  "shot": "last",
+  "start": 44.37,
+  "end": 48.35,
+  "text": "His last secret? He says some things are worth ^keeping. Because in this ^town..."
+ }
+]

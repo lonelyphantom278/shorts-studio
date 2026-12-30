@@ -197,5 +197,17 @@
   "ending": "warm twist: Mom gave him her charge every night; he hugs back",
   "mood": "tender, sad -> warm",
   "music": "dreamcore"
+ },
+ {
+  "slug": "secret-dad",
+  "date": "2026-12-30",
+  "main": "kai (boy)",
+  "setting": "sunset street (house 8, cat on the fence) + park bench + CORNER SHOP + living room + night street",
+  "time": "golden afternoon -> sunset -> night",
+  "premise": "a glowing number on your chest counts your secrets; at 100 you vanish; Dad at 99 and fading",
+  "opening": "In this town",
+  "ending": "funny guilt twist: 99 of Dad's secrets were Kai's (Dad never told Mom); Kai confesses everything, grounded till 30, Dad stays; Dad's last secret = the duck",
+  "mood": "funny / cheeky with panic",
+  "music": "dreamcore"
  }
 ]

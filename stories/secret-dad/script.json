@@ -1,0 +1,23 @@
+{
+ "title": "In this town, your chest shows how many secrets you keep",
+ "mood": "happy",
+ "music": "dreamcore",
+ "music_start": 0,
+ "music_vol": 0.85,
+ "ambient": "amb_evening",
+ "lines": [
+  {"shot": "hook", "text": "In this town, the number on your chest shows how many ^secrets you keep. At a ^r:hundred, you ^r:vanish."},
+  {"shot": "mine", "text": "Mine has always been ^g:zero. Because I tell my ^Dad everything."},
+  {"shot": "fade", "text": "But today, Dad hit ^r:ninety-nine. And he was starting to ^r:fade."},
+  {"shot": "laugh", "parts": [{"t": "He just laughed.", "v": "n"}, {"t": "It's fine, buddy. Dads have a lot of secrets.", "v": "m"}]},
+  {"shot": "plan", "text": "So I made a ^plan. Operation ^g:Spill ^g:It. Every secret out of him before ^bedtime."},
+  {"shot": "candy", "text": "He confessed he ate my Halloween ^candy. ^g:Ninety-eight."},
+  {"shot": "cat", "text": "That he's ^scared of the neighbour's ^cat. ^g:Ninety-seven."},
+  {"shot": "back", "text": "But every time it went ^down, it went right back ^r:up."},
+  {"shot": "vase", "text": "Then I broke Mom's favourite ^vase. I ran and told Dad, like ^always. One ^r:hundred."},
+  {"shot": "mine2", "text": "That's when I got it. Every secret I ever told him, he kept from ^Mom. Ninety-nine of them were ^r:mine."},
+  {"shot": "tell", "text": "So I told Mom ^everything. The ^vase. The frog in the ^bathtub. The dog's ^haircut."},
+  {"shot": "one", "text": "Dad dropped to ^g:one. I'm grounded till I'm ^r:thirty. But Dad is still ^g:here."},
+  {"shot": "last", "text": "His last secret? He says some things are worth ^keeping. Because in this ^town..."}
+ ]
+}
