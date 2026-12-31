@@ -6,3 +6,4 @@
 Rebuild with `python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>`.
 
 - knock_1.wav, knock_3.wav, knock_hard.wav — synthesized in this repo (2026-12-30), no license needed.
+- stomp.wav, rumble.wav, growl.wav — synthesized in this repo (2026-12-31), no license needed.

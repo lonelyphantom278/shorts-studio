@@ -1,0 +1,29 @@
+{
+ "title": "In this town, once a year, a giant takes one house",
+ "mood": "mystery",
+ "music": "dreamcore",
+ "music_start": 0,
+ "music_vol": 0.8,
+ "ambient": "amb_day",
+ "cold": {"shot": "holeCold", "t": 0.2, "D": 3.0, "len": 1.4},
+ "lines": [
+  {"shot": "hook", "text": "In this town, once a year, a ^giant walks out of the hills and takes ^r:one house.",
+   "sfx": [{"name": "stomp", "at": 0.3, "vol": 0.9}, {"name": "stomp", "at": 2.6, "vol": 0.8}]},
+  {"shot": "mark", "text": "The night before, it leaves a glowing ^handprint on the door. Nobody knows ^why that house."},
+  {"shot": "gma", "text": "This year, the handprint was on ^r:Grandma's door."},
+  {"shot": "refuse", "parts": [{"v": "n", "t": "Grandma June just crossed her arms."}, {"v": "f", "t": "Sixty years in this house. I'm not going anywhere!"}]},
+  {"shot": "clues", "text": "But her house was getting ^weird. The floor was ^r:warm. Her roses were ^r:dying. And her cat, ^Pudding, wouldn't go inside."},
+  {"shot": "plan", "text": "So I made a ^plan. I painted a handprint on ^every door in town. Forty cans of red paint."},
+  {"shot": "noon", "text": "At noon, the ground ^shook. The giant looked at every door... and walked straight to ^r:Grandma's.",
+   "sfx": [{"name": "stomp", "at": 0.5, "vol": 1.0}, {"name": "stomp", "at": 1.6, "vol": 0.9}, {"name": "stomp", "at": 4.2, "vol": 1.0}]},
+  {"shot": "rip", "text": "It grabbed the roof and ^ripped the whole house out of the ground. With Grandma ^r:inside!",
+   "sfx": [{"name": "rumble", "at": 0.8, "vol": 1.0}]},
+  {"shot": "hole", "text": "And under it was a ^r:hole. Something was ^climbing out. Something with a hundred ^r:eyes.",
+   "sfx": [{"name": "growl", "at": 1.6, "vol": 0.9}]},
+  {"shot": "stomp", "text": "The giant ^stomped it back down, and carried Grandma up the hill, next to every house it ever ^took.",
+   "sfx": [{"name": "stomp", "at": 0.6, "vol": 1.0}]},
+  {"shot": "twist", "text": "It was never ^r:taking our houses. It was ^g:saving us from what grows ^r:underneath."},
+  {"shot": "breath", "text": "Grandma's warm floor? That was its ^r:breath."},
+  {"shot": "last", "text": "And this morning... ^r:my floor is warm. Because in this town..."}
+ ]
+}

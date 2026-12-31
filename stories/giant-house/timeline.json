@@ -1,0 +1,80 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 3.88,
+  "text": "In this town, once a year, a ^giant walks out of the hills and takes ^r:one house."
+ },
+ {
+  "shot": "mark",
+  "start": 3.88,
+  "end": 8.4,
+  "text": "The night before, it leaves a glowing ^handprint on the door. Nobody knows ^why that house."
+ },
+ {
+  "shot": "gma",
+  "start": 8.4,
+  "end": 10.62,
+  "text": "This year, the handprint was on ^r:Grandma's door."
+ },
+ {
+  "shot": "refuse",
+  "start": 10.62,
+  "end": 15.02,
+  "text": "Grandma June just crossed her arms. Sixty years in this house. I'm not going anywhere!"
+ },
+ {
+  "shot": "clues",
+  "start": 15.02,
+  "end": 20.9,
+  "text": "But her house was getting ^weird. The floor was ^r:warm. Her roses were ^r:dying. And her cat, ^Pudding, wouldn't go inside."
+ },
+ {
+  "shot": "plan",
+  "start": 20.9,
+  "end": 25.93,
+  "text": "So I made a ^plan. I painted a handprint on ^every door in town. Forty cans of red paint."
+ },
+ {
+  "shot": "noon",
+  "start": 25.93,
+  "end": 30.58,
+  "text": "At noon, the ground ^shook. The giant looked at every door... and walked straight to ^r:Grandma's."
+ },
+ {
+  "shot": "rip",
+  "start": 30.58,
+  "end": 34.68,
+  "text": "It grabbed the roof and ^ripped the whole house out of the ground. With Grandma ^r:inside!"
+ },
+ {
+  "shot": "hole",
+  "start": 34.68,
+  "end": 38.3,
+  "text": "And under it was a ^r:hole. Something was ^climbing out. Something with a hundred ^r:eyes."
+ },
+ {
+  "shot": "stomp",
+  "start": 38.3,
+  "end": 43.22,
+  "text": "The giant ^stomped it back down, and carried Grandma up the hill, next to every house it ever ^took."
+ },
+ {
+  "shot": "twist",
+  "start": 43.22,
+  "end": 47.12,
+  "text": "It was never ^r:taking our houses. It was ^g:saving us from what grows ^r:underneath."
+ },
+ {
+  "shot": "breath",
+  "start": 47.12,
+  "end": 49.05,
+  "text": "Grandma's warm floor? That was its ^r:breath."
+ },
+ {
+  "shot": "last",
+  "start": 49.05,
+  "end": 52.07,
+  "text": "And this morning... ^r:my floor is warm. Because in this town..."
+ }
+]
