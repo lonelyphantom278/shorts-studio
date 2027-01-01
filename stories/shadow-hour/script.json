@@ -1,0 +1,28 @@
+{
+ "title": "In this world, once a year, every shadow walks away",
+ "mood": "mystery",
+ "music": "dreamcore",
+ "music_start": 0,
+ "music_vol": 0.8,
+ "ambient": "amb_beach",
+ "cold": {"shot": "riseCold", "t": 0.6, "D": 3.0, "len": 1.4},
+ "lines": [
+  {"shot": "hook", "text": "In this world, once a year at sunset, every ^shadow stands up... and ^r:walks away.",
+   "sfx": [{"name": "whoosh", "at": 0.5, "vol": 0.7}, {"name": "whoosh", "at": 3.2, "vol": 0.6}]},
+  {"shot": "rule", "text": "For one hour. They always come back before ^dark. If yours ^r:doesn't, you fade away by ^r:morning."},
+  {"shot": "gone", "text": "This year, every shadow on the beach came ^g:back. ^r:Mine didn't.",
+   "sfx": [{"name": "whoosh", "at": 0.6, "vol": 0.6}]},
+  {"shot": "fade", "text": "By dinner, my hands were going ^r:see-through. And our dog ^Noodle barked at me, like I was a ^r:stranger.",
+   "sfx": [{"name": "bark", "at": 3.3, "vol": 0.8}, {"name": "bark", "at": 3.8, "vol": 0.8}, {"name": "bark", "at": 4.5, "vol": 0.7}]},
+  {"shot": "mom", "parts": [{"v": "n", "t": "Mom was crying in my room."}, {"v": "f", "t": "Leo, please come back."}, {"v": "n", "t": "She wouldn't even ^r:look at me."}]},
+  {"shot": "plan", "text": "So I made a ^g:plan. Shadows always run from light. So I took Dad's giant ^flashlight, eleven batteries, and a ^sandwich."},
+  {"shot": "search", "text": "I searched the whole beach in the dark. Every rock had a ^shadow. Every boat had a ^shadow."},
+  {"shot": "hand", "text": "Then I shined the light on my own ^hand... and it went ^r:right through."},
+  {"shot": "run", "text": "I ran home, into my room. And in my bed... was ^r:me."},
+  {"shot": "twist", "text": "I was never Leo. I'm his ^r:shadow. I'm the one who never ^r:went back.",
+   "sfx": [{"name": "whoosh", "at": 0.9, "vol": 0.8}]},
+  {"shot": "please", "parts": [{"v": "n", "t": "Mom finally looked at me."}, {"v": "f", "t": "Please. Give him back."}]},
+  {"shot": "back", "text": "So I lay down beside his bed. The light went out... and I went ^g:back."},
+  {"shot": "last", "text": "Leo woke up ^g:fine. He doesn't remember me. But every year at sunset, I ^r:stand up again... because in this world..."}
+ ]
+}

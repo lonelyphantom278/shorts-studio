@@ -1,0 +1,80 @@
+[
+ {
+  "shot": "hook",
+  "start": 0.0,
+  "end": 4.17,
+  "text": "In this world, once a year at sunset, every ^shadow stands up... and ^r:walks away."
+ },
+ {
+  "shot": "rule",
+  "start": 4.17,
+  "end": 8.87,
+  "text": "For one hour. They always come back before ^dark. If yours ^r:doesn't, you fade away by ^r:morning."
+ },
+ {
+  "shot": "gone",
+  "start": 8.87,
+  "end": 11.88,
+  "text": "This year, every shadow on the beach came ^g:back. ^r:Mine didn't."
+ },
+ {
+  "shot": "fade",
+  "start": 11.88,
+  "end": 16.88,
+  "text": "By dinner, my hands were going ^r:see-through. And our dog ^Noodle barked at me, like I was a ^r:stranger."
+ },
+ {
+  "shot": "mom",
+  "start": 16.88,
+  "end": 20.68,
+  "text": "Mom was crying in my room. Leo, please come back. She wouldn't even ^r:look at me."
+ },
+ {
+  "shot": "plan",
+  "start": 20.68,
+  "end": 27.05,
+  "text": "So I made a ^g:plan. Shadows always run from light. So I took Dad's giant ^flashlight, eleven batteries, and a ^sandwich."
+ },
+ {
+  "shot": "search",
+  "start": 27.05,
+  "end": 31.48,
+  "text": "I searched the whole beach in the dark. Every rock had a ^shadow. Every boat had a ^shadow."
+ },
+ {
+  "shot": "hand",
+  "start": 31.48,
+  "end": 34.58,
+  "text": "Then I shined the light on my own ^hand... and it went ^r:right through."
+ },
+ {
+  "shot": "run",
+  "start": 34.58,
+  "end": 37.2,
+  "text": "I ran home, into my room. And in my bed... was ^r:me."
+ },
+ {
+  "shot": "twist",
+  "start": 37.2,
+  "end": 40.42,
+  "text": "I was never Leo. I'm his ^r:shadow. I'm the one who never ^r:went back."
+ },
+ {
+  "shot": "please",
+  "start": 40.42,
+  "end": 42.9,
+  "text": "Mom finally looked at me. Please. Give him back."
+ },
+ {
+  "shot": "back",
+  "start": 42.9,
+  "end": 46.23,
+  "text": "So I lay down beside his bed. The light went out... and I went ^g:back."
+ },
+ {
+  "shot": "last",
+  "start": 46.23,
+  "end": 52.47,
+  "text": "Leo woke up ^g:fine. He doesn't remember me. But every year at sunset, I ^r:stand up again... because in this world..."
+ }
+]
